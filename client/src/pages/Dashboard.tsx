@@ -349,26 +349,32 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-background p-4">
       <Header />
-      <div className="grid grid-cols-5 gap-4">
-        <div className="col-span-2">
-          <TimeCard />
-        </div>
-        <WeatherCard />
-        <AlarmsCard />
-        <RadarCard />
-        
-        <div className="col-span-5">
-          <ForecastCard />
-        </div>
-        
-        <StocksCard />
-        <div className="col-span-4">
-          <NewsCard />
+      <div className="flex flex-col gap-4">
+        {/* Row 1: Time | Weather | Alarms | Radar */}
+        <div className="grid grid-cols-5 gap-4">
+          <div className="col-span-2">
+            <TimeCard />
+          </div>
+          <WeatherCard />
+          <AlarmsCard />
+          <RadarCard />
         </div>
         
-        <div className="col-span-5">
-          <CalendarCard />
+        {/* Row 2: Stocks | News */}
+        <div className="grid grid-cols-5 gap-4">
+          <div className="col-span-2">
+            <StocksCard />
+          </div>
+          <div className="col-span-3">
+            <NewsCard />
+          </div>
         </div>
+        
+        {/* Row 3: Forecast */}
+        <ForecastCard />
+        
+        {/* Row 4: Schedule */}
+        <CalendarCard />
       </div>
     </div>
   );
