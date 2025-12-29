@@ -59,9 +59,9 @@ function WeatherCard() {
 
   return (
     <div className="mat p-3" data-testid="card-weather">
-      <div className="flex items-center gap-1 mb-2">
+      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-primary/30">
         <Sun className="h-4 w-4 text-primary" />
-        <span className="text-xs font-medium">Weather</span>
+        <span className="text-sm font-semibold text-primary uppercase tracking-wide">Weather</span>
       </div>
       <div className="flex items-center justify-between">
         <div>
@@ -89,11 +89,11 @@ function WeatherCard() {
 function RadarCard() {
   return (
     <div className="mat p-3 flex flex-col items-center justify-center" data-testid="card-radar">
-      <div className="flex items-center gap-1 mb-2 self-start">
+      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-primary/30 self-stretch">
         <div className="h-4 w-4 rounded-full bg-primary/30 flex items-center justify-center">
           <div className="h-2 w-2 rounded-full bg-primary" />
         </div>
-        <span className="text-xs font-medium">System Status</span>
+        <span className="text-sm font-semibold text-primary uppercase tracking-wide">System Status</span>
       </div>
       <div className="relative w-24 h-24">
         {/* Radar circles */}
@@ -143,9 +143,9 @@ function AlarmsCard() {
 
   return (
     <div className="mat p-3" data-testid="card-alarms">
-      <div className="flex items-center gap-1 mb-2">
+      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-primary/30">
         <Bell className="h-4 w-4 text-primary" />
-        <span className="text-xs font-medium">Alarms</span>
+        <span className="text-sm font-semibold text-primary uppercase tracking-wide">Alarms</span>
       </div>
       <div className="space-y-2">
         {(alarms as any[]).slice(0, 3).map((alarm: any) => (
@@ -183,9 +183,9 @@ function StocksCard() {
 
   return (
     <div className="mat p-3" data-testid="card-stocks">
-      <div className="flex items-center gap-1 mb-2">
+      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-primary/30">
         <TrendingUp className="h-4 w-4 text-primary" />
-        <span className="text-xs font-medium">Stocks</span>
+        <span className="text-sm font-semibold text-primary uppercase tracking-wide">Stocks</span>
       </div>
       <div className="space-y-1.5">
         {(stocks as any[]).map((s: any) => {
@@ -217,9 +217,9 @@ function CalendarCard() {
 
   return (
     <div className="mat p-3" data-testid="card-calendar">
-      <div className="flex items-center gap-1 mb-2">
+      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-primary/30">
         <CalendarIcon className="h-4 w-4 text-primary" />
-        <span className="text-xs font-medium">Upcoming</span>
+        <span className="text-sm font-semibold text-primary uppercase tracking-wide">Upcoming</span>
       </div>
       <div className="space-y-1.5">
         {(events as any[]).slice(0, 4).map((e: any) => (
@@ -255,9 +255,9 @@ function ForecastCard() {
 
   return (
     <div className="mat p-3" data-testid="card-forecast">
-      <div className="flex items-center gap-1 mb-2">
+      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-primary/30">
         <Cloud className="h-4 w-4 text-primary" />
-        <span className="text-xs font-medium">10-Day Forecast</span>
+        <span className="text-sm font-semibold text-primary uppercase tracking-wide">10-Day Forecast</span>
       </div>
       <div className="flex gap-1 overflow-x-auto">
         {forecast.map((d, i) => (
@@ -284,9 +284,9 @@ function NewsCard() {
 
   return (
     <div className="mat p-3" data-testid="card-news">
-      <div className="flex items-center gap-1 mb-2">
+      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-primary/30">
         <Newspaper className="h-4 w-4 text-primary" />
-        <span className="text-xs font-medium">Headlines</span>
+        <span className="text-sm font-semibold text-primary uppercase tracking-wide">Headlines</span>
       </div>
       <div className="space-y-2">
         {news.map((n) => (
