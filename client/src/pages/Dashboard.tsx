@@ -93,7 +93,7 @@ function RadarCard() {
         <div className="h-4 w-4 rounded-full bg-primary/30 flex items-center justify-center">
           <div className="h-2 w-2 rounded-full bg-primary" />
         </div>
-        <span className="text-sm font-semibold text-primary uppercase tracking-wide">System Status</span>
+        <span className="text-sm font-semibold text-primary uppercase tracking-wide">Weather Radar</span>
       </div>
       <div className="relative w-24 h-24">
         {/* Radar circles */}
@@ -101,7 +101,7 @@ function RadarCard() {
         <div className="absolute inset-3 rounded-full border border-primary/30" />
         <div className="absolute inset-6 rounded-full border border-primary/40" />
         <div className="absolute inset-9 rounded-full border border-primary/50" />
-        {/* Center dot */}
+        {/* Center dot - user location */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="w-2 h-2 rounded-full bg-primary shadow-lg shadow-primary/50" />
         </div>
@@ -118,14 +118,15 @@ function RadarCard() {
             }}
           />
         </div>
-        {/* Blips */}
-        <div className="absolute top-3 right-4 w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-        <div className="absolute bottom-5 left-3 w-1 h-1 rounded-full bg-green-400 animate-pulse" style={{ animationDelay: "0.5s" }} />
-        <div className="absolute top-8 left-5 w-1 h-1 rounded-full bg-yellow-400 animate-pulse" style={{ animationDelay: "1s" }} />
+        {/* Weather blips - rain/storm cells */}
+        <div className="absolute top-3 right-4 w-2 h-2 rounded-full bg-green-500/80 animate-pulse" />
+        <div className="absolute bottom-5 left-3 w-1.5 h-1.5 rounded-full bg-yellow-500/80 animate-pulse" style={{ animationDelay: "0.5s" }} />
+        <div className="absolute top-8 left-5 w-1 h-1 rounded-full bg-green-400/60 animate-pulse" style={{ animationDelay: "1s" }} />
+        <div className="absolute bottom-3 right-6 w-1.5 h-1.5 rounded-full bg-orange-500/70 animate-pulse" style={{ animationDelay: "0.3s" }} />
       </div>
       <div className="text-xs text-center mt-2">
-        <div className="text-green-400 font-medium">All Systems Online</div>
-        <div className="text-muted-foreground">3 active connections</div>
+        <div className="text-green-400 font-medium">Light Rain Nearby</div>
+        <div className="text-muted-foreground">25 mi radius</div>
       </div>
     </div>
   );
