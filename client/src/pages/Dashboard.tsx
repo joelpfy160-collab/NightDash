@@ -283,11 +283,11 @@ function ForecastCard() {
   return (
     <div className="mat p-4" data-testid="card-forecast">
       <CardHeader icon={Thermometer} title="10-Day Forecast" />
-      <div className="grid grid-cols-10 gap-1">
+      <div className="grid grid-cols-5 gap-2">
         {forecast.map((d, i) => (
-          <div key={i} className="flex flex-col items-center py-2" data-testid={`forecast-${i}`}>
-            <div className="text-xs text-muted-foreground">{d.day}</div>
-            <div className="my-2">{getIcon(d.icon)}</div>
+          <div key={i} className="flex items-center gap-2 py-1.5" data-testid={`forecast-${i}`}>
+            <div className="w-8 text-xs text-muted-foreground">{d.day}</div>
+            <div>{getIcon(d.icon)}</div>
             <div className="text-xs tabular-nums">{d.high}°</div>
             <div className="text-[10px] text-muted-foreground/50 tabular-nums">{d.low}°</div>
           </div>
@@ -309,12 +309,12 @@ function NewsCard() {
   return (
     <div className="mat p-4" data-testid="card-news">
       <CardHeader icon={Newspaper} title="Headlines" />
-      <div className="space-y-2">
+      <div className="grid grid-cols-3 gap-4">
         {news.map((n) => (
-          <div key={n.id} className="grid grid-cols-[50px_1fr_2fr] gap-3 items-start" data-testid={`news-${n.id}`}>
-            <span className="text-[10px] text-primary/70 uppercase tracking-wider pt-0.5">{n.source}</span>
-            <span className="text-sm leading-tight">{n.title}</span>
-            <span className="text-xs text-muted-foreground/60 leading-tight line-clamp-2">{n.text}</span>
+          <div key={n.id} data-testid={`news-${n.id}`}>
+            <span className="text-[10px] text-primary/70 uppercase tracking-wider">{n.source}</span>
+            <div className="text-sm leading-tight mt-1">{n.title}</div>
+            <p className="text-xs text-muted-foreground/60 leading-tight mt-1 line-clamp-2">{n.text}</p>
           </div>
         ))}
       </div>
