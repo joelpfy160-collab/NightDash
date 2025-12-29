@@ -9,58 +9,53 @@
   --font-display: 'Space Grotesk', sans-serif;
 
   /* Dark mode by default for "Nightly" theme */
-  --background: 224 71% 4%;
-  --foreground: 213 31% 91%;
+  --background: 222 47% 6%;
+  --foreground: 210 40% 96%;
   
-  --card: 224 71% 6%;
-  --card-foreground: 213 31% 91%;
+  --card: 222 47% 9%;
+  --card-foreground: 210 40% 96%;
+  --card-border: 222 47% 9%;
   
-  --popover: 224 71% 6%;
-  --popover-foreground: 213 31% 91%;
+  --popover: 222 47% 9%;
+  --popover-foreground: 210 40% 96%;
+  --popover-border: 222 47% 9%;
   
-  --primary: 263 70% 50%;
-  --primary-foreground: 210 40% 98%;
+  /* Blue accent */
+  --primary: 217 91% 60%;
+  --primary-foreground: 222 47% 6%;
   
-  --secondary: 223 40% 15%;
-  --secondary-foreground: 210 40% 98%;
+  --secondary: 222 47% 12%;
+  --secondary-foreground: 210 40% 96%;
   
-  --muted: 223 40% 15%;
-  --muted-foreground: 215 20% 65%;
+  --muted: 222 47% 12%;
+  --muted-foreground: 215 20% 55%;
   
-  --accent: 263 70% 50%;
-  --accent-foreground: 210 40% 98%;
+  --accent: 217 91% 60%;
+  --accent-foreground: 222 47% 6%;
   
-  --destructive: 0 62% 30%;
+  --destructive: 0 62% 50%;
   --destructive-foreground: 210 40% 98%;
 
-  --border: 223 40% 15%;
-  --input: 223 40% 15%;
-  --ring: 263 70% 50%;
+  --border: 222 47% 12%;
+  --input: 222 47% 15%;
+  --ring: 217 91% 60%;
   
-  --radius: 0.75rem;
-}
+  --radius: 0.5rem;
+  
+  --sidebar: 222 47% 8%;
+  --sidebar-foreground: 210 40% 96%;
+  --sidebar-border: 222 47% 12%;
+  --sidebar-primary: 217 91% 60%;
+  --sidebar-primary-foreground: 222 47% 6%;
+  --sidebar-accent: 222 47% 14%;
+  --sidebar-accent-foreground: 210 40% 96%;
+  --sidebar-ring: 217 91% 60%;
 
-/* Light mode overrides - keeping it dark-ish but usable */
-.light {
-  --background: 210 20% 98%;
-  --foreground: 224 71% 4%;
-  --card: 0 0% 100%;
-  --card-foreground: 224 71% 4%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 224 71% 4%;
-  --primary: 263 70% 50%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96%;
-  --secondary-foreground: 222 47% 11%;
-  --muted: 210 40% 96%;
-  --muted-foreground: 215 16% 47%;
-  --accent: 263 70% 50%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 214 32% 91%;
-  --input: 214 32% 91%;
-  --ring: 263 70% 50%;
+  --chart-1: 217 91% 60%;
+  --chart-2: 160 60% 45%;
+  --chart-3: 30 80% 55%;
+  --chart-4: 280 65% 60%;
+  --chart-5: 340 75% 55%;
 }
 
 @layer base {
@@ -73,27 +68,23 @@
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    @apply font-bold tracking-tight;
+    @apply font-semibold tracking-tight;
   }
 }
 
-/* Custom Scrollbar for sleek look */
+/* Mat surface - no border, subtle background */
+.mat {
+  @apply bg-card/70 rounded-lg;
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-muted rounded-full hover:bg-muted-foreground/50 transition-colors;
-}
-
-/* Glassmorphism utilities */
-.glass {
-  @apply bg-background/80 backdrop-blur-md border border-white/5;
-}
-
-.glass-card {
-  @apply bg-card/50 backdrop-blur-sm border border-white/5 shadow-xl;
+  @apply bg-muted-foreground/30 rounded-full;
 }

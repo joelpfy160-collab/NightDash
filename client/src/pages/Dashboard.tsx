@@ -1,12 +1,11 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { Clock, Calendar, Newspaper, TrendingUp, Cloud, Sun, Bell, ChevronUp, ChevronDown, CloudRain } from "lucide-react";
-import { format } from "date-fns";
+import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Sunrise, Sunset, Wind, Droplets } from "lucide-react";
+import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isToday, getDay } from "date-fns";
 
-function ClockCard() {
+function TimeCard() {
   const [time, setTime] = useState(new Date());
 
   useEffect(() => {
@@ -14,290 +13,267 @@ function ClockCard() {
     return () => clearInterval(timer);
   }, []);
 
+  const currentMonth = new Date();
+  const monthStart = startOfMonth(currentMonth);
+  const monthEnd = endOfMonth(currentMonth);
+  const days = eachDayOfInterval({ start: monthStart, end: monthEnd });
+  const startDay = getDay(monthStart);
+
   return (
-    <Card className="col-span-2 bg-card/80 backdrop-blur" data-testid="card-clock">
-      <CardContent className="flex flex-col items-center justify-center py-8">
-        <div className="text-6xl md:text-7xl font-bold tracking-tight" data-testid="text-time">
-          {format(time, "HH:mm:ss")}
+    <div className="mat p-4" data-testid="card-clock">
+      <div className="text-center mb-3">
+        <div className="text-5xl font-bold text-primary tracking-tight" data-testid="text-time">
+          {format(time, "h:mm")}
+          <span className="text-2xl ml-1">{format(time, "ss")}</span>
+          <span className="text-xl ml-2 text-muted-foreground">{format(time, "a")}</span>
         </div>
-        <div className="text-xl text-muted-foreground mt-2" data-testid="text-date">
+        <div className="text-sm text-muted-foreground" data-testid="text-date">
           {format(time, "EEEE, MMMM d, yyyy")}
         </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-function CalendarCard() {
-  const { data: events = [], isLoading } = useQuery({
-    queryKey: ["/api/calendar"],
-    refetchInterval: 60000,
-  });
-
-  return (
-    <Card className="bg-card/80 backdrop-blur" data-testid="card-calendar">
-      <CardHeader className="flex flex-row items-center gap-2 pb-2">
-        <Calendar className="h-5 w-5 text-primary" />
-        <CardTitle className="text-lg">Upcoming Events</CardTitle>
-      </CardHeader>
-      <CardContent>
-        {isLoading ? (
-          <div className="text-muted-foreground">Loading...</div>
-        ) : events.length === 0 ? (
-          <div className="text-muted-foreground">No upcoming events</div>
-        ) : (
-          <div className="space-y-3">
-            {(events as any[]).slice(0, 5).map((event: any) => (
-              <div key={event.id} className="flex justify-between items-start border-b border-border/50 pb-2 last:border-0" data-testid={`event-${event.id}`}>
-                <div>
-                  <div className="font-medium">{event.title}</div>
-                  <div className="text-sm text-muted-foreground">{event.description}</div>
-                </div>
-                <div className="text-sm text-muted-foreground text-right">
-                  <div>{event.date}</div>
-                  {event.time && <div>{event.time}</div>}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </CardContent>
-    </Card>
-  );
-}
-
-function NewsCard() {
-  const mockNews = [
-    { id: 1, title: "Tech stocks rally as AI investments surge", source: "Reuters", time: "2h ago" },
-    { id: 2, title: "Federal Reserve signals potential rate cut in 2025", source: "Bloomberg", time: "3h ago" },
-    { id: 3, title: "New renewable energy breakthrough announced", source: "AP", time: "4h ago" },
-    { id: 4, title: "Global markets show mixed performance", source: "CNBC", time: "5h ago" },
-    { id: 5, title: "Major tech company announces new product line", source: "TechCrunch", time: "6h ago" },
-  ];
-
-  return (
-    <Card className="row-span-2 bg-card/80 backdrop-blur" data-testid="card-news">
-      <CardHeader className="flex flex-row items-center gap-2 pb-2">
-        <Newspaper className="h-5 w-5 text-primary" />
-        <CardTitle className="text-lg">Headlines</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-4">
-          {mockNews.map((item) => (
-            <div key={item.id} className="border-b border-border/50 pb-3 last:border-0" data-testid={`news-${item.id}`}>
-              <div className="font-medium leading-tight">{item.title}</div>
-              <div className="flex justify-between text-sm text-muted-foreground mt-1">
-                <span>{item.source}</span>
-                <span>{item.time}</span>
-              </div>
+      </div>
+      <div className="text-xs">
+        <div className="text-center font-medium text-primary mb-1">{format(currentMonth, "MMMM yyyy")}</div>
+        <div className="grid grid-cols-7 gap-0.5 text-center">
+          {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
+            <div key={i} className="text-muted-foreground font-medium py-0.5">{d}</div>
+          ))}
+          {Array.from({ length: startDay }).map((_, i) => (
+            <div key={`empty-${i}`} />
+          ))}
+          {days.map((day) => (
+            <div
+              key={day.toISOString()}
+              className={`py-0.5 rounded ${isToday(day) ? "bg-primary text-primary-foreground font-bold" : "text-foreground/80"}`}
+            >
+              {format(day, "d")}
             </div>
           ))}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
 
-function StocksCard() {
-  const { data: stocks = [], isLoading } = useQuery({
-    queryKey: ["/api/stocks"],
-    refetchInterval: 30000,
-  });
-
-  const mockPrices: Record<string, { price: number; change: number }> = {
-    AAPL: { price: 193.42, change: 1.23 },
-    GOOGL: { price: 141.80, change: -0.45 },
-    MSFT: { price: 376.17, change: 2.10 },
-    TSLA: { price: 248.50, change: -3.20 },
-  };
+function WeatherCard() {
+  const weather = { temp: 72, high: 78, low: 62, condition: "Partly Cloudy", humidity: 45, wind: 8, sunrise: "6:45 AM", sunset: "5:32 PM" };
 
   return (
-    <Card className="bg-card/80 backdrop-blur" data-testid="card-stocks">
-      <CardHeader className="flex flex-row items-center gap-2 pb-2">
-        <TrendingUp className="h-5 w-5 text-primary" />
-        <CardTitle className="text-lg">Stock Watchlist</CardTitle>
-      </CardHeader>
-      <CardContent>
-        {isLoading ? (
-          <div className="text-muted-foreground">Loading...</div>
-        ) : (stocks as any[]).length === 0 ? (
-          <div className="text-muted-foreground">No stocks in watchlist</div>
-        ) : (
-          <div className="space-y-3">
-            {(stocks as any[]).map((stock: any) => {
-              const priceData = mockPrices[stock.symbol] || { price: 0, change: 0 };
-              const isPositive = priceData.change >= 0;
-              return (
-                <div key={stock.id} className="flex justify-between items-center" data-testid={`stock-${stock.symbol}`}>
-                  <div>
-                    <div className="font-bold">{stock.symbol}</div>
-                    <div className="text-sm text-muted-foreground">{stock.name}</div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-medium">${priceData.price.toFixed(2)}</div>
-                    <div className={`text-sm flex items-center justify-end gap-1 ${isPositive ? 'text-green-500' : 'text-red-500'}`}>
-                      {isPositive ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
-                      {Math.abs(priceData.change).toFixed(2)}%
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+    <div className="mat p-3" data-testid="card-weather">
+      <div className="flex items-center gap-1 mb-2">
+        <Sun className="h-4 w-4 text-primary" />
+        <span className="text-xs font-medium">Weather</span>
+      </div>
+      <div className="flex items-center justify-between">
+        <div>
+          <div className="text-3xl font-bold">{weather.temp}°</div>
+          <div className="text-xs text-muted-foreground">{weather.condition}</div>
+        </div>
+        <div className="text-right text-xs space-y-0.5">
+          <div>H:{weather.high}° L:{weather.low}°</div>
+          <div className="flex items-center justify-end gap-1 text-muted-foreground">
+            <Droplets className="h-3 w-3" />{weather.humidity}%
           </div>
-        )}
-      </CardContent>
-    </Card>
-  );
-}
-
-function WeatherTodayCard() {
-  const mockWeather = {
-    temp: 72,
-    condition: "Partly Cloudy",
-    high: 78,
-    low: 62,
-    humidity: 45,
-    wind: 8,
-  };
-
-  return (
-    <Card className="bg-card/80 backdrop-blur" data-testid="card-weather-today">
-      <CardHeader className="flex flex-row items-center gap-2 pb-2">
-        <Sun className="h-5 w-5 text-yellow-500" />
-        <CardTitle className="text-lg">Today's Weather</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="text-5xl font-bold">{mockWeather.temp}°</div>
-            <div className="text-muted-foreground">{mockWeather.condition}</div>
-          </div>
-          <div className="text-right text-sm">
-            <div>H: {mockWeather.high}° L: {mockWeather.low}°</div>
-            <div className="text-muted-foreground">Humidity: {mockWeather.humidity}%</div>
-            <div className="text-muted-foreground">Wind: {mockWeather.wind} mph</div>
+          <div className="flex items-center justify-end gap-1 text-muted-foreground">
+            <Wind className="h-3 w-3" />{weather.wind}mph
           </div>
         </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-function WeatherForecastCard() {
-  const mockForecast = [
-    { day: "Mon", high: 78, low: 62, icon: "sun" },
-    { day: "Tue", high: 75, low: 60, icon: "cloud" },
-    { day: "Wed", high: 72, low: 58, icon: "rain" },
-    { day: "Thu", high: 70, low: 55, icon: "cloud" },
-    { day: "Fri", high: 73, low: 57, icon: "sun" },
-    { day: "Sat", high: 76, low: 60, icon: "sun" },
-    { day: "Sun", high: 79, low: 63, icon: "sun" },
-    { day: "Mon", high: 80, low: 64, icon: "sun" },
-    { day: "Tue", high: 77, low: 61, icon: "cloud" },
-    { day: "Wed", high: 74, low: 58, icon: "rain" },
-  ];
-
-  const getIcon = (icon: string) => {
-    switch (icon) {
-      case "sun": return <Sun className="h-6 w-6 text-yellow-500" />;
-      case "rain": return <CloudRain className="h-6 w-6 text-blue-400" />;
-      default: return <Cloud className="h-6 w-6 text-gray-400" />;
-    }
-  };
-
-  return (
-    <Card className="col-span-2 bg-card/80 backdrop-blur" data-testid="card-weather-forecast">
-      <CardHeader className="flex flex-row items-center gap-2 pb-2">
-        <Cloud className="h-5 w-5 text-primary" />
-        <CardTitle className="text-lg">10-Day Forecast</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="flex gap-2 overflow-x-auto pb-2">
-          {mockForecast.map((day, index) => (
-            <div key={index} className="flex flex-col items-center min-w-[60px] p-2 rounded-md bg-muted/50" data-testid={`forecast-${index}`}>
-              <div className="text-sm font-medium">{day.day}</div>
-              <div className="my-2">{getIcon(day.icon)}</div>
-              <div className="text-sm font-medium">{day.high}°</div>
-              <div className="text-xs text-muted-foreground">{day.low}°</div>
-            </div>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
+      </div>
+      <div className="flex justify-between mt-2 pt-2 border-t border-border/50 text-xs">
+        <div className="flex items-center gap-1"><Sunrise className="h-3 w-3 text-orange-400" />{weather.sunrise}</div>
+        <div className="flex items-center gap-1"><Sunset className="h-3 w-3 text-orange-500" />{weather.sunset}</div>
+      </div>
+    </div>
   );
 }
 
 function AlarmsCard() {
-  const { data: alarms = [], isLoading } = useQuery({
-    queryKey: ["/api/alarms"],
-  });
-
+  const { data: alarms = [] } = useQuery({ queryKey: ["/api/alarms"] });
   const toggleAlarm = useMutation({
     mutationFn: async ({ id, isEnabled }: { id: number; isEnabled: boolean }) => {
       await apiRequest("PUT", `/api/alarms/${id}`, { isEnabled });
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/alarms"] });
-    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/alarms"] }),
   });
-
-  const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const dayNames = ["S", "M", "T", "W", "T", "F", "S"];
 
   return (
-    <Card className="bg-card/80 backdrop-blur" data-testid="card-alarms">
-      <CardHeader className="flex flex-row items-center gap-2 pb-2">
-        <Bell className="h-5 w-5 text-primary" />
-        <CardTitle className="text-lg">Alarms</CardTitle>
-      </CardHeader>
-      <CardContent>
-        {isLoading ? (
-          <div className="text-muted-foreground">Loading...</div>
-        ) : (alarms as any[]).length === 0 ? (
-          <div className="text-muted-foreground">No alarms set</div>
-        ) : (
-          <div className="space-y-4">
-            {(alarms as any[]).map((alarm: any) => (
-              <div key={alarm.id} className="flex justify-between items-center" data-testid={`alarm-${alarm.id}`}>
-                <div>
-                  <div className="text-2xl font-bold">{alarm.time}</div>
-                  <div className="text-sm text-muted-foreground">{alarm.label}</div>
-                  <div className="text-xs text-muted-foreground">
-                    {alarm.daysOfWeek?.map((d: number) => dayNames[d]).join(", ")}
-                  </div>
-                </div>
-                <Switch
-                  checked={alarm.isEnabled}
-                  onCheckedChange={(checked) => toggleAlarm.mutate({ id: alarm.id, isEnabled: checked })}
-                  data-testid={`switch-alarm-${alarm.id}`}
-                />
+    <div className="mat p-3" data-testid="card-alarms">
+      <div className="flex items-center gap-1 mb-2">
+        <Bell className="h-4 w-4 text-primary" />
+        <span className="text-xs font-medium">Alarms</span>
+      </div>
+      <div className="space-y-2">
+        {(alarms as any[]).slice(0, 3).map((alarm: any) => (
+          <div key={alarm.id} className="flex justify-between items-center" data-testid={`alarm-${alarm.id}`}>
+            <div>
+              <div className="text-lg font-bold leading-none">{alarm.time}</div>
+              <div className="text-xs text-muted-foreground">{alarm.label}</div>
+              <div className="flex gap-0.5 mt-0.5">
+                {[0,1,2,3,4,5,6].map(d => (
+                  <span key={d} className={`text-[9px] w-3 text-center ${alarm.daysOfWeek?.includes(d) ? "text-primary font-bold" : "text-muted-foreground/50"}`}>
+                    {dayNames[d]}
+                  </span>
+                ))}
               </div>
-            ))}
+            </div>
+            <Switch
+              checked={alarm.isEnabled}
+              onCheckedChange={(checked) => toggleAlarm.mutate({ id: alarm.id, isEnabled: checked })}
+              className="scale-75"
+              data-testid={`switch-alarm-${alarm.id}`}
+            />
           </div>
-        )}
-      </CardContent>
-    </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function StocksCard() {
+  const { data: stocks = [] } = useQuery({ queryKey: ["/api/stocks"], refetchInterval: 30000 });
+  const prices: Record<string, { price: number; change: number }> = {
+    AAPL: { price: 193.42, change: 1.23 }, GOOGL: { price: 141.80, change: -0.45 },
+    MSFT: { price: 376.17, change: 2.10 }, TSLA: { price: 248.50, change: -3.20 },
+  };
+
+  return (
+    <div className="mat p-3" data-testid="card-stocks">
+      <div className="flex items-center gap-1 mb-2">
+        <TrendingUp className="h-4 w-4 text-primary" />
+        <span className="text-xs font-medium">Stocks</span>
+      </div>
+      <div className="space-y-1.5">
+        {(stocks as any[]).map((s: any) => {
+          const p = prices[s.symbol] || { price: 0, change: 0 };
+          const up = p.change >= 0;
+          return (
+            <div key={s.id} className="flex justify-between items-center text-sm" data-testid={`stock-${s.symbol}`}>
+              <div>
+                <span className="font-bold">{s.symbol}</span>
+                <span className="text-xs text-muted-foreground ml-1">{s.name?.split(" ")[0]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-medium">${p.price.toFixed(2)}</span>
+                <span className={`text-xs flex items-center ${up ? "text-green-500" : "text-red-500"}`}>
+                  {up ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                  {Math.abs(p.change).toFixed(2)}%
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function CalendarCard() {
+  const { data: events = [] } = useQuery({ queryKey: ["/api/calendar"], refetchInterval: 60000 });
+
+  return (
+    <div className="mat p-3" data-testid="card-calendar">
+      <div className="flex items-center gap-1 mb-2">
+        <CalendarIcon className="h-4 w-4 text-primary" />
+        <span className="text-xs font-medium">Upcoming</span>
+      </div>
+      <div className="space-y-1.5">
+        {(events as any[]).slice(0, 4).map((e: any) => (
+          <div key={e.id} className="flex justify-between text-sm" data-testid={`event-${e.id}`}>
+            <div className="truncate flex-1">
+              <span className="font-medium">{e.title}</span>
+              {e.description && <span className="text-xs text-muted-foreground ml-1">- {e.description}</span>}
+            </div>
+            <div className="text-xs text-muted-foreground whitespace-nowrap ml-2">
+              {e.date?.slice(5)} {e.time}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ForecastCard() {
+  const forecast = [
+    { day: "Mon", high: 78, low: 62, icon: "sun" }, { day: "Tue", high: 75, low: 60, icon: "cloud" },
+    { day: "Wed", high: 72, low: 58, icon: "rain" }, { day: "Thu", high: 70, low: 55, icon: "cloud" },
+    { day: "Fri", high: 73, low: 57, icon: "sun" }, { day: "Sat", high: 76, low: 60, icon: "sun" },
+    { day: "Sun", high: 79, low: 63, icon: "sun" }, { day: "Mon", high: 80, low: 64, icon: "snow" },
+    { day: "Tue", high: 77, low: 61, icon: "cloud" }, { day: "Wed", high: 74, low: 58, icon: "rain" },
+  ];
+  const getIcon = (i: string) => {
+    if (i === "sun") return <Sun className="h-5 w-5 text-yellow-400" />;
+    if (i === "rain") return <CloudRain className="h-5 w-5 text-blue-400" />;
+    if (i === "snow") return <CloudSnow className="h-5 w-5 text-blue-200" />;
+    return <Cloud className="h-5 w-5 text-gray-400" />;
+  };
+
+  return (
+    <div className="mat p-3" data-testid="card-forecast">
+      <div className="flex items-center gap-1 mb-2">
+        <Cloud className="h-4 w-4 text-primary" />
+        <span className="text-xs font-medium">10-Day Forecast</span>
+      </div>
+      <div className="flex gap-1 overflow-x-auto">
+        {forecast.map((d, i) => (
+          <div key={i} className="flex flex-col items-center min-w-[48px] p-1.5 rounded bg-secondary/50" data-testid={`forecast-${i}`}>
+            <div className="text-xs font-medium">{d.day}</div>
+            <div className="my-1">{getIcon(d.icon)}</div>
+            <div className="text-xs font-bold">{d.high}°</div>
+            <div className="text-[10px] text-muted-foreground">{d.low}°</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function NewsCard() {
+  const news = [
+    { id: 1, source: "Reuters", title: "Tech stocks rally as AI investments surge", text: "Major technology companies saw significant gains today as investors continue to pour money into artificial intelligence initiatives." },
+    { id: 2, source: "Bloomberg", title: "Federal Reserve signals potential rate cut", text: "Fed officials indicated they may begin easing monetary policy in the coming months as inflation shows signs of cooling." },
+    { id: 3, source: "AP", title: "Renewable energy breakthrough announced", text: "Scientists have developed a new solar cell technology that could dramatically reduce the cost of clean energy production." },
+    { id: 4, source: "CNBC", title: "Global markets show mixed performance", text: "Asian markets closed higher while European indexes struggled amid ongoing geopolitical concerns." },
+    { id: 5, source: "WSJ", title: "Major merger announced in healthcare", text: "Two pharmaceutical giants have agreed to combine in a deal valued at over $50 billion." },
+  ];
+
+  return (
+    <div className="mat p-3 col-span-3" data-testid="card-news">
+      <div className="flex items-center gap-1 mb-2">
+        <Newspaper className="h-4 w-4 text-primary" />
+        <span className="text-xs font-medium">Headlines</span>
+      </div>
+      <div className="space-y-2">
+        {news.map((n) => (
+          <div key={n.id} className="grid grid-cols-[60px_1fr_2fr] gap-2 text-sm border-b border-border/30 pb-2 last:border-0" data-testid={`news-${n.id}`}>
+            <div className="text-xs text-primary font-medium">{n.source}</div>
+            <div className="font-medium leading-tight">{n.title}</div>
+            <div className="text-xs text-muted-foreground leading-tight line-clamp-2">{n.text}</div>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
 export default function Dashboard() {
   return (
-    <div className="min-h-screen bg-background p-4 md:p-6 lg:p-8">
-      <header className="mb-6 flex items-center gap-3">
-        <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center">
-          <Clock className="h-6 w-6 text-white" />
-        </div>
-        <h1 className="text-3xl font-bold" data-testid="text-title">
-          Nightly<span className="text-primary">Dash</span>
-        </h1>
-      </header>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-min">
-        <ClockCard />
-        <WeatherTodayCard />
+    <div className="min-h-screen bg-background p-3">
+      <div className="grid grid-cols-4 gap-3">
+        {/* Row 1: Time/Calendar | Weather | Alarms | Stocks */}
+        <TimeCard />
+        <WeatherCard />
         <AlarmsCard />
+        <StocksCard />
+        
+        {/* Row 2: Forecast (full width) */}
+        <div className="col-span-4">
+          <ForecastCard />
+        </div>
+        
+        {/* Row 3: Calendar Events | News (3 cols) */}
         <CalendarCard />
         <NewsCard />
-        <StocksCard />
-        <WeatherForecastCard />
       </div>
     </div>
   );
