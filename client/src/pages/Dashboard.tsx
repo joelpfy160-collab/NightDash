@@ -282,14 +282,14 @@ function ForecastCard() {
 
   return (
     <div className="mat p-4" data-testid="card-forecast">
-      <CardHeader icon={Thermometer} title="10-Day Forecast" />
-      <div className="grid grid-cols-5 gap-2">
+      <CardHeader icon={Thermometer} title="10-Day" />
+      <div className="space-y-1">
         {forecast.map((d, i) => (
-          <div key={i} className="flex items-center gap-2 py-1.5" data-testid={`forecast-${i}`}>
-            <div className="w-8 text-xs text-muted-foreground">{d.day}</div>
-            <div>{getIcon(d.icon)}</div>
-            <div className="text-xs tabular-nums">{d.high}°</div>
-            <div className="text-[10px] text-muted-foreground/50 tabular-nums">{d.low}°</div>
+          <div key={i} className="flex items-center justify-between text-xs" data-testid={`forecast-${i}`}>
+            <span className="text-muted-foreground w-8">{d.day}</span>
+            <span>{getIcon(d.icon)}</span>
+            <span className="tabular-nums">{d.high}°</span>
+            <span className="text-muted-foreground/50 tabular-nums">{d.low}°</span>
           </div>
         ))}
       </div>
