@@ -301,9 +301,35 @@ function NewsCard() {
   );
 }
 
+function Header() {
+  return (
+    <div className="flex items-center gap-3 mb-4">
+      <div className="relative h-12 w-12">
+        <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary via-blue-500 to-cyan-400 animate-pulse" style={{ animationDuration: "3s" }} />
+        <div className="absolute inset-0.5 rounded-xl bg-background flex items-center justify-center">
+          <div className="relative">
+            <div className="h-6 w-6 rounded-full border-2 border-primary" />
+            <div className="absolute top-0.5 right-0 h-5 w-5 rounded-full bg-background" />
+            <div className="absolute bottom-1 left-1 h-1 w-1 rounded-full bg-primary" />
+            <div className="absolute top-2 left-0.5 h-0.5 w-0.5 rounded-full bg-primary/70" />
+          </div>
+        </div>
+      </div>
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight">
+          <span className="text-foreground">Night</span>
+          <span className="text-primary">Dash</span>
+        </h1>
+        <p className="text-xs text-muted-foreground">Your ambient information display</p>
+      </div>
+    </div>
+  );
+}
+
 export default function Dashboard() {
   return (
     <div className="min-h-screen bg-background p-3">
+      <Header />
       <div className="grid grid-cols-5 gap-3">
         {/* Row 1: Time/Calendar (2 cols) | Weather | Alarms | Radar */}
         <div className="col-span-2">
