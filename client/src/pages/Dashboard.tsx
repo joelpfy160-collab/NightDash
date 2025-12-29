@@ -283,7 +283,7 @@ function NewsCard() {
   ];
 
   return (
-    <div className="mat p-3 col-span-3" data-testid="card-news">
+    <div className="mat p-3" data-testid="card-news">
       <div className="flex items-center gap-1 mb-2">
         <Newspaper className="h-4 w-4 text-primary" />
         <span className="text-xs font-medium">Headlines</span>
@@ -304,24 +304,28 @@ function NewsCard() {
 export default function Dashboard() {
   return (
     <div className="min-h-screen bg-background p-3">
-      <div className="grid grid-cols-4 gap-3">
-        {/* Row 1: Time/Calendar | Weather | Alarms | Radar */}
-        <TimeCard />
+      <div className="grid grid-cols-5 gap-3">
+        {/* Row 1: Time/Calendar (2 cols) | Weather | Alarms | Radar */}
+        <div className="col-span-2">
+          <TimeCard />
+        </div>
         <WeatherCard />
         <AlarmsCard />
         <RadarCard />
         
         {/* Row 2: Forecast (full width) */}
-        <div className="col-span-4">
+        <div className="col-span-5">
           <ForecastCard />
         </div>
         
-        {/* Row 3: Stocks | News (3 cols) */}
+        {/* Row 3: Stocks | News (4 cols) */}
         <StocksCard />
-        <NewsCard />
+        <div className="col-span-4">
+          <NewsCard />
+        </div>
         
         {/* Row 4: Calendar Events (full width) */}
-        <div className="col-span-4">
+        <div className="col-span-5">
           <CalendarCard />
         </div>
       </div>
