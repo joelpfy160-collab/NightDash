@@ -263,15 +263,20 @@ function CalendarCard() {
 
 function ForecastCard() {
   const forecast = [
-    { day: "Mon", high: 78, low: 62, icon: "sun" }, { day: "Tue", high: 75, low: 60, icon: "cloud" },
-    { day: "Wed", high: 72, low: 58, icon: "rain" }, { day: "Thu", high: 70, low: 55, icon: "cloud" },
-    { day: "Fri", high: 73, low: 57, icon: "sun" }, { day: "Sat", high: 76, low: 60, icon: "sun" },
-    { day: "Sun", high: 79, low: 63, icon: "sun" }, { day: "Mon", high: 80, low: 64, icon: "snow" },
-    { day: "Tue", high: 77, low: 61, icon: "cloud" }, { day: "Wed", high: 74, low: 58, icon: "rain" },
+    { day: "Mon", high: 78, low: 62, icon: "sun", cond: "Sunny" }, 
+    { day: "Tue", high: 75, low: 60, icon: "cloud", cond: "Cloudy" },
+    { day: "Wed", high: 72, low: 58, icon: "rain", cond: "Rain" }, 
+    { day: "Thu", high: 70, low: 55, icon: "cloud", cond: "Overcast" },
+    { day: "Fri", high: 73, low: 57, icon: "sun", cond: "Sunny" }, 
+    { day: "Sat", high: 76, low: 60, icon: "sun", cond: "Clear" },
+    { day: "Sun", high: 79, low: 63, icon: "sun", cond: "Sunny" }, 
+    { day: "Mon", high: 80, low: 64, icon: "snow", cond: "Snow" },
+    { day: "Tue", high: 77, low: 61, icon: "cloud", cond: "Partly Cloudy" }, 
+    { day: "Wed", high: 74, low: 58, icon: "rain", cond: "Showers" },
   ];
   
   const getIcon = (i: string) => {
-    const cls = "h-4 w-4";
+    const cls = "h-3.5 w-3.5";
     if (i === "sun") return <Sun className={`${cls} text-amber-400`} />;
     if (i === "rain") return <CloudRain className={`${cls} text-blue-400`} />;
     if (i === "snow") return <CloudSnow className={`${cls} text-blue-200`} />;
@@ -281,13 +286,16 @@ function ForecastCard() {
   return (
     <div className="mat p-4" data-testid="card-forecast">
       <CardHeader icon={Thermometer} title="10-Day" />
-      <div className="space-y-1">
+      <div className="space-y-1.5">
         {forecast.map((d, i) => (
-          <div key={i} className="flex items-center justify-between text-xs" data-testid={`forecast-${i}`}>
-            <span className="text-muted-foreground w-8">{d.day}</span>
-            <span>{getIcon(d.icon)}</span>
-            <span className="tabular-nums">{d.high}°</span>
-            <span className="text-muted-foreground/50 tabular-nums">{d.low}°</span>
+          <div key={i} data-testid={`forecast-${i}`}>
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-muted-foreground w-8">{d.day}</span>
+              <span>{getIcon(d.icon)}</span>
+              <span className="tabular-nums">{d.high}°</span>
+              <span className="text-muted-foreground/50 tabular-nums">{d.low}°</span>
+            </div>
+            <div className="text-[10px] text-muted-foreground/50 ml-8">{d.cond}</div>
           </div>
         ))}
       </div>
