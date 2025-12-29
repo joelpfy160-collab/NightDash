@@ -127,34 +127,37 @@ function RadarCard() {
   return (
     <div className="mat p-4 flex flex-col h-full" data-testid="card-radar">
       <CardHeader icon={MapPin} title="Radar" />
-      <div className="flex-1 flex items-center justify-center py-2">
-        <div className="relative w-full aspect-square max-w-[140px]">
-          <div className="absolute inset-0 rounded-full border border-border/40" />
-          <div className="absolute inset-[15%] rounded-full border border-border/30" />
-          <div className="absolute inset-[30%] rounded-full border border-border/20" />
-          <div className="absolute inset-[45%] rounded-full border border-border/10" />
+      <div className="flex-1 flex items-center justify-center">
+        <div className="relative w-full aspect-square max-w-[150px] overflow-hidden rounded-md bg-gradient-to-br from-slate-900 to-slate-800">
+          <div className="absolute inset-0 opacity-20" style={{
+            backgroundImage: "linear-gradient(0deg, transparent 24%, rgba(59, 130, 246, 0.1) 25%, rgba(59, 130, 246, 0.1) 26%, transparent 27%, transparent 74%, rgba(59, 130, 246, 0.1) 75%, rgba(59, 130, 246, 0.1) 76%, transparent 77%), linear-gradient(90deg, transparent 24%, rgba(59, 130, 246, 0.1) 25%, rgba(59, 130, 246, 0.1) 26%, transparent 27%, transparent 74%, rgba(59, 130, 246, 0.1) 75%, rgba(59, 130, 246, 0.1) 76%, transparent 77%)",
+            backgroundSize: "20px 20px"
+          }} />
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-2 h-2 rounded-full bg-primary/80" />
+            <div className="w-2 h-2 rounded-full bg-primary ring-2 ring-primary/30" />
           </div>
-          <div 
-            className="absolute inset-0 origin-center animate-spin"
-            style={{ animationDuration: "6s" }}
-          >
-            <div 
-              className="absolute top-1/2 left-1/2 w-1/2 h-px origin-left opacity-40"
-              style={{
-                background: "linear-gradient(90deg, hsl(217 91% 60%) 0%, transparent 100%)",
-                transform: "translateY(-50%)",
-              }}
-            />
+          <div className="absolute top-[15%] left-[10%] w-[35%] h-[25%] rounded-full bg-emerald-500/30 blur-sm animate-cloud-drift" />
+          <div className="absolute top-[35%] left-[5%] w-[25%] h-[18%] rounded-full bg-emerald-400/25 blur-sm animate-cloud-drift" style={{ animationDelay: "-2s" }} />
+          <div className="absolute top-[55%] left-[15%] w-[20%] h-[15%] rounded-full bg-yellow-500/30 blur-sm animate-cloud-drift" style={{ animationDelay: "-4s" }} />
+          <div className="absolute bottom-[20%] left-[8%] w-[30%] h-[20%] rounded-full bg-emerald-500/20 blur-sm animate-cloud-drift" style={{ animationDelay: "-6s" }} />
+          <div className="absolute top-2 right-2 flex items-center gap-1 text-[10px] text-muted-foreground/70">
+            <Wind className="h-3 w-3" />
+            <span>W</span>
           </div>
-          <div className="absolute top-[18%] right-[22%] w-2 h-2 rounded-full bg-emerald-500/60" />
-          <div className="absolute bottom-[28%] left-[18%] w-1.5 h-1.5 rounded-full bg-yellow-500/50" />
-          <div className="absolute top-[42%] left-[22%] w-1 h-1 rounded-full bg-emerald-400/40" />
         </div>
       </div>
-      <div className="text-center text-xs text-muted-foreground pt-2">
-        <span className="text-emerald-500/80">Clear</span> · 25 mi
+      <div className="flex items-center justify-between text-xs text-muted-foreground pt-3 mt-2">
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
+            <div className="w-2 h-2 rounded-full bg-emerald-500/50" />
+            <span>Light</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <div className="w-2 h-2 rounded-full bg-yellow-500/50" />
+            <span>Mod</span>
+          </div>
+        </div>
+        <span>25 mi</span>
       </div>
     </div>
   );
@@ -280,9 +283,9 @@ function ForecastCard() {
   return (
     <div className="mat p-4" data-testid="card-forecast">
       <CardHeader icon={Thermometer} title="10-Day Forecast" />
-      <div className="flex gap-2">
+      <div className="grid grid-cols-10 gap-1">
         {forecast.map((d, i) => (
-          <div key={i} className="flex-1 flex flex-col items-center py-2" data-testid={`forecast-${i}`}>
+          <div key={i} className="flex flex-col items-center py-2" data-testid={`forecast-${i}`}>
             <div className="text-xs text-muted-foreground">{d.day}</div>
             <div className="my-2">{getIcon(d.icon)}</div>
             <div className="text-xs tabular-nums">{d.high}°</div>
@@ -306,14 +309,12 @@ function NewsCard() {
   return (
     <div className="mat p-4" data-testid="card-news">
       <CardHeader icon={Newspaper} title="Headlines" />
-      <div className="space-y-3">
+      <div className="space-y-2">
         {news.map((n) => (
-          <div key={n.id} className="group" data-testid={`news-${n.id}`}>
-            <div className="flex items-baseline gap-2">
-              <span className="text-[10px] text-primary/60 uppercase tracking-wider">{n.source}</span>
-              <span className="text-sm">{n.title}</span>
-            </div>
-            <p className="text-xs text-muted-foreground/60 mt-0.5 line-clamp-1">{n.text}</p>
+          <div key={n.id} className="grid grid-cols-[50px_1fr_2fr] gap-3 items-start" data-testid={`news-${n.id}`}>
+            <span className="text-[10px] text-primary/70 uppercase tracking-wider pt-0.5">{n.source}</span>
+            <span className="text-sm leading-tight">{n.title}</span>
+            <span className="text-xs text-muted-foreground/60 leading-tight line-clamp-2">{n.text}</span>
           </div>
         ))}
       </div>
