@@ -86,6 +86,51 @@ function WeatherCard() {
   );
 }
 
+function RadarCard() {
+  return (
+    <div className="mat p-3 flex flex-col items-center justify-center" data-testid="card-radar">
+      <div className="flex items-center gap-1 mb-2 self-start">
+        <div className="h-4 w-4 rounded-full bg-primary/30 flex items-center justify-center">
+          <div className="h-2 w-2 rounded-full bg-primary" />
+        </div>
+        <span className="text-xs font-medium">System Status</span>
+      </div>
+      <div className="relative w-24 h-24">
+        {/* Radar circles */}
+        <div className="absolute inset-0 rounded-full border border-primary/20" />
+        <div className="absolute inset-3 rounded-full border border-primary/30" />
+        <div className="absolute inset-6 rounded-full border border-primary/40" />
+        <div className="absolute inset-9 rounded-full border border-primary/50" />
+        {/* Center dot */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-2 h-2 rounded-full bg-primary shadow-lg shadow-primary/50" />
+        </div>
+        {/* Spinning sweep */}
+        <div 
+          className="absolute inset-0 origin-center animate-spin"
+          style={{ animationDuration: "4s" }}
+        >
+          <div 
+            className="absolute top-1/2 left-1/2 w-1/2 h-0.5 origin-left"
+            style={{
+              background: "linear-gradient(90deg, hsl(217 91% 60%) 0%, transparent 100%)",
+              transform: "translateY(-50%)",
+            }}
+          />
+        </div>
+        {/* Blips */}
+        <div className="absolute top-3 right-4 w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+        <div className="absolute bottom-5 left-3 w-1 h-1 rounded-full bg-green-400 animate-pulse" style={{ animationDelay: "0.5s" }} />
+        <div className="absolute top-8 left-5 w-1 h-1 rounded-full bg-yellow-400 animate-pulse" style={{ animationDelay: "1s" }} />
+      </div>
+      <div className="text-xs text-center mt-2">
+        <div className="text-green-400 font-medium">All Systems Online</div>
+        <div className="text-muted-foreground">3 active connections</div>
+      </div>
+    </div>
+  );
+}
+
 function AlarmsCard() {
   const { data: alarms = [] } = useQuery({ queryKey: ["/api/alarms"] });
   const toggleAlarm = useMutation({
@@ -260,20 +305,25 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-background p-3">
       <div className="grid grid-cols-4 gap-3">
-        {/* Row 1: Time/Calendar | Weather | Alarms | Stocks */}
+        {/* Row 1: Time/Calendar | Weather | Alarms | Radar */}
         <TimeCard />
         <WeatherCard />
         <AlarmsCard />
-        <StocksCard />
+        <RadarCard />
         
         {/* Row 2: Forecast (full width) */}
         <div className="col-span-4">
           <ForecastCard />
         </div>
         
-        {/* Row 3: Calendar Events | News (3 cols) */}
-        <CalendarCard />
+        {/* Row 3: Stocks | News (3 cols) */}
+        <StocksCard />
         <NewsCard />
+        
+        {/* Row 4: Calendar Events (full width) */}
+        <div className="col-span-4">
+          <CalendarCard />
+        </div>
       </div>
     </div>
   );
