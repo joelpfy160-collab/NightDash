@@ -55,30 +55,53 @@ function TimeCard() {
 }
 
 function WeatherCard() {
-  const weather = { temp: 72, high: 78, low: 62, condition: "Partly Cloudy", humidity: 45, wind: 8, sunrise: "6:45 AM", sunset: "5:32 PM" };
+  const weather = { 
+    temp: 72, high: 78, low: 62, feelsLike: 70, condition: "Partly Cloudy", 
+    humidity: 45, wind: 8, windDir: "NW", pressure: 30.12, visibility: 10,
+    dewPoint: 52, uvIndex: 4, sunrise: "6:45 AM", sunset: "5:32 PM"
+  };
 
   return (
-    <div className="mat p-3" data-testid="card-weather">
-      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-primary/30">
+    <div className="mat p-3 h-full" data-testid="card-weather">
+      <div className="flex items-center gap-2 mb-2 pb-2 border-b border-primary/30">
         <Sun className="h-4 w-4 text-primary" />
         <span className="text-sm font-semibold text-primary uppercase tracking-wide">Weather</span>
       </div>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between mb-2">
         <div>
-          <div className="text-3xl font-bold">{weather.temp}°</div>
+          <div className="text-4xl font-bold">{weather.temp}°</div>
           <div className="text-xs text-muted-foreground">{weather.condition}</div>
+          <div className="text-xs text-muted-foreground">Feels like {weather.feelsLike}°</div>
         </div>
         <div className="text-right text-xs space-y-0.5">
-          <div>H:{weather.high}° L:{weather.low}°</div>
+          <div className="font-medium">H:{weather.high}° L:{weather.low}°</div>
           <div className="flex items-center justify-end gap-1 text-muted-foreground">
             <Droplets className="h-3 w-3" />{weather.humidity}%
           </div>
           <div className="flex items-center justify-end gap-1 text-muted-foreground">
-            <Wind className="h-3 w-3" />{weather.wind}mph
+            <Wind className="h-3 w-3" />{weather.wind} mph {weather.windDir}
           </div>
         </div>
       </div>
-      <div className="flex justify-between mt-2 pt-2 border-t border-border/50 text-xs">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs border-t border-border/50 pt-2 mb-2">
+        <div className="flex justify-between">
+          <span className="text-muted-foreground">Pressure</span>
+          <span>{weather.pressure} in</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-muted-foreground">Visibility</span>
+          <span>{weather.visibility} mi</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-muted-foreground">Dew Point</span>
+          <span>{weather.dewPoint}°</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-muted-foreground">UV Index</span>
+          <span>{weather.uvIndex}</span>
+        </div>
+      </div>
+      <div className="flex justify-between pt-2 border-t border-border/50 text-xs">
         <div className="flex items-center gap-1"><Sunrise className="h-3 w-3 text-orange-400" />{weather.sunrise}</div>
         <div className="flex items-center gap-1"><Sunset className="h-3 w-3 text-orange-500" />{weather.sunset}</div>
       </div>
@@ -88,41 +111,43 @@ function WeatherCard() {
 
 function RadarCard() {
   return (
-    <div className="mat p-3 flex flex-col items-center justify-center" data-testid="card-radar">
-      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-primary/30 self-stretch">
+    <div className="mat p-3 flex flex-col h-full" data-testid="card-radar">
+      <div className="flex items-center gap-2 mb-2 pb-2 border-b border-primary/30">
         <div className="h-4 w-4 rounded-full bg-primary/30 flex items-center justify-center">
           <div className="h-2 w-2 rounded-full bg-primary" />
         </div>
         <span className="text-sm font-semibold text-primary uppercase tracking-wide">Weather Radar</span>
       </div>
-      <div className="relative w-24 h-24">
-        {/* Radar circles */}
-        <div className="absolute inset-0 rounded-full border border-primary/20" />
-        <div className="absolute inset-3 rounded-full border border-primary/30" />
-        <div className="absolute inset-6 rounded-full border border-primary/40" />
-        <div className="absolute inset-9 rounded-full border border-primary/50" />
-        {/* Center dot - user location */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-2 h-2 rounded-full bg-primary shadow-lg shadow-primary/50" />
-        </div>
-        {/* Spinning sweep */}
-        <div 
-          className="absolute inset-0 origin-center animate-spin"
-          style={{ animationDuration: "4s" }}
-        >
+      <div className="flex-1 flex items-center justify-center">
+        <div className="relative w-full aspect-square max-w-[160px]">
+          {/* Radar circles */}
+          <div className="absolute inset-0 rounded-full border border-primary/20" />
+          <div className="absolute inset-[12%] rounded-full border border-primary/30" />
+          <div className="absolute inset-[24%] rounded-full border border-primary/40" />
+          <div className="absolute inset-[36%] rounded-full border border-primary/50" />
+          {/* Center dot - user location */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-3 h-3 rounded-full bg-primary shadow-lg shadow-primary/50" />
+          </div>
+          {/* Spinning sweep */}
           <div 
-            className="absolute top-1/2 left-1/2 w-1/2 h-0.5 origin-left"
-            style={{
-              background: "linear-gradient(90deg, hsl(217 91% 60%) 0%, transparent 100%)",
-              transform: "translateY(-50%)",
-            }}
-          />
+            className="absolute inset-0 origin-center animate-spin"
+            style={{ animationDuration: "4s" }}
+          >
+            <div 
+              className="absolute top-1/2 left-1/2 w-1/2 h-1 origin-left"
+              style={{
+                background: "linear-gradient(90deg, hsl(217 91% 60%) 0%, transparent 100%)",
+                transform: "translateY(-50%)",
+              }}
+            />
+          </div>
+          {/* Weather blips - rain/storm cells */}
+          <div className="absolute top-[15%] right-[20%] w-3 h-3 rounded-full bg-green-500/80 animate-pulse" />
+          <div className="absolute bottom-[25%] left-[15%] w-2.5 h-2.5 rounded-full bg-yellow-500/80 animate-pulse" style={{ animationDelay: "0.5s" }} />
+          <div className="absolute top-[40%] left-[20%] w-2 h-2 rounded-full bg-green-400/60 animate-pulse" style={{ animationDelay: "1s" }} />
+          <div className="absolute bottom-[20%] right-[25%] w-2.5 h-2.5 rounded-full bg-orange-500/70 animate-pulse" style={{ animationDelay: "0.3s" }} />
         </div>
-        {/* Weather blips - rain/storm cells */}
-        <div className="absolute top-3 right-4 w-2 h-2 rounded-full bg-green-500/80 animate-pulse" />
-        <div className="absolute bottom-5 left-3 w-1.5 h-1.5 rounded-full bg-yellow-500/80 animate-pulse" style={{ animationDelay: "0.5s" }} />
-        <div className="absolute top-8 left-5 w-1 h-1 rounded-full bg-green-400/60 animate-pulse" style={{ animationDelay: "1s" }} />
-        <div className="absolute bottom-3 right-6 w-1.5 h-1.5 rounded-full bg-orange-500/70 animate-pulse" style={{ animationDelay: "0.3s" }} />
       </div>
       <div className="text-xs text-center mt-2">
         <div className="text-green-400 font-medium">Light Rain Nearby</div>
