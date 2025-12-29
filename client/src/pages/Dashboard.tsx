@@ -360,13 +360,11 @@ export default function Dashboard() {
           <RadarCard />
         </div>
         
-        {/* Row 2: Stocks | Forecast | News */}
+        {/* Row 2: Stocks | Forecast | News (aligned with Weather) */}
         <div className="grid grid-cols-5 gap-4">
           <StocksCard />
-          <div className="col-span-2">
-            <ForecastCard />
-          </div>
-          <div className="col-span-2">
+          <ForecastCard />
+          <div className="col-span-3">
             <NewsCard />
           </div>
         </div>
