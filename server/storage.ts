@@ -1,53 +1,85 @@
 import { db } from "./db";
-import { users, widgets, type User, type InsertUser, type Widget, type InsertWidget } from "@shared/schema";
+import { alarms, stockWatchlist, calendarEvents, newsBookmarks,
+  type Alarm, type InsertAlarm, type StockWatchlistItem, type InsertStock,
+  type CalendarEvent, type InsertCalendarEvent, type NewsBookmark, type InsertNewsBookmark
+} from "@shared/schema";
 import { eq } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: number): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getAlarms(): Promise<Alarm[]>;
+  createAlarm(alarm: InsertAlarm): Promise<Alarm>;
+  updateAlarm(id: number, alarm: Partial<InsertAlarm>): Promise<Alarm | undefined>;
+  deleteAlarm(id: number): Promise<void>;
 
-  getWidgets(): Promise<Widget[]>;
-  createWidget(widget: InsertWidget): Promise<Widget>;
-  updateWidget(id: number, widget: Partial<InsertWidget>): Promise<Widget | undefined>;
-  deleteWidget(id: number): Promise<void>;
+  getStocks(): Promise<StockWatchlistItem[]>;
+  createStock(stock: InsertStock): Promise<StockWatchlistItem>;
+  deleteStock(id: number): Promise<void>;
+
+  getCalendarEvents(): Promise<CalendarEvent[]>;
+  createCalendarEvent(event: InsertCalendarEvent): Promise<CalendarEvent>;
+  deleteCalendarEvent(id: number): Promise<void>;
+
+  getNewsBookmarks(): Promise<NewsBookmark[]>;
+  createNewsBookmark(bookmark: InsertNewsBookmark): Promise<NewsBookmark>;
+  deleteNewsBookmark(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
-  async getUser(id: number): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.id, id));
-    return user;
+  async getAlarms(): Promise<Alarm[]> {
+    return await db.select().from(alarms);
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.username, username));
-    return user;
+  async createAlarm(alarm: InsertAlarm): Promise<Alarm> {
+    const [result] = await db.insert(alarms).values(alarm).returning();
+    return result;
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const [user] = await db.insert(users).values(insertUser).returning();
-    return user;
+  async updateAlarm(id: number, update: Partial<InsertAlarm>): Promise<Alarm | undefined> {
+    const [result] = await db.update(alarms).set(update).where(eq(alarms.id, id)).returning();
+    return result;
   }
 
-  async getWidgets(): Promise<Widget[]> {
-    return await db.select().from(widgets).orderBy(widgets.order);
+  async deleteAlarm(id: number): Promise<void> {
+    await db.delete(alarms).where(eq(alarms.id, id));
   }
 
-  async createWidget(insertWidget: InsertWidget): Promise<Widget> {
-    const [widget] = await db.insert(widgets).values(insertWidget).returning();
-    return widget;
+  async getStocks(): Promise<StockWatchlistItem[]> {
+    return await db.select().from(stockWatchlist);
   }
 
-  async updateWidget(id: number, update: Partial<InsertWidget>): Promise<Widget | undefined> {
-    const [widget] = await db.update(widgets)
-      .set(update)
-      .where(eq(widgets.id, id))
-      .returning();
-    return widget;
+  async createStock(stock: InsertStock): Promise<StockWatchlistItem> {
+    const [result] = await db.insert(stockWatchlist).values(stock).returning();
+    return result;
   }
 
-  async deleteWidget(id: number): Promise<void> {
-    await db.delete(widgets).where(eq(widgets.id, id));
+  async deleteStock(id: number): Promise<void> {
+    await db.delete(stockWatchlist).where(eq(stockWatchlist.id, id));
+  }
+
+  async getCalendarEvents(): Promise<CalendarEvent[]> {
+    return await db.select().from(calendarEvents);
+  }
+
+  async createCalendarEvent(event: InsertCalendarEvent): Promise<CalendarEvent> {
+    const [result] = await db.insert(calendarEvents).values(event).returning();
+    return result;
+  }
+
+  async deleteCalendarEvent(id: number): Promise<void> {
+    await db.delete(calendarEvents).where(eq(calendarEvents.id, id));
+  }
+
+  async getNewsBookmarks(): Promise<NewsBookmark[]> {
+    return await db.select().from(newsBookmarks);
+  }
+
+  async createNewsBookmark(bookmark: InsertNewsBookmark): Promise<NewsBookmark> {
+    const [result] = await db.insert(newsBookmarks).values(bookmark).returning();
+    return result;
+  }
+
+  async deleteNewsBookmark(id: number): Promise<void> {
+    await db.delete(newsBookmarks).where(eq(newsBookmarks.id, id));
   }
 }
 

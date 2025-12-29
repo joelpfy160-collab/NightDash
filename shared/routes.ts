@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { insertUserSchema, insertWidgetSchema, widgets } from './schema';
+import { insertAlarmSchema, insertNewsBookmarkSchema, insertStockSchema, insertCalendarEventSchema
+} from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -9,45 +10,85 @@ export const errorSchemas = {
   notFound: z.object({
     message: z.string(),
   }),
-  internal: z.object({
-    message: z.string(),
-  }),
 };
 
 export const api = {
-  widgets: {
+  alarms: {
     list: {
       method: 'GET' as const,
-      path: '/api/widgets',
-      responses: {
-        200: z.array(z.custom<typeof widgets.$inferSelect>()),
-      },
+      path: '/api/alarms',
+      responses: { 200: z.array(z.any()) },
     },
     create: {
       method: 'POST' as const,
-      path: '/api/widgets',
-      input: insertWidgetSchema,
-      responses: {
-        201: z.custom<typeof widgets.$inferSelect>(),
-        400: errorSchemas.validation,
-      },
+      path: '/api/alarms',
+      input: insertAlarmSchema,
+      responses: { 201: z.any(), 400: errorSchemas.validation },
     },
     update: {
       method: 'PUT' as const,
-      path: '/api/widgets/:id',
-      input: insertWidgetSchema.partial(),
-      responses: {
-        200: z.custom<typeof widgets.$inferSelect>(),
-        404: errorSchemas.notFound,
-      },
+      path: '/api/alarms/:id',
+      input: insertAlarmSchema.partial(),
+      responses: { 200: z.any(), 404: errorSchemas.notFound },
     },
     delete: {
       method: 'DELETE' as const,
-      path: '/api/widgets/:id',
-      responses: {
-        204: z.void(),
-        404: errorSchemas.notFound,
-      },
+      path: '/api/alarms/:id',
+      responses: { 204: z.void() },
+    },
+  },
+  stocks: {
+    list: {
+      method: 'GET' as const,
+      path: '/api/stocks',
+      responses: { 200: z.array(z.any()) },
+    },
+    create: {
+      method: 'POST' as const,
+      path: '/api/stocks',
+      input: insertStockSchema,
+      responses: { 201: z.any(), 400: errorSchemas.validation },
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/stocks/:id',
+      responses: { 204: z.void() },
+    },
+  },
+  calendar: {
+    list: {
+      method: 'GET' as const,
+      path: '/api/calendar',
+      responses: { 200: z.array(z.any()) },
+    },
+    create: {
+      method: 'POST' as const,
+      path: '/api/calendar',
+      input: insertCalendarEventSchema,
+      responses: { 201: z.any(), 400: errorSchemas.validation },
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/calendar/:id',
+      responses: { 204: z.void() },
+    },
+  },
+  newsBookmarks: {
+    list: {
+      method: 'GET' as const,
+      path: '/api/news/bookmarks',
+      responses: { 200: z.array(z.any()) },
+    },
+    create: {
+      method: 'POST' as const,
+      path: '/api/news/bookmarks',
+      input: insertNewsBookmarkSchema,
+      responses: { 201: z.any() },
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/news/bookmarks/:id',
+      responses: { 204: z.void() },
     },
   },
 };

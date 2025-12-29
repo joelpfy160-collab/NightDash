@@ -5,32 +5,25 @@ import { api } from "@shared/routes";
 import { z } from "zod";
 
 async function seedDatabase() {
-  const existingWidgets = await storage.getWidgets();
-  if (existingWidgets.length === 0) {
-    await storage.createWidget({
-      title: "Active Users",
-      type: "stats",
-      content: { value: "1,234", change: "+12%" },
-      isVisible: true,
-    });
-    await storage.createWidget({
-      title: "Revenue",
-      type: "chart",
-      content: { data: [{ name: 'Jan', value: 400 }, { name: 'Feb', value: 300 }, { name: 'Mar', value: 600 }] },
-      isVisible: true,
-    });
-    await storage.createWidget({
-      title: "Recent Activity",
-      type: "list",
-      content: { items: ["User signup", "New order #123", "Server reboot"] },
-      isVisible: true,
-    });
-    await storage.createWidget({
-      title: "System Status",
-      type: "stats",
-      content: { value: "Operational", status: "good" },
-      isVisible: true,
-    });
+  const existingAlarms = await storage.getAlarms();
+  if (existingAlarms.length === 0) {
+    await storage.createAlarm({ time: "07:00", label: "Wake Up", isEnabled: true, daysOfWeek: [1, 2, 3, 4, 5] });
+    await storage.createAlarm({ time: "09:00", label: "Morning Meeting", isEnabled: true, daysOfWeek: [1, 2, 3, 4, 5] });
+  }
+
+  const existingStocks = await storage.getStocks();
+  if (existingStocks.length === 0) {
+    await storage.createStock({ symbol: "AAPL", name: "Apple Inc." });
+    await storage.createStock({ symbol: "GOOGL", name: "Alphabet Inc." });
+    await storage.createStock({ symbol: "MSFT", name: "Microsoft Corporation" });
+    await storage.createStock({ symbol: "TSLA", name: "Tesla Inc." });
+  }
+
+  const existingEvents = await storage.getCalendarEvents();
+  if (existingEvents.length === 0) {
+    await storage.createCalendarEvent({ title: "Team Standup", date: "2024-12-30", time: "10:00", description: "Daily team sync" });
+    await storage.createCalendarEvent({ title: "New Year's Eve", date: "2024-12-31", time: "20:00", description: "Celebration" });
+    await storage.createCalendarEvent({ title: "Project Review", date: "2025-01-02", time: "14:00", description: "Q4 review meeting" });
   }
 }
 
@@ -38,55 +31,109 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // Seed data on startup
   seedDatabase().catch(console.error);
 
-  app.get(api.widgets.list.path, async (req, res) => {
-    const widgets = await storage.getWidgets();
-    res.json(widgets);
+  // Alarms
+  app.get(api.alarms.list.path, async (req, res) => {
+    const alarms = await storage.getAlarms();
+    res.json(alarms);
   });
 
-  app.post(api.widgets.create.path, async (req, res) => {
+  app.post(api.alarms.create.path, async (req, res) => {
     try {
-      const input = api.widgets.create.input.parse(req.body);
-      const widget = await storage.createWidget(input);
-      res.status(201).json(widget);
+      const input = api.alarms.create.input.parse(req.body);
+      const alarm = await storage.createAlarm(input);
+      res.status(201).json(alarm);
     } catch (err) {
       if (err instanceof z.ZodError) {
-        res.status(400).json({
-          message: err.errors[0].message,
-          field: err.errors[0].path.join('.'),
-        });
+        res.status(400).json({ message: err.errors[0].message });
       } else {
         res.status(500).json({ message: "Internal server error" });
       }
     }
   });
 
-  app.put(api.widgets.update.path, async (req, res) => {
-    try {
-      const id = parseInt(req.params.id);
-      const input = api.widgets.update.input.parse(req.body);
-      const widget = await storage.updateWidget(id, input);
-      if (!widget) {
-        return res.status(404).json({ message: "Widget not found" });
-      }
-      res.json(widget);
-    } catch (err) {
-      if (err instanceof z.ZodError) {
-        res.status(400).json({
-          message: err.errors[0].message,
-          field: err.errors[0].path.join('.'),
-        });
-      } else {
-        res.status(500).json({ message: "Internal server error" });
-      }
-    }
-  });
-
-  app.delete(api.widgets.delete.path, async (req, res) => {
+  app.put(api.alarms.update.path, async (req, res) => {
     const id = parseInt(req.params.id);
-    await storage.deleteWidget(id);
+    const input = api.alarms.update.input.parse(req.body);
+    const alarm = await storage.updateAlarm(id, input);
+    if (!alarm) return res.status(404).json({ message: "Alarm not found" });
+    res.json(alarm);
+  });
+
+  app.delete(api.alarms.delete.path, async (req, res) => {
+    const id = parseInt(req.params.id);
+    await storage.deleteAlarm(id);
+    res.status(204).send();
+  });
+
+  // Stocks
+  app.get(api.stocks.list.path, async (req, res) => {
+    const stocks = await storage.getStocks();
+    res.json(stocks);
+  });
+
+  app.post(api.stocks.create.path, async (req, res) => {
+    try {
+      const input = api.stocks.create.input.parse(req.body);
+      const stock = await storage.createStock(input);
+      res.status(201).json(stock);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        res.status(400).json({ message: err.errors[0].message });
+      } else {
+        res.status(500).json({ message: "Internal server error" });
+      }
+    }
+  });
+
+  app.delete(api.stocks.delete.path, async (req, res) => {
+    const id = parseInt(req.params.id);
+    await storage.deleteStock(id);
+    res.status(204).send();
+  });
+
+  // Calendar
+  app.get(api.calendar.list.path, async (req, res) => {
+    const events = await storage.getCalendarEvents();
+    res.json(events);
+  });
+
+  app.post(api.calendar.create.path, async (req, res) => {
+    try {
+      const input = api.calendar.create.input.parse(req.body);
+      const event = await storage.createCalendarEvent(input);
+      res.status(201).json(event);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        res.status(400).json({ message: err.errors[0].message });
+      } else {
+        res.status(500).json({ message: "Internal server error" });
+      }
+    }
+  });
+
+  app.delete(api.calendar.delete.path, async (req, res) => {
+    const id = parseInt(req.params.id);
+    await storage.deleteCalendarEvent(id);
+    res.status(204).send();
+  });
+
+  // News Bookmarks
+  app.get(api.newsBookmarks.list.path, async (req, res) => {
+    const bookmarks = await storage.getNewsBookmarks();
+    res.json(bookmarks);
+  });
+
+  app.post(api.newsBookmarks.create.path, async (req, res) => {
+    const input = api.newsBookmarks.create.input.parse(req.body);
+    const bookmark = await storage.createNewsBookmark(input);
+    res.status(201).json(bookmark);
+  });
+
+  app.delete(api.newsBookmarks.delete.path, async (req, res) => {
+    const id = parseInt(req.params.id);
+    await storage.deleteNewsBookmark(id);
     res.status(204).send();
   });
 

@@ -1,27 +1,47 @@
-import { pgTable, text, serial, boolean, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, boolean, timestamp, jsonb, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
+export const alarms = pgTable("alarms", {
   id: serial("id").primaryKey(),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
-  createdAt: timestamp("created_at").defaultNow(),
+  time: text("time").notNull(),
+  label: text("label"),
+  isEnabled: boolean("is_enabled").default(true),
+  daysOfWeek: jsonb("days_of_week").$type<number[]>().default([]),
 });
 
-export const widgets = pgTable("widgets", {
+export const newsBookmarks = pgTable("news_bookmarks", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
-  type: text("type").notNull(), // 'stats', 'chart', 'list'
-  content: jsonb("content").notNull(),
-  isVisible: boolean("is_visible").default(true),
-  order: serial("order").notNull(),
+  url: text("url").notNull(),
+  source: text("source"),
+  savedAt: timestamp("saved_at").defaultNow(),
 });
 
-export const insertUserSchema = createInsertSchema(users);
-export const insertWidgetSchema = createInsertSchema(widgets).omit({ id: true, order: true });
+export const stockWatchlist = pgTable("stock_watchlist", {
+  id: serial("id").primaryKey(),
+  symbol: text("symbol").notNull().unique(),
+  name: text("name"),
+});
 
-export type User = typeof users.$inferSelect;
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type Widget = typeof widgets.$inferSelect;
-export type InsertWidget = z.infer<typeof insertWidgetSchema>;
+export const calendarEvents = pgTable("calendar_events", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  date: text("date").notNull(),
+  time: text("time"),
+  description: text("description"),
+});
+
+export const insertAlarmSchema = createInsertSchema(alarms).omit({ id: true });
+export const insertNewsBookmarkSchema = createInsertSchema(newsBookmarks).omit({ id: true, savedAt: true });
+export const insertStockSchema = createInsertSchema(stockWatchlist).omit({ id: true });
+export const insertCalendarEventSchema = createInsertSchema(calendarEvents).omit({ id: true });
+
+export type Alarm = typeof alarms.$inferSelect;
+export type InsertAlarm = z.infer<typeof insertAlarmSchema>;
+export type NewsBookmark = typeof newsBookmarks.$inferSelect;
+export type InsertNewsBookmark = z.infer<typeof insertNewsBookmarkSchema>;
+export type StockWatchlistItem = typeof stockWatchlist.$inferSelect;
+export type InsertStock = z.infer<typeof insertStockSchema>;
+export type CalendarEvent = typeof calendarEvents.$inferSelect;
+export type InsertCalendarEvent = z.infer<typeof insertCalendarEventSchema>;
