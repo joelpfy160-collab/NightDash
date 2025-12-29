@@ -215,21 +215,19 @@ function StocksCard() {
   return (
     <div className="mat p-4" data-testid="card-stocks">
       <CardHeader icon={TrendingUp} title="Watchlist" />
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         {(stocks as any[]).map((s: any) => {
           const p = prices[s.symbol] || { price: 0, change: 0 };
           const up = p.change >= 0;
           return (
-            <div key={s.id} className="flex justify-between items-center" data-testid={`stock-${s.symbol}`}>
-              <div>
-                <span className="text-sm font-medium">{s.symbol}</span>
-                <span className="text-xs text-muted-foreground/60 ml-1.5">{s.name?.split(" ")[0]}</span>
+            <div key={s.id} className="flex justify-between items-center text-xs" data-testid={`stock-${s.symbol}`}>
+              <div className="flex items-baseline gap-1">
+                <span className="font-medium tracking-wide">{s.symbol}</span>
               </div>
-              <div className="flex items-center gap-3">
-                <span className="text-sm tabular-nums">${p.price.toFixed(2)}</span>
-                <span className={`text-xs tabular-nums flex items-center gap-0.5 ${up ? "text-emerald-500" : "text-red-400"}`}>
-                  {up ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
-                  {Math.abs(p.change).toFixed(2)}%
+              <div className="flex items-center gap-2">
+                <span className="tabular-nums text-muted-foreground">{p.price.toFixed(2)}</span>
+                <span className={`tabular-nums w-12 text-right ${up ? "text-emerald-500/80" : "text-red-400/80"}`}>
+                  {up ? "+" : ""}{p.change.toFixed(2)}%
                 </span>
               </div>
             </div>
