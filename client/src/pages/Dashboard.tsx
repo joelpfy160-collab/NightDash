@@ -22,12 +22,12 @@ function TimeCard() {
   return (
     <div className="mat p-4" data-testid="card-clock">
       <div className="text-center mb-3">
-        <div className="text-5xl font-bold text-primary tracking-tight" data-testid="text-time">
+        <div className="text-8xl font-bold text-primary tracking-tight" data-testid="text-time">
           {format(time, "h:mm")}
-          <span className="text-2xl ml-1">{format(time, "ss")}</span>
-          <span className="text-xl ml-2 text-muted-foreground">{format(time, "a")}</span>
+          <span className="text-4xl ml-1">{format(time, "ss")}</span>
+          <span className="text-3xl ml-2 text-muted-foreground">{format(time, "a")}</span>
         </div>
-        <div className="text-sm text-muted-foreground" data-testid="text-date">
+        <div className="text-base text-muted-foreground mt-1" data-testid="text-date">
           {format(time, "EEEE, MMMM d, yyyy")}
         </div>
       </div>
