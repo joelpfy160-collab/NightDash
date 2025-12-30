@@ -199,19 +199,15 @@ function AlarmsCard() {
       <CardHeader icon={Bell} title="Alarms" />
       <div className="flex-1 flex flex-col min-h-0">
         <div className="text-xs text-muted-foreground/60 mb-3">Next Alarm</div>
-        <div className="space-y-3 overflow-hidden">
+        <div className="space-y-4 overflow-hidden">
           {(alarms as any[]).slice(0, 3).map((alarm: any, idx: number) => (
-            <div key={alarm.id} className="flex items-start gap-3" data-testid={`alarm-${alarm.id}`}>
-              <div className={`shrink-0 rounded-md ${idx === 0 ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`}>
-                <div className={`px-3 py-2 text-2xl font-bold tabular-nums leading-none ${idx === 0 ? 'text-primary text-glow-blue-sm' : 'text-foreground'}`}>{alarm.time}</div>
-                <div className="flex justify-center gap-0.5 px-2 pb-2 text-[8px]">
-                  {["S","M","T","W","T","F","S"].map((day, d) => (
-                    <span key={d} className={alarm.daysOfWeek?.includes(d) ? "text-primary" : "text-muted-foreground/30"}>{day}</span>
-                  ))}
-                </div>
-              </div>
-              <div className="flex-1 min-w-0 pt-1">
-                <div className="text-sm text-foreground truncate">{alarm.label}</div>
+            <div key={alarm.id} className={`rounded-md p-3 ${idx === 0 ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`} data-testid={`alarm-${alarm.id}`}>
+              <div className={`text-2xl font-bold tabular-nums leading-none ${idx === 0 ? 'text-primary text-glow-blue-sm' : 'text-foreground'}`}>{alarm.time}</div>
+              <div className="text-sm text-foreground mt-1 truncate">{alarm.label}</div>
+              <div className="flex gap-1.5 mt-2 text-[10px]">
+                {["S","M","T","W","T","F","S"].map((day, d) => (
+                  <span key={d} className={alarm.daysOfWeek?.includes(d) ? "text-primary font-medium" : "text-muted-foreground/40"}>{day}</span>
+                ))}
               </div>
             </div>
           ))}
