@@ -249,30 +249,30 @@ function MarketsCard() {
   ];
 
   const stocks = [
-    { sym: "MSFT", name: "Microsoft", price: 487.98, change: +0.88, changePct: +0.18 },
-    { sym: "AMZN", name: "Amazon", price: 227.15, change: +2.78, changePct: +1.24 },
-    { sym: "META", name: "Meta", price: 612.77, change: +3.42, changePct: +0.56 },
-    { sym: "TSLA", name: "Tesla", price: 462.28, change: -10.92, changePct: -2.31 },
-    { sym: "AMD", name: "AMD", price: 119.45, change: +2.19, changePct: +1.87 },
-    { sym: "INTC", name: "Intel", price: 19.82, change: -0.19, changePct: -0.95 },
-    { sym: "CRM", name: "Salesforce", price: 347.22, change: +1.14, changePct: +0.33 },
-    { sym: "ORCL", name: "Oracle", price: 172.56, change: +1.23, changePct: +0.72 },
-    { sym: "ADBE", name: "Adobe", price: 445.89, change: -1.25, changePct: -0.28 },
-    { sym: "NFLX", name: "Netflix", price: 938.12, change: +13.42, changePct: +1.45 },
-    { sym: "AVGO", name: "Broadcom", price: 238.67, change: +2.11, changePct: +0.89 },
-    { sym: "CSCO", name: "Cisco", price: 59.34, change: +0.07, changePct: +0.12 },
-    { sym: "QCOM", name: "Qualcomm", price: 156.78, change: -1.61, changePct: -1.02 },
-    { sym: "TXN", name: "Texas Inst", price: 192.45, change: +0.65, changePct: +0.34 },
-    { sym: "IBM", name: "IBM", price: 227.89, change: +1.52, changePct: +0.67 },
-    { sym: "NOW", name: "ServiceNow", price: 1124.56, change: +13.68, changePct: +1.23 },
-    { sym: "SHOP", name: "Shopify", price: 115.34, change: +2.42, changePct: +2.15 },
-    { sym: "UBER", name: "Uber", price: 62.78, change: +0.61, changePct: +0.98 },
-    { sym: "SQ", name: "Block", price: 94.23, change: -0.43, changePct: -0.45 },
-    { sym: "PLTR", name: "Palantir", price: 80.12, change: +2.49, changePct: +3.21 },
-    { sym: "SNOW", name: "Snowflake", price: 178.45, change: -2.82, changePct: -1.56 },
-    { sym: "PYPL", name: "PayPal", price: 89.34, change: +1.12, changePct: +1.27 },
-    { sym: "SPOT", name: "Spotify", price: 478.92, change: +5.67, changePct: +1.20 },
-    { sym: "ZM", name: "Zoom", price: 78.45, change: -0.89, changePct: -1.12 },
+    { sym: "MSFT", name: "Microsoft Corporation", price: 487.98, change: +0.88, changePct: +0.18 },
+    { sym: "AMZN", name: "Amazon.com Inc.", price: 227.15, change: +2.78, changePct: +1.24 },
+    { sym: "META", name: "Meta Platforms Inc.", price: 612.77, change: +3.42, changePct: +0.56 },
+    { sym: "TSLA", name: "Tesla Inc.", price: 462.28, change: -10.92, changePct: -2.31 },
+    { sym: "AMD", name: "Advanced Micro Devices", price: 119.45, change: +2.19, changePct: +1.87 },
+    { sym: "INTC", name: "Intel Corporation", price: 19.82, change: -0.19, changePct: -0.95 },
+    { sym: "CRM", name: "Salesforce Inc.", price: 347.22, change: +1.14, changePct: +0.33 },
+    { sym: "ORCL", name: "Oracle Corporation", price: 172.56, change: +1.23, changePct: +0.72 },
+    { sym: "ADBE", name: "Adobe Inc.", price: 445.89, change: -1.25, changePct: -0.28 },
+    { sym: "NFLX", name: "Netflix Inc.", price: 938.12, change: +13.42, changePct: +1.45 },
+    { sym: "AVGO", name: "Broadcom Inc.", price: 238.67, change: +2.11, changePct: +0.89 },
+    { sym: "CSCO", name: "Cisco Systems Inc.", price: 59.34, change: +0.07, changePct: +0.12 },
+    { sym: "QCOM", name: "Qualcomm Inc.", price: 156.78, change: -1.61, changePct: -1.02 },
+    { sym: "TXN", name: "Texas Instruments Inc.", price: 192.45, change: +0.65, changePct: +0.34 },
+    { sym: "IBM", name: "IBM Corporation", price: 227.89, change: +1.52, changePct: +0.67 },
+    { sym: "NOW", name: "ServiceNow Inc.", price: 1124.56, change: +13.68, changePct: +1.23 },
+    { sym: "SHOP", name: "Shopify Inc.", price: 115.34, change: +2.42, changePct: +2.15 },
+    { sym: "UBER", name: "Uber Technologies Inc.", price: 62.78, change: +0.61, changePct: +0.98 },
+    { sym: "SQ", name: "Block Inc.", price: 94.23, change: -0.43, changePct: -0.45 },
+    { sym: "PLTR", name: "Palantir Technologies", price: 80.12, change: +2.49, changePct: +3.21 },
+    { sym: "SNOW", name: "Snowflake Inc.", price: 178.45, change: -2.82, changePct: -1.56 },
+    { sym: "PYPL", name: "PayPal Holdings Inc.", price: 89.34, change: +1.12, changePct: +1.27 },
+    { sym: "SPOT", name: "Spotify Technology", price: 478.92, change: +5.67, changePct: +1.20 },
+    { sym: "ZM", name: "Zoom Video Comm.", price: 78.45, change: -0.89, changePct: -1.12 },
   ];
 
   return (
@@ -304,7 +304,7 @@ function MarketsCard() {
           return (
             <div key={s.sym} className="flex items-center text-xs gap-2" data-testid={`stock-${s.sym}`}>
               <div className="font-medium shrink-0 w-12 text-right">{s.sym}</div>
-              <div className="text-muted-foreground/60 shrink-0 w-20 truncate">{s.name}</div>
+              <div className="text-muted-foreground/60 shrink-0 w-36 truncate">{s.name}</div>
               <div className="flex-1 border-b border-dotted border-muted-foreground/20 mb-1" />
               <div className="font-medium tabular-nums shrink-0">${s.price.toFixed(2)}</div>
               <div className={`text-[10px] tabular-nums shrink-0 w-16 text-right ${up ? "text-emerald-500" : "text-red-400"}`}>
