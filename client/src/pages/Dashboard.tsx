@@ -133,28 +133,49 @@ function WeatherCard() {
 function RadarCard() {
   return (
     <div className="mat p-4 flex flex-col h-full" data-testid="card-radar">
-      <CardHeader icon={MapPin} title="Radar" />
-      <div className="flex-1 relative rounded-md overflow-hidden min-h-[200px]">
-        <img 
-          src="https://tile.openstreetmap.org/10/163/395.png"
-          alt="Map"
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
-          style={{ filter: "hue-rotate(180deg) saturate(0.3)" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
-        <div className="absolute inset-0 animate-radar-sweep" style={{ transformOrigin: "center center" }}>
-          <div className="absolute top-1/2 left-1/2 -translate-y-1/2 h-[2px] origin-left bg-gradient-to-r from-primary to-primary/30" style={{ width: "50%" }} />
+      <div className="flex items-center gap-2 mb-3">
+        <MapPin className="h-3.5 w-3.5 text-orange-500" />
+        <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Weather Radar</span>
+        <span className="ml-auto text-[10px] text-muted-foreground">SF Bay Area</span>
+      </div>
+      <div className="flex-1 relative rounded-lg overflow-hidden min-h-[200px]" style={{ background: "radial-gradient(circle at center, #0a1628 0%, #050d1a 100%)" }}>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-[90%] h-[90%] rounded-full border border-cyan-500/10" />
         </div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary glow-blue z-10" />
-        <div className="absolute top-[15%] left-[20%] w-6 h-4 rounded-full bg-emerald-500/50 blur-[3px]" />
-        <div className="absolute top-[25%] left-[45%] w-4 h-3 rounded-full bg-emerald-400/45 blur-[3px]" />
-        <div className="absolute top-[10%] right-[25%] w-8 h-5 rounded-full bg-yellow-500/50 blur-[3px]" />
-        <div className="absolute top-[40%] right-[15%] w-5 h-3 rounded-full bg-emerald-500/40 blur-[3px]" />
-        <div className="absolute top-[55%] right-[40%] w-3 h-3 rounded-full bg-orange-500/35 blur-[3px]" />
-        <div className="absolute bottom-[25%] left-[25%] w-5 h-3 rounded-full bg-emerald-500/45 blur-[3px]" />
-        <div className="absolute bottom-[15%] right-[30%] w-6 h-4 rounded-full bg-yellow-500/45 blur-[3px]" />
-        <div className="absolute bottom-[35%] left-[50%] w-4 h-3 rounded-full bg-red-500/30 blur-[3px]" />
-        <div className="absolute bottom-2 left-2 text-[9px] text-muted-foreground/60">San Francisco Bay Area</div>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-[60%] h-[60%] rounded-full border border-cyan-500/10" />
+        </div>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-[30%] h-[30%] rounded-full border border-cyan-500/10" />
+        </div>
+        <div className="absolute inset-0 animate-radar-sweep" style={{ transformOrigin: "center center" }}>
+          <div className="absolute top-1/2 left-1/2 -translate-y-1/2 h-[2px] origin-left bg-gradient-to-r from-cyan-400 to-cyan-400/20" style={{ width: "45%" }} />
+        </div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-cyan-400 z-10" style={{ boxShadow: "0 0 20px 8px rgba(34, 211, 238, 0.6), 0 0 40px 16px rgba(34, 211, 238, 0.3)" }} />
+        <div className="absolute top-[20%] left-[25%] w-5 h-4 rounded-full bg-emerald-500/60 blur-[4px]" />
+        <div className="absolute top-[30%] left-[55%] w-4 h-3 rounded-full bg-emerald-400/50 blur-[4px]" />
+        <div className="absolute top-[15%] right-[30%] w-6 h-4 rounded-full bg-yellow-500/50 blur-[4px]" />
+        <div className="absolute top-[45%] right-[20%] w-4 h-3 rounded-full bg-emerald-500/45 blur-[4px]" />
+        <div className="absolute top-[60%] right-[45%] w-3 h-3 rounded-full bg-orange-500/40 blur-[4px]" />
+        <div className="absolute bottom-[30%] left-[30%] w-4 h-3 rounded-full bg-emerald-500/50 blur-[4px]" />
+        <div className="absolute bottom-[20%] right-[35%] w-5 h-4 rounded-full bg-yellow-500/50 blur-[4px]" />
+      </div>
+      <div className="flex items-center justify-between mt-3">
+        <div className="flex items-center gap-3 text-[9px]">
+          <div className="flex items-center gap-1">
+            <div className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span className="text-muted-foreground">Light</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <div className="w-2 h-2 rounded-full bg-yellow-500" />
+            <span className="text-muted-foreground">Moderate</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <div className="w-2 h-2 rounded-full bg-red-500" />
+            <span className="text-muted-foreground">Heavy</span>
+          </div>
+        </div>
+        <span className="text-[9px] text-muted-foreground/60">No significant precipitation expected</span>
       </div>
     </div>
   );
