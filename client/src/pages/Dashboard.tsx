@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { queryClient, apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Sunrise, Sunset, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, Volume2, VolumeX, Play, Square, X, Settings, Trash2, Plus } from "lucide-react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isToday, getDay } from "date-fns";
 
@@ -478,6 +479,7 @@ function NewsCard() {
 }
 
 function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { toast } = useToast();
   const { data: alarms = [] } = useQuery({ queryKey: ["/api/alarms"] });
   const { data: stocks = [] } = useQuery({ queryKey: ["/api/stocks"] });
   const [location, setLocation] = useState({ city: "Mooresville", state: "NC", zip: "28117" });
@@ -544,12 +546,20 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
 
   const createStock = useMutation({
     mutationFn: async (stock: { symbol: string; name: string; shares: number }) => {
-      await apiRequest("POST", "/api/stocks", stock);
+      const res = await apiRequest("POST", "/api/stocks", stock);
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.message || "Failed to add stock");
+      }
+      return res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/stocks"] });
       queryClient.invalidateQueries({ queryKey: ["/api/stocks/live"] });
       setNewStock({ symbol: "", name: "", shares: 0 });
+    },
+    onError: (error: Error) => {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
     },
   });
 

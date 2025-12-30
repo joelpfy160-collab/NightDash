@@ -124,11 +124,14 @@ export async function registerRoutes(
       const input = api.stocks.create.input.parse(req.body);
       const stock = await storage.createStock(input);
       res.status(201).json(stock);
-    } catch (err) {
+    } catch (err: any) {
+      console.error("Stock create error:", err);
       if (err instanceof z.ZodError) {
         res.status(400).json({ message: err.errors[0].message });
+      } else if (err?.code === '23505') {
+        res.status(400).json({ message: "Stock symbol already exists" });
       } else {
-        res.status(500).json({ message: "Internal server error" });
+        res.status(500).json({ message: err?.message || "Internal server error" });
       }
     }
   });
