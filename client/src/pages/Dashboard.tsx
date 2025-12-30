@@ -118,11 +118,12 @@ function WeatherCard() {
         </div>
       </div>
       <div className="pt-2 mt-2 border-t border-border/30">
-        <div className="relative w-full h-16 rounded overflow-hidden">
-          <iframe
-            src="https://www.timeanddate.com/scripts/sunmap.php?iso=now"
-            className="absolute inset-0 w-full h-full border-0 scale-150"
-            style={{ filter: "brightness(0.9) contrast(1.1)" }}
+        <div className="relative w-full h-14 rounded overflow-hidden">
+          <img
+            src="https://www.timeanddate.com/scripts/sunmap.php"
+            alt="Day/Night World Map"
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ filter: "brightness(0.85) saturate(1.2)", objectPosition: "center 40%" }}
           />
         </div>
       </div>
