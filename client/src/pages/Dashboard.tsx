@@ -118,7 +118,7 @@ function WeatherCard() {
         </div>
       </div>
       <div className="pt-2 mt-2 border-t border-border/30">
-        <div className="relative w-full h-[4.2rem] rounded overflow-hidden">
+        <div className="relative w-full h-[4.8rem] rounded overflow-hidden">
           <img
             src="https://www.timeanddate.com/scripts/sunmap.php"
             alt="Day/Night World Map"
