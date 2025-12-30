@@ -533,7 +533,7 @@ export default function Dashboard() {
         </div>
         
         {/* Row 2: Markets | 10-Day Forecast | Headlines */}
-        <div className="grid grid-cols-6 gap-3">
+        <div className="grid grid-cols-6 gap-3 mt-1">
           <div className="col-span-2">
             <MarketsCard />
           </div>
