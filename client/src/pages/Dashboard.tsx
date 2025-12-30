@@ -626,9 +626,9 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
                       <div className="font-bold tabular-nums text-primary">{alarm.time}</div>
                       <div className="text-xs text-muted-foreground">{alarm.label || "No label"}</div>
                     </div>
-                    <div className="flex gap-1">
+                    <div className="flex gap-2">
                       {dayNames.map((d, i) => (
-                        <span key={i} className={`text-[10px] ${alarm.daysOfWeek?.includes(i) ? 'text-primary font-bold' : 'text-muted-foreground/40'}`}>{d}</span>
+                        <span key={i} className={`w-8 h-8 flex items-center justify-center rounded text-sm font-medium ${alarm.daysOfWeek?.includes(i) ? 'bg-primary text-primary-foreground' : 'bg-muted/50 text-muted-foreground/40'}`}>{d}</span>
                       ))}
                     </div>
                     <Button
@@ -670,7 +670,7 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
                   </div>
                   <div className="space-y-1">
                     <Label className="text-xs">Days</Label>
-                    <div className="flex gap-1">
+                    <div className="flex gap-2">
                       {dayNames.map((d, i) => (
                         <button
                           key={i}
@@ -680,7 +680,7 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
                               : [...newAlarm.daysOfWeek, i];
                             setNewAlarm({ ...newAlarm, daysOfWeek: days });
                           }}
-                          className={`w-6 h-6 text-[10px] rounded ${newAlarm.daysOfWeek.includes(i) ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}
+                          className={`w-8 h-8 text-sm font-medium rounded ${newAlarm.daysOfWeek.includes(i) ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}
                           data-testid={`button-day-${i}`}
                         >
                           {d}
