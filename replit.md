@@ -2,11 +2,26 @@
 
 ## Overview
 
-NightDash is a personal dashboard application built with a React frontend and Express backend. It provides widgets for time/calendar display, alarms, stock watchlist, calendar events, and news bookmarks. The application uses a dark "Nightly" theme by default and is designed for single-user productivity tracking.
+NightDash is a professional standby mode/kiosk-style news dashboard featuring: large real-time clock with 30-day calendar, detailed weather information with radar, 10-day forecast, stock watchlist with market indices, news headlines, calendar events, and alarms. Designed for continuous display with dark theme.
 
 ## User Preferences
 
-Preferred communication style: Simple, everyday language.
+- Preferred communication style: Simple, everyday language.
+- Design: Blue primary color for time and calendar highlights, orange for titles and blinking colon
+- Time display: Bold, large, blue with orange blinking colon
+- Titles: Bold and orange across all cards
+- 6 market indices displayed horizontally in Watchlist (DJI, SPX, IXIC, RUT, VIX, TNX)
+- Dotted leader lines between stock symbols and prices
+- Descriptive weather conditions (2+ words) in forecast
+- Radar: Centered with sweep arm attached to center dot, fills the card
+
+## Recent Changes (December 30, 2025)
+
+- Made time display blue to match calendar highlight
+- Made all card titles orange with icons
+- Added blinking orange colon in time display
+- Improved weather card alignment for humidity/pressure values
+- Redesigned radar to fill card with centered sweep animation
 
 ## System Architecture
 
