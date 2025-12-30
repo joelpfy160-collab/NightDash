@@ -547,10 +547,6 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
   const createStock = useMutation({
     mutationFn: async (stock: { symbol: string; name: string; shares: number }) => {
       const res = await apiRequest("POST", "/api/stocks", stock);
-      if (!res.ok) {
-        const data = await res.json();
-        throw new Error(data.message || "Failed to add stock");
-      }
       return res.json();
     },
     onSuccess: () => {
@@ -575,11 +571,15 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
 
   const updateStock = useMutation({
     mutationFn: async ({ id, ...changes }: { id: number; shares?: number }) => {
-      await apiRequest("PATCH", `/api/stocks/${id}`, changes);
+      const res = await apiRequest("PATCH", `/api/stocks/${id}`, changes);
+      return res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/stocks"] });
       queryClient.invalidateQueries({ queryKey: ["/api/stocks/live"] });
+    },
+    onError: (error: Error) => {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
     },
   });
 
@@ -593,11 +593,15 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
 
   const saveAllStocks = async () => {
     setSavingStocks(true);
-    for (const [id, changes] of Object.entries(editedStocks)) {
-      await updateStock.mutateAsync({ id: Number(id), ...changes });
+    try {
+      for (const [id, changes] of Object.entries(editedStocks)) {
+        await updateStock.mutateAsync({ id: Number(id), ...changes });
+      }
+      setEditedStocks({});
+      setTimeout(() => setSavingStocks(false), 800);
+    } catch (error) {
+      setSavingStocks(false);
     }
-    setEditedStocks({});
-    setSavingStocks(false);
   };
 
   const dayNames = ["S", "M", "T", "W", "T", "F", "S"];
