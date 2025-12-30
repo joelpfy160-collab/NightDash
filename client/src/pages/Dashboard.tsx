@@ -209,12 +209,12 @@ function AlarmsCard() {
         <div className="text-xs text-muted-foreground/60 mb-3">Next Alarm</div>
         <div className="space-y-1.5 overflow-hidden flex-1">
           {sortedAlarms.slice(0, 3).map((alarm: any, idx: number) => (
-            <div key={alarm.id} className={`rounded-md px-3 py-2 ${!alarm.isEnabled ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`} data-testid={`alarm-${alarm.id}`}>
-              <div className={`text-xl font-bold tabular-nums leading-none ${!alarm.isEnabled ? 'text-primary text-glow-blue-sm' : 'text-muted-foreground/50'}`}>{alarm.time}</div>
-              <div className={`text-xs mt-0.5 truncate ${!alarm.isEnabled ? 'text-foreground' : 'text-muted-foreground/50'}`}>{alarm.label}</div>
+            <div key={alarm.id} className="rounded-md px-3 py-2 bg-primary/20 glow-blue-sm" data-testid={`alarm-${alarm.id}`}>
+              <div className="text-xl font-bold tabular-nums leading-none text-primary text-glow-blue-sm">{alarm.time}</div>
+              <div className="text-xs mt-0.5 truncate text-foreground">{alarm.label}</div>
               <div className="flex gap-2 mt-1.5 text-[11px]">
                 {["S","M","T","W","T","F","S"].map((day, d) => (
-                  <span key={d} className={alarm.daysOfWeek?.includes(d) && !alarm.isEnabled ? "text-primary font-semibold" : "text-muted-foreground/40"}>{day}</span>
+                  <span key={d} className={alarm.daysOfWeek?.includes(d) ? "text-primary font-semibold" : "text-muted-foreground/40"}>{day}</span>
                 ))}
               </div>
             </div>
