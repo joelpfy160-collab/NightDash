@@ -482,17 +482,17 @@ function Header() {
           <span className="text-[10px] text-muted-foreground/50">v0.78</span>
         </div>
         <div className="flex items-center gap-1 ml-4">
-          <button className="w-7 h-7 rounded-md bg-muted/40 flex items-center justify-center hover:bg-muted/60 transition-colors" data-testid="button-volume-down">
-            <VolumeX className="w-3.5 h-3.5 text-muted-foreground" />
+          <button className="w-7 h-7 rounded-md bg-primary/20 glow-blue-sm flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-volume-down">
+            <VolumeX className="w-3.5 h-3.5 text-primary" />
           </button>
-          <button className="w-7 h-7 rounded-md bg-muted/40 flex items-center justify-center hover:bg-muted/60 transition-colors" data-testid="button-volume-up">
-            <Volume2 className="w-3.5 h-3.5 text-muted-foreground" />
+          <button className="w-7 h-7 rounded-md bg-primary/20 glow-blue-sm flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-volume-up">
+            <Volume2 className="w-3.5 h-3.5 text-primary" />
           </button>
-          <button className="w-7 h-7 rounded-md bg-emerald-500/20 flex items-center justify-center hover:bg-emerald-500/30 transition-colors ml-1" data-testid="button-start">
-            <Play className="w-3.5 h-3.5 text-emerald-400" />
+          <button className="w-7 h-7 rounded-md bg-primary/20 glow-blue-sm flex items-center justify-center hover:bg-primary/30 transition-colors ml-1" data-testid="button-start">
+            <Play className="w-3.5 h-3.5 text-primary" />
           </button>
-          <button className="w-7 h-7 rounded-md bg-red-500/20 flex items-center justify-center hover:bg-red-500/30 transition-colors" data-testid="button-stop">
-            <Square className="w-3.5 h-3.5 text-red-400" />
+          <button className="w-7 h-7 rounded-md bg-primary/20 glow-blue-sm flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-stop">
+            <Square className="w-3.5 h-3.5 text-primary" />
           </button>
         </div>
       </div>
