@@ -927,7 +927,11 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
                     />
                   </div>
                   <Button
-                    onClick={() => createStock.mutate(newStock)}
+                    type="button"
+                    onClick={() => {
+                      console.log("Add stock clicked:", newStock);
+                      createStock.mutate(newStock);
+                    }}
                     disabled={!newStock.symbol || createStock.isPending}
                     className="glow-blue-sm"
                     data-testid="button-add-stock"
