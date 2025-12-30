@@ -135,10 +135,9 @@
   z-index: 0;
 }
 
-/* Mat surface - clean background with blue shadow */
+/* Mat surface - clean background */
 .mat {
   @apply bg-card rounded-lg border border-border/30;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25), 0 8px 24px rgba(59, 130, 246, 0.15);
 }
 
 /* Custom Scrollbar */
