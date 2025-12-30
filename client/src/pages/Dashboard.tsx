@@ -226,8 +226,8 @@ function AlarmsCard() {
               onClick={() => toggleAlarm.mutate({ id: alarm.id, isEnabled: !alarm.isEnabled })}
               className={`flex-1 py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${
                 alarm.isEnabled 
-                  ? 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30' 
-                  : 'bg-red-500/20 text-red-400 hover:bg-red-500/30'
+                  ? 'bg-red-500/20 text-red-400 hover:bg-red-500/30' 
+                  : 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30'
               }`}
               data-testid={`button-toggle-alarm-${idx + 1}`}
             >
