@@ -848,7 +848,7 @@ function Header({ onSettingsClick }: { onSettingsClick: () => void }) {
           </Button>
           <div className="w-px h-5 bg-primary/30 mx-1" />
           <Sun className="w-3.5 h-3.5 text-primary/50 ml-1" />
-          <div className="w-16 h-1.5 bg-muted/50 rounded-full overflow-hidden">
+          <div className="w-48 h-3 bg-muted/50 rounded-full overflow-hidden">
             <div className="h-full bg-primary rounded-full glow-blue-sm" style={{ width: "100%" }} />
           </div>
         </div>
