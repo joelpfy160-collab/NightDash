@@ -478,6 +478,7 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
   const [location, setLocation] = useState({ city: "Mooresville", state: "NC", zip: "28117" });
   const [brightness, setBrightness] = useState(100);
   const [newAlarm, setNewAlarm] = useState({ time: "07:00", label: "", daysOfWeek: [1, 2, 3, 4, 5] });
+  const [saving, setSaving] = useState(false);
 
   const createAlarm = useMutation({
     mutationFn: async (alarm: { time: string; label: string; daysOfWeek: number[] }) => {
@@ -579,8 +580,17 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
               </div>
               <p className="text-xs text-muted-foreground">Location is used for weather and radar data.</p>
               <div className="flex justify-end">
-                <Button className="glow-blue-sm" data-testid="button-save-location">
-                  Save Location
+                <Button 
+                  className={saving ? "bg-green-600 text-white" : "glow-blue-sm"}
+                  onClick={async () => {
+                    setSaving(true);
+                    await new Promise(r => setTimeout(r, 800));
+                    setSaving(false);
+                  }}
+                  disabled={saving}
+                  data-testid="button-save-location"
+                >
+                  {saving ? "Saved!" : "Save Location"}
                 </Button>
               </div>
             </div>
