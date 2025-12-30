@@ -67,9 +67,9 @@ function TimeCard() {
 
 function WeatherCard() {
   const weather = { 
-    temp: 72, high: 78, low: 62, feelsLike: 70, condition: "Partly Cloudy", 
-    humidity: 45, wind: 8, windDir: "NW", pressure: 30.12, visibility: 10,
-    dewPoint: 52, uvIndex: 4
+    temp: 48, high: 54, low: 32, feelsLike: 44, condition: "Partly Cloudy", 
+    humidity: 62, wind: 6, windDir: "SW", pressure: 30.24, visibility: 10,
+    dewPoint: 36, uvIndex: 2
   };
 
   return (
@@ -136,11 +136,11 @@ function RadarCard() {
       <div className="flex items-center gap-2 mb-3">
         <MapPin className="h-3.5 w-3.5 text-orange-500" />
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Weather Radar</span>
-        <span className="ml-auto text-[10px] text-muted-foreground">SF Bay Area</span>
+        <span className="ml-auto text-[10px] text-muted-foreground">Mooresville, NC</span>
       </div>
       <div className="flex-1 relative rounded-lg overflow-hidden min-h-[200px]">
         <iframe
-          src="https://embed.windy.com/embed2.html?lat=37.75&lon=-122.4&zoom=8&level=surface&overlay=radar&menu=&message=&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=37.75&detailLon=-122.4&metricWind=default&metricTemp=default&radarRange=-1"
+          src="https://embed.windy.com/embed2.html?lat=35.58&lon=-80.82&zoom=8&level=surface&overlay=radar&menu=&message=&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=35.58&detailLon=-80.82&metricWind=default&metricTemp=default&radarRange=-1"
           className="absolute inset-0 w-full h-full border-0"
           style={{ filter: "brightness(0.85)" }}
         />
@@ -314,16 +314,16 @@ function CalendarCard() {
 
 function ForecastCard() {
   const forecast = [
-    { day: "Today", date: "Dec 28", high: 72, low: 62, icon: "cloud", cond: "Partly Cl...", precip: 0, wind: 8, time: "7:12" }, 
-    { day: "Sun", date: "Dec 29", high: 75, low: 60, icon: "sun", cond: "Sunny", precip: 0, wind: 6, time: "7:12" },
-    { day: "Mon", date: "Dec 30", high: 72, low: 58, icon: "cloud", cond: "Cloudy", precip: 10, wind: 12, time: "7:13" }, 
-    { day: "Tue", date: "Dec 31", high: 70, low: 55, icon: "rain", cond: "Showers", precip: 45, wind: 15, time: "7:13" },
-    { day: "Wed", date: "Jan 1", high: 73, low: 57, icon: "sun", cond: "Sunny", precip: 0, wind: 8, time: "7:13" }, 
-    { day: "Thu", date: "Jan 2", high: 76, low: 60, icon: "sun", cond: "Clear", precip: 0, wind: 5, time: "7:14" },
-    { day: "Fri", date: "Jan 3", high: 79, low: 63, icon: "cloud", cond: "Clouds", precip: 5, wind: 7, time: "7:14" }, 
-    { day: "Sat", date: "Jan 4", high: 80, low: 64, icon: "sun", cond: "Warm", precip: 0, wind: 4, time: "7:14" },
-    { day: "Sun", date: "Jan 5", high: 77, low: 61, icon: "cloud", cond: "Overcast", precip: 15, wind: 10, time: "7:15" }, 
-    { day: "Mon", date: "Jan 6", high: 74, low: 58, icon: "rain", cond: "Rain", precip: 60, wind: 18, time: "7:15" },
+    { day: "Today", date: "Dec 30", high: 54, low: 32, icon: "cloud", cond: "Partly Cloudy", precip: 0, wind: 6, time: "7:27" }, 
+    { day: "Tue", date: "Dec 31", high: 58, low: 38, icon: "sun", cond: "Mostly Sunny", precip: 0, wind: 5, time: "7:27" },
+    { day: "Wed", date: "Jan 1", high: 52, low: 35, icon: "cloud", cond: "Cloudy", precip: 20, wind: 8, time: "7:27" }, 
+    { day: "Thu", date: "Jan 2", high: 48, low: 30, icon: "rain", cond: "Rain Likely", precip: 65, wind: 12, time: "7:28" },
+    { day: "Fri", date: "Jan 3", high: 45, low: 28, icon: "cloud", cond: "Mostly Cloudy", precip: 10, wind: 10, time: "7:28" }, 
+    { day: "Sat", date: "Jan 4", high: 50, low: 32, icon: "sun", cond: "Sunny", precip: 0, wind: 5, time: "7:28" },
+    { day: "Sun", date: "Jan 5", high: 55, low: 36, icon: "sun", cond: "Clear Skies", precip: 0, wind: 4, time: "7:28" }, 
+    { day: "Mon", date: "Jan 6", high: 58, low: 40, icon: "cloud", cond: "Partly Cloudy", precip: 5, wind: 6, time: "7:28" },
+    { day: "Tue", date: "Jan 7", high: 52, low: 34, icon: "rain", cond: "Showers", precip: 45, wind: 14, time: "7:29" }, 
+    { day: "Wed", date: "Jan 8", high: 46, low: 28, icon: "cloud", cond: "Cloudy", precip: 15, wind: 8, time: "7:29" },
   ];
   
   const getIcon = (i: string) => {
@@ -339,7 +339,7 @@ function ForecastCard() {
       <div className="flex items-center gap-2 mb-3">
         <Thermometer className="h-3.5 w-3.5 text-orange-500" />
         <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">10-Day Forecast</span>
-        <span className="ml-auto text-[10px] text-muted-foreground">San Francisco</span>
+        <span className="ml-auto text-[10px] text-muted-foreground">Mooresville, NC</span>
       </div>
       <div className="space-y-1">
         {forecast.map((d, i) => (
