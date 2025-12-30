@@ -183,16 +183,18 @@ function RadarCard() {
 
 function AlarmsCard() {
   const { data: alarms = [] } = useQuery({ queryKey: ["/api/alarms"] });
+  const allOff = (alarms as any[]).every((a: any) => !a.isEnabled);
   const toggleAlarm = useMutation({
     mutationFn: async ({ id, isEnabled }: { id: number; isEnabled: boolean }) => {
       await apiRequest("PUT", `/api/alarms/${id}`, { isEnabled });
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/alarms"] }),
   });
-  const turnOffAll = useMutation({
+  const toggleAll = useMutation({
     mutationFn: async () => {
+      const newState = allOff;
       for (const alarm of alarms as any[]) {
-        await apiRequest("PUT", `/api/alarms/${alarm.id}`, { isEnabled: false });
+        await apiRequest("PUT", `/api/alarms/${alarm.id}`, { isEnabled: newState });
       }
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/alarms"] }),
@@ -206,23 +208,27 @@ function AlarmsCard() {
         <div className="text-xs text-muted-foreground/60 mb-3">Next Alarm</div>
         <div className="space-y-1.5 overflow-hidden flex-1">
           {(alarms as any[]).slice(0, 3).map((alarm: any, idx: number) => (
-            <div key={alarm.id} className={`rounded-md px-3 py-2 ${idx === 0 ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`} data-testid={`alarm-${alarm.id}`}>
-              <div className={`text-xl font-bold tabular-nums leading-none ${idx === 0 ? 'text-primary text-glow-blue-sm' : 'text-foreground'}`}>{alarm.time}</div>
-              <div className="text-xs text-foreground mt-0.5 truncate">{alarm.label}</div>
+            <div key={alarm.id} className={`rounded-md px-3 py-2 ${idx === 0 && !allOff ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`} data-testid={`alarm-${alarm.id}`}>
+              <div className={`text-xl font-bold tabular-nums leading-none ${idx === 0 && !allOff ? 'text-primary text-glow-blue-sm' : allOff ? 'text-muted-foreground/50' : 'text-foreground'}`}>{alarm.time}</div>
+              <div className={`text-xs mt-0.5 truncate ${allOff ? 'text-muted-foreground/50' : 'text-foreground'}`}>{alarm.label}</div>
               <div className="flex gap-1 mt-1 text-[9px]">
                 {["S","M","T","W","T","F","S"].map((day, d) => (
-                  <span key={d} className={alarm.daysOfWeek?.includes(d) ? "text-primary font-medium" : "text-muted-foreground/40"}>{day}</span>
+                  <span key={d} className={alarm.daysOfWeek?.includes(d) && !allOff ? "text-primary font-medium" : "text-muted-foreground/40"}>{day}</span>
                 ))}
               </div>
             </div>
           ))}
         </div>
         <button
-          onClick={() => turnOffAll.mutate()}
-          className="mt-3 w-full py-2 text-xs font-bold uppercase tracking-wider bg-red-500/20 text-red-400 rounded-md hover:bg-red-500/30 transition-colors"
-          data-testid="button-turn-off-all-alarms"
+          onClick={() => toggleAll.mutate()}
+          className={`mt-3 w-full py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${
+            allOff 
+              ? 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30' 
+              : 'bg-red-500/20 text-red-400 hover:bg-red-500/30'
+          }`}
+          data-testid="button-toggle-all-alarms"
         >
-          TURN OFF ALL ALARMS
+          {allOff ? 'TURN ON ALL ALARMS' : 'TURN OFF ALL ALARMS'}
         </button>
       </div>
     </div>
