@@ -183,7 +183,8 @@ function RadarCard() {
 
 function AlarmsCard() {
   const { data: alarms = [] } = useQuery({ queryKey: ["/api/alarms"] });
-  const allOff = (alarms as any[]).every((a: any) => !a.isEnabled);
+  const sortedAlarms = [...(alarms as any[])].sort((a, b) => a.time.localeCompare(b.time));
+  const allOff = sortedAlarms.every((a: any) => !a.isEnabled);
   const toggleAlarm = useMutation({
     mutationFn: async ({ id, isEnabled }: { id: number; isEnabled: boolean }) => {
       await apiRequest("PUT", `/api/alarms/${id}`, { isEnabled });
@@ -193,7 +194,7 @@ function AlarmsCard() {
   const toggleAll = useMutation({
     mutationFn: async () => {
       const newState = allOff;
-      for (const alarm of alarms as any[]) {
+      for (const alarm of sortedAlarms) {
         await apiRequest("PUT", `/api/alarms/${alarm.id}`, { isEnabled: newState });
       }
     },
@@ -207,7 +208,7 @@ function AlarmsCard() {
       <div className="flex-1 flex flex-col min-h-0">
         <div className="text-xs text-muted-foreground/60 mb-3">Next Alarm</div>
         <div className="space-y-1.5 overflow-hidden flex-1">
-          {(alarms as any[]).slice(0, 3).map((alarm: any, idx: number) => (
+          {sortedAlarms.slice(0, 3).map((alarm: any, idx: number) => (
             <div key={alarm.id} className={`rounded-md px-3 py-2 ${idx === 0 && alarm.isEnabled ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`} data-testid={`alarm-${alarm.id}`}>
               <div className={`text-xl font-bold tabular-nums leading-none ${idx === 0 && alarm.isEnabled ? 'text-primary text-glow-blue-sm' : !alarm.isEnabled ? 'text-muted-foreground/50' : 'text-foreground'}`}>{alarm.time}</div>
               <div className={`text-xs mt-0.5 truncate ${!alarm.isEnabled ? 'text-muted-foreground/50' : 'text-foreground'}`}>{alarm.label}</div>
@@ -220,7 +221,7 @@ function AlarmsCard() {
           ))}
         </div>
         <div className="mt-3 flex gap-2">
-          {(alarms as any[]).slice(0, 3).map((alarm: any, idx: number) => (
+          {sortedAlarms.slice(0, 3).map((alarm: any, idx: number) => (
             <button
               key={alarm.id}
               onClick={() => toggleAlarm.mutate({ id: alarm.id, isEnabled: !alarm.isEnabled })}
