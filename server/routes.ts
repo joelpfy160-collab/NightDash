@@ -98,7 +98,11 @@ export async function registerRoutes(
 
   app.patch("/api/alarms/:id", async (req, res) => {
     const id = parseInt(req.params.id);
-    const alarm = await storage.updateAlarm(id, req.body);
+    const updates = req.body;
+    if (Object.keys(updates).length === 0) {
+      return res.status(400).json({ message: "No fields to update" });
+    }
+    const alarm = await storage.updateAlarm(id, updates);
     if (!alarm) return res.status(404).json({ message: "Alarm not found" });
     res.json(alarm);
   });

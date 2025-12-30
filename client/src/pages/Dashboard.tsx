@@ -500,8 +500,8 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
   });
 
   const updateAlarm = useMutation({
-    mutationFn: async ({ id, daysOfWeek }: { id: number; daysOfWeek: number[] }) => {
-      await apiRequest("PATCH", `/api/alarms/${id}`, { daysOfWeek });
+    mutationFn: async ({ id, ...changes }: { id: number; daysOfWeek?: number[]; time?: string }) => {
+      await apiRequest("PATCH", `/api/alarms/${id}`, changes);
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/alarms"] }),
   });
