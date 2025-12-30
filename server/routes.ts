@@ -230,6 +230,32 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
+  // Sunrise/Sunset times based on coordinates
+  app.get("/api/sun-times", async (req, res) => {
+    try {
+      const { lat, lng } = req.query;
+      if (!lat || !lng) {
+        return res.status(400).json({ message: "lat and lng required" });
+      }
+      const response = await fetch(
+        `https://api.sunrisesunset.io/json?lat=${lat}&lng=${lng}&timezone=America/New_York&time_format=12`
+      );
+      const data = await response.json();
+      if (data.status !== "OK") {
+        return res.status(500).json({ message: "Sun times API error" });
+      }
+      res.json({
+        sunrise: data.results.sunrise,
+        sunset: data.results.sunset,
+        solarNoon: data.results.solar_noon,
+        dayLength: data.results.day_length,
+      });
+    } catch (err) {
+      console.error("Sun times API error:", err);
+      res.status(500).json({ message: "Failed to fetch sun times" });
+    }
+  });
+
   // Live Stock Quotes via Finnhub
   app.get("/api/stocks/live", async (req, res) => {
     try {

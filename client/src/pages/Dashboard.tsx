@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, Volume2, VolumeX, Play, Square, X, Settings, Trash2, Plus } from "lucide-react";
+import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Sunrise, Sunset, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, Volume2, VolumeX, Play, Square, X, Settings, Trash2, Plus } from "lucide-react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isToday, getDay } from "date-fns";
 
 function CardHeader({ icon: Icon, title }: { icon: any; title: string }) {
@@ -77,6 +77,15 @@ function WeatherCard() {
     dewPoint: 36, uvIndex: 2
   };
 
+  const { data: sunTimes } = useQuery({
+    queryKey: ["/api/sun-times", { lat: 35.58, lng: -80.82 }],
+    queryFn: async () => {
+      const res = await fetch("/api/sun-times?lat=35.58&lng=-80.82");
+      return res.json();
+    },
+    refetchInterval: 60 * 60 * 1000,
+  });
+
   return (
     <div className="mat p-4 h-full flex flex-col overflow-hidden" data-testid="card-weather">
       <CardHeader icon={Cloud} title="Weather" />
@@ -123,7 +132,19 @@ function WeatherCard() {
         </div>
       </div>
       <div className="pt-2 mt-2 border-t border-border/30">
-        <div className="relative w-full h-[6.2rem] rounded overflow-hidden">
+        <div className="flex items-center justify-between text-xs mb-2">
+          <div className="flex items-center gap-2">
+            <Sunrise className="h-3.5 w-3.5 text-amber-400" />
+            <span className="text-muted-foreground">Sunrise</span>
+            <span className="tabular-nums text-foreground">{sunTimes?.sunrise || "—"}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Sunset className="h-3.5 w-3.5 text-orange-500" />
+            <span className="text-muted-foreground">Sunset</span>
+            <span className="tabular-nums text-foreground">{sunTimes?.sunset || "—"}</span>
+          </div>
+        </div>
+        <div className="relative w-full h-[5rem] rounded overflow-hidden">
           <img
             src="https://www.timeanddate.com/scripts/sunmap.php"
             alt="Day/Night World Map"
@@ -825,6 +846,11 @@ function Header({ onSettingsClick }: { onSettingsClick: () => void }) {
           <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-stop">
             <Square className="w-4 h-4 text-primary" />
           </Button>
+          <div className="w-px h-5 bg-primary/30 mx-1" />
+          <Sun className="w-3.5 h-3.5 text-primary/50 ml-1" />
+          <div className="w-16 h-1.5 bg-muted/50 rounded-full overflow-hidden">
+            <div className="h-full bg-primary rounded-full glow-blue-sm" style={{ width: "100%" }} />
+          </div>
         </div>
       </div>
       <div className="flex items-center gap-4">
@@ -840,13 +866,6 @@ function Header({ onSettingsClick }: { onSettingsClick: () => void }) {
               <path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
             </svg>
           </button>
-        </div>
-        <div className="flex items-center gap-2">
-          <Sun className="w-3.5 h-3.5 text-muted-foreground/50" />
-          <div className="w-20 h-1.5 bg-muted/50 rounded-full overflow-hidden">
-            <div className="h-full bg-primary rounded-full glow-blue-sm" style={{ width: "100%" }} />
-          </div>
-          <span className="text-xs text-muted-foreground tabular-nums">100%</span>
         </div>
       </div>
     </div>
