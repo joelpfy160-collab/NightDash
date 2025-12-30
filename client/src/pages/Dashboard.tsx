@@ -304,37 +304,56 @@ function CalendarCard() {
 
 function ForecastCard() {
   const forecast = [
-    { day: "Today", high: 72, low: 62, icon: "cloud", cond: "Partly Cloudy" }, 
-    { day: "Tue", high: 75, low: 60, icon: "sun", cond: "Sunny" },
-    { day: "Wed", high: 72, low: 58, icon: "cloud", cond: "Cloudy" }, 
-    { day: "Thu", high: 70, low: 55, icon: "rain", cond: "Showers" },
-    { day: "Fri", high: 73, low: 57, icon: "sun", cond: "Sunny" }, 
-    { day: "Sat", high: 76, low: 60, icon: "sun", cond: "Clear" },
-    { day: "Sun", high: 79, low: 63, icon: "cloud", cond: "Clouds" }, 
-    { day: "Mon", high: 80, low: 64, icon: "sun", cond: "Warm" },
-    { day: "Tue", high: 77, low: 61, icon: "cloud", cond: "Overcast" }, 
-    { day: "Wed", high: 74, low: 58, icon: "rain", cond: "Rain" },
+    { day: "Today", date: "Dec 28", high: 72, low: 62, icon: "cloud", cond: "Partly Cl...", precip: 0, wind: 8, time: "7:12" }, 
+    { day: "Sun", date: "Dec 29", high: 75, low: 60, icon: "sun", cond: "Sunny", precip: 0, wind: 6, time: "7:12" },
+    { day: "Mon", date: "Dec 30", high: 72, low: 58, icon: "cloud", cond: "Cloudy", precip: 10, wind: 12, time: "7:13" }, 
+    { day: "Tue", date: "Dec 31", high: 70, low: 55, icon: "rain", cond: "Showers", precip: 45, wind: 15, time: "7:13" },
+    { day: "Wed", date: "Jan 1", high: 73, low: 57, icon: "sun", cond: "Sunny", precip: 0, wind: 8, time: "7:13" }, 
+    { day: "Thu", date: "Jan 2", high: 76, low: 60, icon: "sun", cond: "Clear", precip: 0, wind: 5, time: "7:14" },
+    { day: "Fri", date: "Jan 3", high: 79, low: 63, icon: "cloud", cond: "Clouds", precip: 5, wind: 7, time: "7:14" }, 
+    { day: "Sat", date: "Jan 4", high: 80, low: 64, icon: "sun", cond: "Warm", precip: 0, wind: 4, time: "7:14" },
+    { day: "Sun", date: "Jan 5", high: 77, low: 61, icon: "cloud", cond: "Overcast", precip: 15, wind: 10, time: "7:15" }, 
+    { day: "Mon", date: "Jan 6", high: 74, low: 58, icon: "rain", cond: "Rain", precip: 60, wind: 18, time: "7:15" },
   ];
   
   const getIcon = (i: string) => {
-    const cls = "h-4 w-4";
+    const cls = "h-5 w-5";
     if (i === "sun") return <Sun className={`${cls} text-amber-400`} />;
     if (i === "rain") return <CloudRain className={`${cls} text-blue-400`} />;
     if (i === "snow") return <CloudSnow className={`${cls} text-blue-200`} />;
-    return <Cloud className={`${cls} text-muted-foreground/50`} />;
+    return <Cloud className={`${cls} text-orange-400`} />;
   };
 
   return (
     <div className="mat p-3" data-testid="card-forecast">
-      <CardHeader icon={Thermometer} title="10-Day Forecast" />
-      <div className="space-y-1.5">
+      <div className="flex items-center gap-2 mb-3">
+        <Thermometer className="h-3.5 w-3.5 text-orange-500" />
+        <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">10-Day Forecast</span>
+        <span className="ml-auto text-[10px] text-muted-foreground">San Francisco</span>
+      </div>
+      <div className="space-y-2">
         {forecast.map((d, i) => (
-          <div key={i} className="flex items-center text-xs gap-2" data-testid={`forecast-${i}`}>
-            <span className="text-muted-foreground w-10">{d.day}</span>
+          <div key={i} className={`flex items-center text-xs gap-3 py-1.5 ${i === 0 ? 'border-t border-b border-border/20' : ''}`} data-testid={`forecast-${i}`}>
+            <div className="w-12">
+              <div className={`font-medium ${i === 0 ? 'text-foreground' : 'text-muted-foreground'}`}>{d.day}</div>
+              <div className="text-[10px] text-muted-foreground/60">{d.date}</div>
+            </div>
             <span>{getIcon(d.icon)}</span>
-            <span className="flex-1 text-muted-foreground/70 text-[10px]">{d.cond}</span>
-            <span className="tabular-nums font-medium">{d.high}°</span>
-            <span className="tabular-nums text-muted-foreground/50">{d.low}°</span>
+            <span className="w-16 text-muted-foreground text-[11px] truncate">{d.cond}</span>
+            <div className="flex items-center gap-0.5 tabular-nums">
+              <span className="font-medium">{d.high}°</span>
+              <span className="text-muted-foreground/50">/</span>
+              <span className="text-muted-foreground/60">{d.low}°</span>
+            </div>
+            <div className="flex items-center gap-0.5 text-muted-foreground/60">
+              <Droplets className="h-3 w-3" />
+              <span className="tabular-nums">{d.precip}%</span>
+            </div>
+            <div className="flex items-center gap-0.5 text-muted-foreground/60">
+              <Wind className="h-3 w-3" />
+              <span className="tabular-nums">{d.wind}mph</span>
+            </div>
+            <span className="text-muted-foreground/50 tabular-nums text-[10px]">{d.time}</span>
           </div>
         ))}
       </div>
