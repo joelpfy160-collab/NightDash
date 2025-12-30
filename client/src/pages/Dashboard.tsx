@@ -252,21 +252,20 @@ function MarketsCard() {
           );
         })}
       </div>
-      <div className="flex gap-3 overflow-x-auto pb-1">
+      <div className="space-y-1 max-h-48 overflow-y-auto">
         {stocks.map((s) => {
           const up = s.change >= 0;
           return (
-            <div key={s.sym} className="text-center shrink-0" data-testid={`stock-${s.sym}`}>
-              <div className="flex items-center justify-center gap-1">
-                <div className="w-5 h-5 rounded-full bg-muted/50 flex items-center justify-center">
-                  <span className="text-[9px] font-medium">{s.sym.charAt(0)}</span>
-                </div>
-                <div className="text-[10px] font-medium">{s.sym}</div>
+            <div key={s.sym} className="flex items-center text-xs" data-testid={`stock-${s.sym}`}>
+              <div className="w-5 h-5 rounded-full bg-muted/50 flex items-center justify-center shrink-0">
+                <span className="text-[9px] font-medium">{s.sym.charAt(0)}</span>
               </div>
-              <div className="text-xs font-semibold tabular-nums mt-0.5">{s.price.toFixed(2)}</div>
-              <div className={`text-[9px] tabular-nums ${up ? "text-emerald-500" : "text-red-400"}`}>
+              <div className="ml-2 w-12 font-medium">{s.sym}</div>
+              <span className="flex-1 mx-2 border-b border-dotted border-muted-foreground/20" />
+              <span className="tabular-nums text-muted-foreground">{s.price.toFixed(2)}</span>
+              <span className={`tabular-nums w-14 text-right ${up ? "text-emerald-500" : "text-red-400"}`}>
                 {up ? "+" : ""}{s.change.toFixed(2)}%
-              </div>
+              </span>
             </div>
           );
         })}
@@ -300,13 +299,20 @@ function CalendarCard() {
 
 function ForecastCard() {
   const forecast = [
-    { day: "Today", date: "Dec 28", high: 72, low: 62, icon: "cloud", cond: "Partly Cloudy", wind: 0, precip: "8mph", humid: "T10" }, 
-    { day: "Dec 29", date: "", high: 75, low: 60, icon: "sun", cond: "Sunny", wind: 0, precip: "8mph", humid: "T10" },
-    { day: "Dec 30", date: "", high: 72, low: 58, icon: "cloud", cond: "Clouds", wind: 0, precip: "8mph", humid: "T10" }, 
+    { day: "Today", high: 72, low: 62, icon: "cloud", cond: "Partly Cloudy" }, 
+    { day: "Tue", high: 75, low: 60, icon: "sun", cond: "Sunny" },
+    { day: "Wed", high: 72, low: 58, icon: "cloud", cond: "Cloudy" }, 
+    { day: "Thu", high: 70, low: 55, icon: "rain", cond: "Showers" },
+    { day: "Fri", high: 73, low: 57, icon: "sun", cond: "Sunny" }, 
+    { day: "Sat", high: 76, low: 60, icon: "sun", cond: "Clear" },
+    { day: "Sun", high: 79, low: 63, icon: "cloud", cond: "Clouds" }, 
+    { day: "Mon", high: 80, low: 64, icon: "sun", cond: "Warm" },
+    { day: "Tue", high: 77, low: 61, icon: "cloud", cond: "Overcast" }, 
+    { day: "Wed", high: 74, low: 58, icon: "rain", cond: "Rain" },
   ];
   
   const getIcon = (i: string) => {
-    const cls = "h-5 w-5";
+    const cls = "h-4 w-4";
     if (i === "sun") return <Sun className={`${cls} text-amber-400`} />;
     if (i === "rain") return <CloudRain className={`${cls} text-blue-400`} />;
     if (i === "snow") return <CloudSnow className={`${cls} text-blue-200`} />;
@@ -315,27 +321,15 @@ function ForecastCard() {
 
   return (
     <div className="mat p-3" data-testid="card-forecast">
-      <div className="flex items-center gap-2 mb-2">
-        <Thermometer className="h-3.5 w-3.5 text-orange-500" />
-        <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">10-Day Forecast</span>
-        <span className="ml-auto text-[10px] text-muted-foreground">San Francisco</span>
-      </div>
-      <div className="flex gap-4">
+      <CardHeader icon={Thermometer} title="10-Day Forecast" />
+      <div className="space-y-1.5">
         {forecast.map((d, i) => (
-          <div key={i} className="flex-1 text-center" data-testid={`forecast-${i}`}>
-            <div className="text-xs text-muted-foreground">{d.day}</div>
-            {d.date && <div className="text-[10px] text-muted-foreground/60">{d.date}</div>}
-            <div className="flex justify-center my-2">{getIcon(d.icon)}</div>
-            <div className="text-xs text-muted-foreground/60">{d.cond}</div>
-            <div className="flex justify-center gap-1 mt-1">
-              <span className="text-sm font-medium tabular-nums">{d.high}°</span>
-              <span className="text-sm text-muted-foreground/50 tabular-nums">{d.low}°</span>
-            </div>
-            <div className="text-[10px] text-muted-foreground/40 mt-1">
-              <span className="text-primary/60">{d.wind}%</span>
-              <span className="mx-1">{d.precip}</span>
-              <span>{d.humid}</span>
-            </div>
+          <div key={i} className="flex items-center text-xs gap-2" data-testid={`forecast-${i}`}>
+            <span className="text-muted-foreground w-10">{d.day}</span>
+            <span>{getIcon(d.icon)}</span>
+            <span className="flex-1 text-muted-foreground/70 text-[10px]">{d.cond}</span>
+            <span className="tabular-nums font-medium">{d.high}°</span>
+            <span className="tabular-nums text-muted-foreground/50">{d.low}°</span>
           </div>
         ))}
       </div>
@@ -451,10 +445,10 @@ export default function Dashboard() {
           <div className="col-span-2">
             <MarketsCard />
           </div>
-          <div className="col-span-2">
+          <div className="col-span-1">
             <ForecastCard />
           </div>
-          <div className="col-span-2">
+          <div className="col-span-3">
             <NewsCard />
           </div>
         </div>
