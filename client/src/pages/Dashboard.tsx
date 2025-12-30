@@ -469,10 +469,10 @@ export default function Dashboard() {
           <div className="col-span-2">
             <MarketsCard />
           </div>
-          <div className="col-span-1">
+          <div className="col-span-2">
             <ForecastCard />
           </div>
-          <div className="col-span-3">
+          <div className="col-span-2">
             <NewsCard />
           </div>
         </div>
