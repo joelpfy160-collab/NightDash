@@ -412,14 +412,16 @@ function NewsCard() {
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Headlines</span>
         <span className="ml-auto text-[10px] text-muted-foreground/60">Updated just now</span>
       </div>
-      <div className="space-y-2 max-h-64 overflow-y-auto">
+      <div className="grid grid-cols-3 gap-3">
         {headlines.map((n, i) => (
-          <div key={i} className="flex items-start gap-2" data-testid={`news-${i}`}>
-            <span className={`text-[9px] px-1.5 py-0.5 rounded font-medium shrink-0 ${categoryColors[n.category] || 'bg-muted text-muted-foreground'}`}>
-              {n.category}
-            </span>
-            <div className="text-xs leading-tight flex-1">{n.title}</div>
-            <span className="text-[10px] text-muted-foreground/50 shrink-0">{n.time}</span>
+          <div key={i} className="space-y-1" data-testid={`news-${i}`}>
+            <div className="flex items-center gap-2">
+              <span className={`text-[9px] px-1.5 py-0.5 rounded font-medium ${categoryColors[n.category] || 'bg-muted text-muted-foreground'}`}>
+                {n.category}
+              </span>
+              <span className="text-[10px] text-muted-foreground/50">{n.time}</span>
+            </div>
+            <div className="text-xs leading-tight">{n.title}</div>
           </div>
         ))}
       </div>
@@ -494,13 +496,13 @@ export default function Dashboard() {
         
         {/* Row 2: Markets | 10-Day Forecast | Headlines */}
         <div className="grid grid-cols-6 gap-3">
-          <div className="col-span-1">
+          <div className="col-span-2">
             <MarketsCard />
           </div>
           <div className="col-span-2">
             <ForecastCard />
           </div>
-          <div className="col-span-3">
+          <div className="col-span-2">
             <NewsCard />
           </div>
         </div>
