@@ -13,6 +13,7 @@ export interface IStorage {
 
   getStocks(): Promise<StockWatchlistItem[]>;
   createStock(stock: InsertStock): Promise<StockWatchlistItem>;
+  updateStock(id: number, stock: Partial<InsertStock>): Promise<StockWatchlistItem | undefined>;
   deleteStock(id: number): Promise<void>;
 
   getCalendarEvents(): Promise<CalendarEvent[]>;
@@ -49,6 +50,11 @@ export class DatabaseStorage implements IStorage {
 
   async createStock(stock: InsertStock): Promise<StockWatchlistItem> {
     const [result] = await db.insert(stockWatchlist).values(stock).returning();
+    return result;
+  }
+
+  async updateStock(id: number, update: Partial<InsertStock>): Promise<StockWatchlistItem | undefined> {
+    const [result] = await db.update(stockWatchlist).set(update).where(eq(stockWatchlist.id, id)).returning();
     return result;
   }
 

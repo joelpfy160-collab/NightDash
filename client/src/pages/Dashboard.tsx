@@ -304,11 +304,18 @@ function MarketsCard() {
       <div className="space-y-1.5">
         {stocks.map((s: any) => {
           const up = s.changePct >= 0;
+          const shares = s.shares || 0;
+          const portfolioValue = shares > 0 ? shares * (s.price || 0) : 0;
           return (
             <div key={s.symbol} className="flex items-center text-xs gap-2" data-testid={`stock-${s.symbol}`}>
               <div className="font-medium shrink-0 w-12 text-right">{s.symbol}</div>
-              <div className="text-muted-foreground/60 shrink-0 w-36 truncate">{s.name}</div>
+              <div className="text-muted-foreground/60 shrink-0 w-32 truncate">{s.name}</div>
               <div className="flex-1 border-b border-dotted border-muted-foreground/20 mb-1" />
+              {shares > 0 && (
+                <div className="text-primary font-semibold tabular-nums shrink-0" data-testid={`portfolio-${s.symbol}`}>
+                  ${portfolioValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </div>
+              )}
               <div className="font-medium tabular-nums shrink-0">${s.price?.toFixed(2) || "—"}</div>
               <div className={`text-[10px] tabular-nums shrink-0 w-16 text-right ${up ? "text-emerald-500" : "text-red-400"}`}>
                 {up ? "+" : ""}{s.changePct?.toFixed(2) || 0}%
@@ -472,12 +479,16 @@ function NewsCard() {
 
 function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { data: alarms = [] } = useQuery({ queryKey: ["/api/alarms"] });
+  const { data: stocks = [] } = useQuery({ queryKey: ["/api/stocks"] });
   const [location, setLocation] = useState({ city: "Mooresville", state: "NC", zip: "28117" });
   const [brightness, setBrightness] = useState(100);
   const [newAlarm, setNewAlarm] = useState({ time: "07:00", label: "", daysOfWeek: [1, 2, 3, 4, 5] });
+  const [newStock, setNewStock] = useState({ symbol: "", name: "", shares: 0 });
   const [saving, setSaving] = useState(false);
   const [savingAlarms, setSavingAlarms] = useState(false);
+  const [savingStocks, setSavingStocks] = useState(false);
   const [editedAlarms, setEditedAlarms] = useState<Record<number, { daysOfWeek?: number[]; time?: string }>>({});
+  const [editedStocks, setEditedStocks] = useState<Record<number, { shares?: number }>>({});
 
   const createAlarm = useMutation({
     mutationFn: async (alarm: { time: string; label: string; daysOfWeek: number[] }) => {
@@ -529,6 +540,54 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
     }
     setEditedAlarms({});
     setSavingAlarms(false);
+  };
+
+  const createStock = useMutation({
+    mutationFn: async (stock: { symbol: string; name: string; shares: number }) => {
+      await apiRequest("POST", "/api/stocks", stock);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/stocks"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stocks/live"] });
+      setNewStock({ symbol: "", name: "", shares: 0 });
+    },
+  });
+
+  const deleteStock = useMutation({
+    mutationFn: async (id: number) => {
+      await apiRequest("DELETE", `/api/stocks/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/stocks"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stocks/live"] });
+    },
+  });
+
+  const updateStock = useMutation({
+    mutationFn: async ({ id, ...changes }: { id: number; shares?: number }) => {
+      await apiRequest("PATCH", `/api/stocks/${id}`, changes);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/stocks"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stocks/live"] });
+    },
+  });
+
+  const updateStockShares = (stockId: number, shares: number) => {
+    setEditedStocks({ ...editedStocks, [stockId]: { shares } });
+  };
+
+  const getStockShares = (stock: any) => {
+    return editedStocks[stock.id]?.shares ?? stock.shares ?? 0;
+  };
+
+  const saveAllStocks = async () => {
+    setSavingStocks(true);
+    for (const [id, changes] of Object.entries(editedStocks)) {
+      await updateStock.mutateAsync({ id: Number(id), ...changes });
+    }
+    setEditedStocks({});
+    setSavingStocks(false);
   };
 
   const dayNames = ["S", "M", "T", "W", "T", "F", "S"];
@@ -787,29 +846,92 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
 
           <TabsContent value="stocks" className="space-y-4 mt-4">
             <div className="space-y-4">
-              <div className="space-y-2">
-                <Label>Market Indices</Label>
-                <p className="text-xs text-muted-foreground">Toggle which indices to display</p>
-                <div className="grid grid-cols-3 gap-2 mt-2">
-                  {[
-                    { symbol: "DJI", name: "Dow Jones" },
-                    { symbol: "SPX", name: "S&P 500" },
-                    { symbol: "IXIC", name: "Nasdaq" },
-                    { symbol: "RUT", name: "Russell 2000" },
-                    { symbol: "VIX", name: "VIX" },
-                    { symbol: "TNX", name: "10-Yr Treasury" },
-                  ].map((idx) => (
-                    <div key={idx.symbol} className="flex items-center gap-2">
-                      <input type="checkbox" id={`stock-${idx.symbol}`} defaultChecked className="accent-primary" />
-                      <Label htmlFor={`stock-${idx.symbol}`} className="text-sm">{idx.name}</Label>
+              <div className="space-y-3 max-h-48 overflow-y-auto">
+                {(stocks as any[]).map((stock: any) => (
+                  <div key={stock.id} className="flex items-center gap-3 p-3 bg-muted/30 rounded-md">
+                    <div className="flex-1">
+                      <div className="font-bold text-primary">{stock.symbol}</div>
+                      <div className="text-xs text-muted-foreground">{stock.name || "Unknown"}</div>
                     </div>
-                  ))}
+                    <div className="flex items-center gap-2">
+                      <Label className="text-xs">Shares</Label>
+                      <Input
+                        type="number"
+                        min="0"
+                        value={getStockShares(stock)}
+                        onChange={(e) => updateStockShares(stock.id, Number(e.target.value))}
+                        className="bg-muted/50 w-24 tabular-nums"
+                        data-testid={`input-stock-shares-${stock.id}`}
+                      />
+                    </div>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="h-8 w-8 text-red-400 hover:text-red-300"
+                      onClick={() => deleteStock.mutate(stock.id)}
+                      disabled={deleteStock.isPending}
+                      data-testid={`button-delete-stock-${stock.id}`}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+
+              <div className="border-t border-border pt-4">
+                <Label className="text-sm font-medium">Add New Stock</Label>
+                <div className="flex items-end gap-3 mt-3">
+                  <div className="space-y-1">
+                    <Label className="text-xs">Symbol</Label>
+                    <Input
+                      value={newStock.symbol}
+                      onChange={(e) => setNewStock({ ...newStock, symbol: e.target.value.toUpperCase() })}
+                      placeholder="AAPL"
+                      className="bg-muted/50 w-20"
+                      data-testid="input-new-stock-symbol"
+                    />
+                  </div>
+                  <div className="space-y-1 flex-1">
+                    <Label className="text-xs">Name</Label>
+                    <Input
+                      value={newStock.name}
+                      onChange={(e) => setNewStock({ ...newStock, name: e.target.value })}
+                      placeholder="Apple Inc."
+                      className="bg-muted/50"
+                      data-testid="input-new-stock-name"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs">Shares</Label>
+                    <Input
+                      type="number"
+                      min="0"
+                      value={newStock.shares}
+                      onChange={(e) => setNewStock({ ...newStock, shares: Number(e.target.value) })}
+                      className="bg-muted/50 w-20 tabular-nums"
+                      data-testid="input-new-stock-shares"
+                    />
+                  </div>
+                  <Button
+                    onClick={() => createStock.mutate(newStock)}
+                    disabled={!newStock.symbol || createStock.isPending}
+                    className="glow-blue-sm"
+                    data-testid="button-add-stock"
+                  >
+                    <Plus className="w-4 h-4 mr-1" />
+                    {createStock.isPending ? "Adding..." : "Add"}
+                  </Button>
                 </div>
               </div>
-              <div className="space-y-2">
-                <Label>Custom Watchlist</Label>
-                <p className="text-xs text-muted-foreground">Add stock symbols to track (comma separated)</p>
-                <Input placeholder="AAPL, MSFT, GOOGL..." className="bg-muted/50" data-testid="input-watchlist" />
+              <div className="flex justify-end pt-2">
+                <Button 
+                  className={savingStocks ? "bg-green-600 text-white" : "glow-blue-sm"}
+                  onClick={saveAllStocks}
+                  disabled={savingStocks || Object.keys(editedStocks).length === 0}
+                  data-testid="button-save-stocks"
+                >
+                  {savingStocks ? "Saved!" : "Save Stocks"}
+                </Button>
               </div>
             </div>
           </TabsContent>

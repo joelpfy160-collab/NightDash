@@ -133,6 +133,17 @@ export async function registerRoutes(
     }
   });
 
+  app.patch("/api/stocks/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    const updates = req.body;
+    if (Object.keys(updates).length === 0) {
+      return res.status(400).json({ message: "No fields to update" });
+    }
+    const stock = await storage.updateStock(id, updates);
+    if (!stock) return res.status(404).json({ message: "Stock not found" });
+    res.json(stock);
+  });
+
   app.delete(api.stocks.delete.path, async (req, res) => {
     const id = parseInt(req.params.id);
     await storage.deleteStock(id);
@@ -265,49 +276,14 @@ export async function registerRoutes(
       }
 
       const indices = ["DIA", "SPY", "QQQ", "IWM", "VXX", "TLT"];
-      const stocks = [
-        "NVDA", "AAPL", "GOOGL", "MSFT", "AMZN", "META", "TSLA", "AMD",
-        "INTC", "CRM", "ORCL", "ADBE", "NFLX", "AVGO", "CSCO", "QCOM",
-        "TXN", "IBM", "NOW", "SHOP", "UBER", "SQ", "PLTR", "SNOW", "PYPL", "SPOT", "ZM"
-      ];
-      const symbols = [...indices, ...stocks];
-
-      const stockNames: Record<string, string> = {
+      const indexNames: Record<string, string> = {
         "DIA": "Dow Jones",
         "SPY": "S&P 500",
         "QQQ": "NASDAQ",
         "IWM": "Russell 2000",
         "VXX": "VIX",
         "TLT": "20Y Treasury",
-        "NVDA": "NVIDIA Corporation",
-        "AAPL": "Apple Inc.",
-        "GOOGL": "Alphabet Inc.",
-        "MSFT": "Microsoft Corporation",
-        "AMZN": "Amazon.com Inc.",
-        "META": "Meta Platforms Inc.",
-        "TSLA": "Tesla Inc.",
-        "AMD": "Advanced Micro Devices",
-        "INTC": "Intel Corporation",
-        "CRM": "Salesforce Inc.",
-        "ORCL": "Oracle Corporation",
-        "ADBE": "Adobe Inc.",
-        "NFLX": "Netflix Inc.",
-        "AVGO": "Broadcom Inc.",
-        "CSCO": "Cisco Systems Inc.",
-        "QCOM": "Qualcomm Inc.",
-        "TXN": "Texas Instruments Inc.",
-        "IBM": "IBM Corporation",
-        "NOW": "ServiceNow Inc.",
-        "SHOP": "Shopify Inc.",
-        "UBER": "Uber Technologies Inc.",
-        "SQ": "Block Inc.",
-        "PLTR": "Palantir Technologies",
-        "SNOW": "Snowflake Inc.",
-        "PYPL": "PayPal Holdings Inc.",
-        "SPOT": "Spotify Technology",
-        "ZM": "Zoom Video Comm."
       };
-
       const displaySymbols: Record<string, string> = {
         "DIA": "DJI",
         "SPY": "SPX",
@@ -317,24 +293,46 @@ export async function registerRoutes(
         "TLT": "TLT",
       };
 
+      const userStocks = await storage.getStocks();
+      const stockSymbols = userStocks.map(s => s.symbol);
+      const sharesMap: Record<string, number> = {};
+      const namesMap: Record<string, string> = {};
+      userStocks.forEach(s => {
+        sharesMap[s.symbol] = s.shares || 0;
+        namesMap[s.symbol] = s.name || s.symbol;
+      });
+
+      const allSymbols = [...indices, ...stockSymbols];
+
       const quotes = await Promise.all(
-        symbols.map(async (symbol) => {
+        allSymbols.map(async (symbol) => {
           try {
             const response = await fetch(
               `https://finnhub.io/api/v1/quote?symbol=${symbol}&token=${apiKey}`
             );
             const data = await response.json();
+            const isIndex = indices.includes(symbol);
             return {
               symbol: displaySymbols[symbol] || symbol,
-              name: stockNames[symbol] || symbol,
+              name: isIndex ? indexNames[symbol] : (namesMap[symbol] || symbol),
               price: data.c || 0,
               change: data.d || 0,
               changePct: data.dp || 0,
               prevClose: data.pc || 0,
-              isIndex: indices.includes(symbol),
+              isIndex,
+              shares: isIndex ? 0 : (sharesMap[symbol] || 0),
             };
           } catch {
-            return { symbol: displaySymbols[symbol] || symbol, name: stockNames[symbol] || symbol, price: 0, change: 0, changePct: 0, isIndex: indices.includes(symbol) };
+            const isIndex = indices.includes(symbol);
+            return { 
+              symbol: displaySymbols[symbol] || symbol, 
+              name: isIndex ? indexNames[symbol] : (namesMap[symbol] || symbol), 
+              price: 0, 
+              change: 0, 
+              changePct: 0, 
+              isIndex,
+              shares: isIndex ? 0 : (sharesMap[symbol] || 0),
+            };
           }
         })
       );
