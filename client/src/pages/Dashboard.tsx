@@ -518,14 +518,51 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
 
           <TabsContent value="location" className="space-y-4 mt-4">
             <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="zip">Zip Code</Label>
+                <div className="flex items-center gap-2">
+                  <Input
+                    id="zip"
+                    value={location.zip}
+                    onChange={(e) => setLocation({ ...location, zip: e.target.value })}
+                    className="bg-muted/50 w-32"
+                    placeholder="28117"
+                    data-testid="input-zip"
+                  />
+                  <Button
+                    variant="outline"
+                    onClick={async () => {
+                      if (location.zip.length === 5) {
+                        try {
+                          const res = await fetch(`https://api.zippopotam.us/us/${location.zip}`);
+                          if (res.ok) {
+                            const data = await res.json();
+                            setLocation({
+                              ...location,
+                              city: data.places[0]["place name"],
+                              state: data.places[0]["state abbreviation"]
+                            });
+                          }
+                        } catch (e) {
+                          console.error("Zip lookup failed", e);
+                        }
+                      }
+                    }}
+                    disabled={location.zip.length !== 5}
+                    data-testid="button-lookup-zip"
+                  >
+                    Lookup
+                  </Button>
+                </div>
+              </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="city">City</Label>
                   <Input
                     id="city"
                     value={location.city}
-                    onChange={(e) => setLocation({ ...location, city: e.target.value })}
-                    className="bg-muted/50"
+                    readOnly
+                    className="bg-muted/30"
                     data-testid="input-city"
                   />
                 </div>
@@ -534,23 +571,18 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
                   <Input
                     id="state"
                     value={location.state}
-                    onChange={(e) => setLocation({ ...location, state: e.target.value })}
-                    className="bg-muted/50"
+                    readOnly
+                    className="bg-muted/30"
                     data-testid="input-state"
                   />
                 </div>
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="zip">Zip Code</Label>
-                <Input
-                  id="zip"
-                  value={location.zip}
-                  onChange={(e) => setLocation({ ...location, zip: e.target.value })}
-                  className="bg-muted/50 w-32"
-                  data-testid="input-zip"
-                />
-              </div>
               <p className="text-xs text-muted-foreground">Location is used for weather and radar data.</p>
+              <div className="flex justify-end">
+                <Button className="glow-blue-sm" data-testid="button-save-location">
+                  Save Location
+                </Button>
+              </div>
             </div>
           </TabsContent>
 
