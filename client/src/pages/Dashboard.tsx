@@ -141,10 +141,9 @@ function RadarCard() {
       </div>
       <div className="flex-1 relative rounded-lg overflow-hidden min-h-[200px]">
         <iframe
-          src="https://www.rainviewer.com/map.html?loc=37.75,-122.4,8&oFa=0&oC=0&oU=0&oCS=1&oF=0&oAP=1&c=1&o=83&lm=1&layer=radar&sm=1&sn=1"
+          src="https://embed.windy.com/embed2.html?lat=37.75&lon=-122.4&zoom=8&level=surface&overlay=radar&menu=&message=&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=37.75&detailLon=-122.4&metricWind=default&metricTemp=default&radarRange=-1"
           className="absolute inset-0 w-full h-full border-0"
-          style={{ filter: "brightness(0.9) saturate(1.2)" }}
-          allow="geolocation"
+          style={{ filter: "brightness(0.85)" }}
         />
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(circle at center, transparent 60%, rgba(5, 13, 26, 0.4) 100%)" }} />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
