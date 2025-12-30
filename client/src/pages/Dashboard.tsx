@@ -259,16 +259,16 @@ function CalendarCard() {
 
 function ForecastCard() {
   const forecast = [
-    { day: "Mon", high: 78, low: 62, icon: "sun", cond: "Sunny" }, 
-    { day: "Tue", high: 75, low: 60, icon: "cloud", cond: "Cloudy" },
-    { day: "Wed", high: 72, low: 58, icon: "rain", cond: "Rain" }, 
-    { day: "Thu", high: 70, low: 55, icon: "cloud", cond: "Overcast" },
-    { day: "Fri", high: 73, low: 57, icon: "sun", cond: "Sunny" }, 
-    { day: "Sat", high: 76, low: 60, icon: "sun", cond: "Clear" },
-    { day: "Sun", high: 79, low: 63, icon: "sun", cond: "Sunny" }, 
-    { day: "Mon", high: 80, low: 64, icon: "snow", cond: "Snow" },
-    { day: "Tue", high: 77, low: 61, icon: "cloud", cond: "Partly Cloudy" }, 
-    { day: "Wed", high: 74, low: 58, icon: "rain", cond: "Showers" },
+    { day: "Mon", high: 78, low: 62, icon: "sun", cond: "Mostly Sunny" }, 
+    { day: "Tue", high: 75, low: 60, icon: "cloud", cond: "Partly Cloudy" },
+    { day: "Wed", high: 72, low: 58, icon: "rain", cond: "Scattered Showers" }, 
+    { day: "Thu", high: 70, low: 55, icon: "cloud", cond: "Mostly Cloudy" },
+    { day: "Fri", high: 73, low: 57, icon: "sun", cond: "Sunny & Warm" }, 
+    { day: "Sat", high: 76, low: 60, icon: "sun", cond: "Clear Skies" },
+    { day: "Sun", high: 79, low: 63, icon: "sun", cond: "Sunny & Breezy" }, 
+    { day: "Mon", high: 80, low: 64, icon: "snow", cond: "Light Snow" },
+    { day: "Tue", high: 77, low: 61, icon: "cloud", cond: "Clouds & Sun" }, 
+    { day: "Wed", high: 74, low: 58, icon: "rain", cond: "AM Showers" },
   ];
   
   const getIcon = (i: string) => {
@@ -301,11 +301,11 @@ function ForecastCard() {
 
 function NewsCard() {
   const news = [
-    { id: 1, source: "Reuters", title: "Tech stocks rally as AI investments surge", text: "Major technology companies saw significant gains today as investors continue to pour money into artificial intelligence initiatives." },
-    { id: 2, source: "Bloomberg", title: "Federal Reserve signals potential rate cut", text: "Fed officials indicated they may begin easing monetary policy in the coming months as inflation shows signs of cooling." },
-    { id: 3, source: "AP", title: "Renewable energy breakthrough announced", text: "Scientists have developed a new solar cell technology that could dramatically reduce the cost of clean energy production." },
-    { id: 4, source: "CNBC", title: "Global markets show mixed performance", text: "Asian markets closed higher while European indexes struggled amid ongoing geopolitical concerns." },
-    { id: 5, source: "WSJ", title: "Major merger announced in healthcare", text: "Two pharmaceutical giants have agreed to combine in a deal valued at over $50 billion." },
+    { id: 1, source: "Reuters", time: "2:45 PM", title: "Tech stocks rally as AI investments surge", text: "Major technology companies saw significant gains today as investors continue to pour money into artificial intelligence initiatives." },
+    { id: 2, source: "Bloomberg", time: "1:30 PM", title: "Federal Reserve signals potential rate cut", text: "Fed officials indicated they may begin easing monetary policy in the coming months as inflation shows signs of cooling." },
+    { id: 3, source: "AP", time: "12:15 PM", title: "Renewable energy breakthrough announced", text: "Scientists have developed a new solar cell technology that could dramatically reduce the cost of clean energy production." },
+    { id: 4, source: "CNBC", time: "11:00 AM", title: "Global markets show mixed performance", text: "Asian markets closed higher while European indexes struggled amid ongoing geopolitical concerns." },
+    { id: 5, source: "WSJ", time: "10:22 AM", title: "Major merger announced in healthcare", text: "Two pharmaceutical giants have agreed to combine in a deal valued at over $50 billion." },
   ];
 
   return (
@@ -314,7 +314,10 @@ function NewsCard() {
       <div className="grid grid-cols-3 gap-4">
         {news.map((n) => (
           <div key={n.id} data-testid={`news-${n.id}`}>
-            <span className="text-[10px] text-primary/70 uppercase tracking-wider">{n.source}</span>
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] text-primary/70 uppercase tracking-wider">{n.source}</span>
+              <span className="text-[10px] text-muted-foreground/40">{n.time}</span>
+            </div>
             <div className="text-sm leading-tight mt-1">{n.title}</div>
             <p className="text-xs text-muted-foreground/60 leading-tight mt-1 line-clamp-2">{n.text}</p>
           </div>
@@ -366,7 +369,7 @@ export default function Dashboard() {
         <div className="grid grid-cols-5 gap-4">
           <StocksCard />
           <ForecastCard />
-          <div className="col-span-3 pl-8">
+          <div className="col-span-3 pl-16">
             <NewsCard />
           </div>
         </div>
