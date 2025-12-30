@@ -489,12 +489,11 @@ function NewsCard() {
   );
 }
 
-function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+function SettingsModal({ open, onClose, brightness, setBrightness }: { open: boolean; onClose: () => void; brightness: number; setBrightness: (v: number) => void }) {
   const { toast } = useToast();
   const { data: alarms = [] } = useQuery({ queryKey: ["/api/alarms"] });
   const { data: stocks = [] } = useQuery({ queryKey: ["/api/stocks"] });
   const [location, setLocation] = useState({ city: "Mooresville", state: "NC", zip: "28117" });
-  const [brightness, setBrightness] = useState(100);
   const [newAlarm, setNewAlarm] = useState({ time: "07:00", label: "", daysOfWeek: [1, 2, 3, 4, 5] });
   const [newStock, setNewStock] = useState({ symbol: "", name: "", shares: 0 });
   const [saving, setSaving] = useState(false);
@@ -967,7 +966,7 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
   );
 }
 
-function Header({ onSettingsClick }: { onSettingsClick: () => void }) {
+function Header({ onSettingsClick, brightness, setBrightness }: { onSettingsClick: () => void; brightness: number; setBrightness: (v: number) => void }) {
   return (
     <div className="flex items-center justify-between mb-3 pb-3 border-b border-border/20">
       <div className="flex items-center gap-3">
@@ -981,26 +980,32 @@ function Header({ onSettingsClick }: { onSettingsClick: () => void }) {
           </h1>
           <span className="text-[10px] text-muted-foreground/50">v0.78</span>
         </div>
-        <div className="flex items-center gap-1 ml-4 bg-primary/20 rounded-md p-1 glow-blue-sm">
-          <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-volume-down">
-            <VolumeX className="w-4 h-4 text-primary" />
-          </Button>
-          <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-volume-up">
-            <Volume2 className="w-4 h-4 text-primary" />
-          </Button>
-          <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-start">
-            <Play className="w-4 h-4 text-primary" />
-          </Button>
-          <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-stop">
-            <Square className="w-4 h-4 text-primary" />
-          </Button>
-          <div className="w-px h-5 bg-primary/30 mx-1" />
-          <Sun className="w-3.5 h-3.5 text-primary/50 ml-1" />
-          <div className="w-96 h-6 bg-muted/50 rounded-full overflow-hidden">
-            <div className="h-full bg-primary rounded-full glow-blue-sm" style={{ width: "100%" }} />
-          </div>
-          <span className="text-xs text-muted-foreground ml-2">Brightness</span>
-        </div>
+      </div>
+      <div className="flex items-center gap-1 bg-primary/20 rounded-md p-1 glow-blue-sm">
+        <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-volume-down">
+          <VolumeX className="w-4 h-4 text-primary" />
+        </Button>
+        <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-volume-up">
+          <Volume2 className="w-4 h-4 text-primary" />
+        </Button>
+        <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-start">
+          <Play className="w-4 h-4 text-primary" />
+        </Button>
+        <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-stop">
+          <Square className="w-4 h-4 text-primary" />
+        </Button>
+        <div className="w-px h-5 bg-primary/30 mx-1" />
+        <Sun className="w-3.5 h-3.5 text-primary/50 ml-1" />
+        <input
+          type="range"
+          min="20"
+          max="100"
+          value={brightness}
+          onChange={(e) => setBrightness(Number(e.target.value))}
+          className="w-48 h-2 accent-primary cursor-pointer"
+          data-testid="slider-brightness-header"
+        />
+        <span className="text-xs text-muted-foreground ml-2 tabular-nums w-10">{brightness}%</span>
       </div>
       <div className="flex items-center gap-4">
         <button className="text-muted-foreground hover:text-foreground" onClick={onSettingsClick} data-testid="button-settings">
@@ -1115,12 +1120,13 @@ function AlarmModal({ alarm, onDismiss }: { alarm: any; onDismiss: () => void })
 
 export default function Dashboard() {
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [brightness, setBrightness] = useState(100);
   const { activeAlarm, stopAlarm } = useAlarmSystem();
   
   return (
-    <div className="min-h-screen bg-background p-4">
-      <Header onSettingsClick={() => setSettingsOpen(true)} />
-      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+    <div className="min-h-screen bg-background p-4" style={{ filter: `brightness(${brightness / 100})` }}>
+      <Header onSettingsClick={() => setSettingsOpen(true)} brightness={brightness} setBrightness={setBrightness} />
+      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} brightness={brightness} setBrightness={setBrightness} />
       <AlarmModal alarm={activeAlarm} onDismiss={stopAlarm} />
       <div className="flex flex-col gap-3">
         {/* Row 1: Time/Calendar | Alarms | Weather | Radar */}
