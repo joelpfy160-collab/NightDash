@@ -220,7 +220,7 @@ function AlarmsCard() {
             </div>
           ))}
         </div>
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 mx-1 flex gap-2">
           {sortedAlarms.slice(0, 3).map((alarm: any, idx: number) => (
             <button
               key={alarm.id}
