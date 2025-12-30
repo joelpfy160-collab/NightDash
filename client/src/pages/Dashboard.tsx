@@ -303,7 +303,7 @@ function MarketsCard() {
           const up = s.change >= 0;
           return (
             <div key={s.sym} className="flex items-center text-xs gap-2" data-testid={`stock-${s.sym}`}>
-              <div className="font-medium shrink-0 w-12">{s.sym}</div>
+              <div className="font-medium shrink-0 w-12 text-right">{s.sym}</div>
               <div className="text-muted-foreground/60 shrink-0 w-20 truncate">{s.name}</div>
               <div className="flex-1 border-b border-dotted border-muted-foreground/20 mb-1" />
               <div className="font-medium tabular-nums shrink-0">${s.price.toFixed(2)}</div>
