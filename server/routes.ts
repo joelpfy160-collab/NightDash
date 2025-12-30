@@ -264,7 +264,7 @@ export async function registerRoutes(
         return res.status(500).json({ message: "FINNHUB_API_KEY not configured" });
       }
 
-      const indices = ["^DJI", "^GSPC", "^IXIC", "^RUT", "^VIX", "^TNX"];
+      const indices = ["DIA", "SPY", "QQQ", "IWM", "VXX", "TLT"];
       const stocks = [
         "NVDA", "AAPL", "GOOGL", "MSFT", "AMZN", "META", "TSLA", "AMD",
         "INTC", "CRM", "ORCL", "ADBE", "NFLX", "AVGO", "CSCO", "QCOM",
@@ -273,12 +273,12 @@ export async function registerRoutes(
       const symbols = [...indices, ...stocks];
 
       const stockNames: Record<string, string> = {
-        "^DJI": "Dow Jones",
-        "^GSPC": "S&P 500",
-        "^IXIC": "NASDAQ",
-        "^RUT": "Russell 2000",
-        "^VIX": "VIX",
-        "^TNX": "10Y Treasury",
+        "DIA": "Dow Jones",
+        "SPY": "S&P 500",
+        "QQQ": "NASDAQ",
+        "IWM": "Russell 2000",
+        "VXX": "VIX",
+        "TLT": "20Y Treasury",
         "NVDA": "NVIDIA Corporation",
         "AAPL": "Apple Inc.",
         "GOOGL": "Alphabet Inc.",
@@ -309,12 +309,12 @@ export async function registerRoutes(
       };
 
       const displaySymbols: Record<string, string> = {
-        "^DJI": "DJI",
-        "^GSPC": "SPX",
-        "^IXIC": "IXIC",
-        "^RUT": "RUT",
-        "^VIX": "VIX",
-        "^TNX": "TNX",
+        "DIA": "DJI",
+        "SPY": "SPX",
+        "QQQ": "NDX",
+        "IWM": "RUT",
+        "VXX": "VIX",
+        "TLT": "TLT",
       };
 
       const quotes = await Promise.all(
