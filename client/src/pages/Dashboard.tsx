@@ -215,21 +215,18 @@ function StocksCard() {
   return (
     <div className="mat p-4" data-testid="card-stocks">
       <CardHeader icon={TrendingUp} title="Watchlist" />
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         {(stocks as any[]).map((s: any) => {
           const p = prices[s.symbol] || { price: 0, change: 0 };
           const up = p.change >= 0;
           return (
-            <div key={s.id} className="flex justify-between items-center text-xs" data-testid={`stock-${s.symbol}`}>
-              <div className="flex items-baseline gap-1">
-                <span className="font-medium tracking-wide">{s.symbol}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="tabular-nums text-muted-foreground">{p.price.toFixed(2)}</span>
-                <span className={`tabular-nums w-12 text-right ${up ? "text-emerald-500/80" : "text-red-400/80"}`}>
-                  {up ? "+" : ""}{p.change.toFixed(2)}%
-                </span>
-              </div>
+            <div key={s.id} className="flex items-center text-xs" data-testid={`stock-${s.symbol}`}>
+              <span className="font-medium tracking-wide">{s.symbol}</span>
+              <span className="flex-1 mx-2 border-b border-dotted border-muted-foreground/20" />
+              <span className="tabular-nums text-muted-foreground">{p.price.toFixed(2)}</span>
+              <span className={`tabular-nums w-14 text-right ${up ? "text-emerald-500/80" : "text-red-400/80"}`}>
+                {up ? "+" : ""}{p.change.toFixed(2)}%
+              </span>
             </div>
           );
         })}
@@ -242,16 +239,21 @@ function CalendarCard() {
   const { data: events = [] } = useQuery({ queryKey: ["/api/calendar"], refetchInterval: 60000 });
 
   return (
-    <div className="mat p-3" data-testid="card-calendar">
-      <CardHeader icon={CalendarIcon} title="Schedule" />
-      <div className="flex flex-wrap gap-x-6 gap-y-1">
-        {(events as any[]).slice(0, 6).map((e: any) => (
-          <div key={e.id} className="flex items-center gap-2 text-xs" data-testid={`event-${e.id}`}>
-            <span className="text-muted-foreground tabular-nums">{e.date?.slice(5)}</span>
-            <span>{e.title}</span>
-            <span className="text-muted-foreground/50">{e.time}</span>
-          </div>
-        ))}
+    <div className="mat px-4 py-2" data-testid="card-calendar">
+      <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 text-muted-foreground">
+          <CalendarIcon className="h-4 w-4" />
+          <span className="text-sm font-medium">Schedule</span>
+        </div>
+        <div className="flex flex-wrap gap-x-6 gap-y-0.5">
+          {(events as any[]).slice(0, 6).map((e: any) => (
+            <div key={e.id} className="flex items-center gap-2 text-xs" data-testid={`event-${e.id}`}>
+              <span className="text-muted-foreground tabular-nums">{e.date?.slice(5)}</span>
+              <span>{e.title}</span>
+              <span className="text-muted-foreground/50">{e.time}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

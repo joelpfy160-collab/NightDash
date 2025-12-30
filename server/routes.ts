@@ -7,8 +7,9 @@ import { z } from "zod";
 async function seedDatabase() {
   const existingAlarms = await storage.getAlarms();
   if (existingAlarms.length === 0) {
-    await storage.createAlarm({ time: "07:00", label: "Wake Up", isEnabled: true, daysOfWeek: [1, 2, 3, 4, 5] });
-    await storage.createAlarm({ time: "09:00", label: "Morning Meeting", isEnabled: true, daysOfWeek: [1, 2, 3, 4, 5] });
+    await storage.createAlarm({ time: "06:30", label: "Wake Up", isEnabled: true, daysOfWeek: [1, 2, 3, 4, 5] });
+    await storage.createAlarm({ time: "08:00", label: "Gym", isEnabled: true, daysOfWeek: [1, 3, 5] });
+    await storage.createAlarm({ time: "09:00", label: "Standup", isEnabled: true, daysOfWeek: [1, 2, 3, 4, 5] });
   }
 
   const existingStocks = await storage.getStocks();
