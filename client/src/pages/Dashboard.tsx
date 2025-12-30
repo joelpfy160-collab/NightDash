@@ -481,17 +481,17 @@ function Header() {
           </h1>
           <span className="text-[10px] text-muted-foreground/50">v0.78</span>
         </div>
-        <div className="flex items-center gap-1 ml-4">
-          <button className="w-7 h-7 rounded-md bg-primary/20 glow-blue-sm flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-volume-down">
+        <div className="flex items-center gap-1 ml-4 bg-primary/20 rounded-md p-1 glow-blue-sm">
+          <button className="w-6 h-6 rounded flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-volume-down">
             <VolumeX className="w-3.5 h-3.5 text-primary" />
           </button>
-          <button className="w-7 h-7 rounded-md bg-primary/20 glow-blue-sm flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-volume-up">
+          <button className="w-6 h-6 rounded flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-volume-up">
             <Volume2 className="w-3.5 h-3.5 text-primary" />
           </button>
-          <button className="w-7 h-7 rounded-md bg-primary/20 glow-blue-sm flex items-center justify-center hover:bg-primary/30 transition-colors ml-1" data-testid="button-start">
+          <button className="w-6 h-6 rounded flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-start">
             <Play className="w-3.5 h-3.5 text-primary" />
           </button>
-          <button className="w-7 h-7 rounded-md bg-primary/20 glow-blue-sm flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-stop">
+          <button className="w-6 h-6 rounded flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-stop">
             <Square className="w-3.5 h-3.5 text-primary" />
           </button>
         </div>
