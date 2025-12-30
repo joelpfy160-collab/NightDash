@@ -31,9 +31,9 @@ function TimeCard() {
   return (
     <div className="mat p-4 h-full flex flex-col" data-testid="card-clock">
       <div className="flex-1 flex flex-col justify-center">
-        <div className="flex items-baseline gap-2" data-testid="text-time">
+        <div className="flex items-center gap-2" data-testid="text-time">
           <span className="text-8xl font-semibold tracking-tight tabular-nums text-primary">{format(time, "h")}</span>
-          <span className="text-8xl font-semibold tracking-tight text-orange-500 animate-pulse">{":"}</span>
+          <span className="text-8xl font-semibold tracking-tight text-primary animate-blink">{":"}</span>
           <span className="text-8xl font-semibold tracking-tight tabular-nums text-primary">{format(time, "mm")}</span>
           <span className="text-2xl font-medium text-muted-foreground tabular-nums">{format(time, "ss")}</span>
           <span className="text-xl font-medium text-muted-foreground/60">{format(time, "a")}</span>
