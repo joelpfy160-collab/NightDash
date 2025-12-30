@@ -88,26 +88,26 @@ function WeatherCard() {
             <div className="text-xs text-muted-foreground mt-1">Feels {weather.feelsLike}°</div>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-2 text-xs">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
           <div className="flex items-center gap-2">
-            <Droplets className="h-3.5 w-3.5 text-muted-foreground/50" />
-            <span className="text-muted-foreground flex-1">Humidity</span>
-            <span className="tabular-nums text-right min-w-[3rem]">{weather.humidity}%</span>
+            <Droplets className="h-3.5 w-3.5 text-muted-foreground/50 shrink-0" />
+            <span className="text-muted-foreground">Humidity</span>
+            <span className="ml-auto tabular-nums">{weather.humidity}%</span>
           </div>
           <div className="flex items-center gap-2">
-            <Wind className="h-3.5 w-3.5 text-muted-foreground/50" />
-            <span className="text-muted-foreground flex-1">Wind</span>
-            <span className="tabular-nums text-right min-w-[3rem]">{weather.wind} {weather.windDir}</span>
+            <Wind className="h-3.5 w-3.5 text-muted-foreground/50 shrink-0" />
+            <span className="text-muted-foreground">Wind</span>
+            <span className="ml-auto tabular-nums">{weather.wind} {weather.windDir}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Gauge className="h-3.5 w-3.5 text-muted-foreground/50" />
-            <span className="text-muted-foreground flex-1">Pressure</span>
-            <span className="tabular-nums text-right min-w-[3rem]">{weather.pressure}"</span>
+            <Gauge className="h-3.5 w-3.5 text-muted-foreground/50 shrink-0" />
+            <span className="text-muted-foreground">Pressure</span>
+            <span className="ml-auto tabular-nums">{weather.pressure}"</span>
           </div>
           <div className="flex items-center gap-2">
-            <Eye className="h-3.5 w-3.5 text-muted-foreground/50" />
-            <span className="text-muted-foreground flex-1">Visibility</span>
-            <span className="tabular-nums text-right min-w-[3rem]">{weather.visibility} mi</span>
+            <Eye className="h-3.5 w-3.5 text-muted-foreground/50 shrink-0" />
+            <span className="text-muted-foreground">Visibility</span>
+            <span className="ml-auto tabular-nums">{weather.visibility} mi</span>
           </div>
         </div>
       </div>
