@@ -136,18 +136,16 @@ function WeatherCard() {
         <div className="flex items-center justify-between text-xs mb-2">
           <div className="flex items-center gap-2">
             <Sunrise className="h-3.5 w-3.5 text-amber-400" />
-            <span className="text-muted-foreground">Sunrise</span>
             <span className="tabular-nums text-foreground">{sunTimes?.sunrise || "—"}</span>
           </div>
           <div className="flex items-center gap-2">
             <Sunset className="h-3.5 w-3.5 text-orange-500" />
-            <span className="text-muted-foreground">Sunset</span>
             <span className="tabular-nums text-foreground">{sunTimes?.sunset || "—"}</span>
           </div>
         </div>
         <div className="relative w-full h-[5rem] rounded overflow-hidden">
           <img
-            src="https://www.timeanddate.com/scripts/sunmap.php"
+            src={`https://www.timeanddate.com/scripts/sunmap.php?iso=${new Date().toISOString().slice(0,16)}`}
             alt="Day/Night World Map"
             className="absolute inset-0 w-full h-full object-cover"
             style={{ filter: "brightness(0.85) saturate(1.2)", objectPosition: "center 40%" }}
