@@ -613,11 +613,7 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
                   <span className="text-sm tabular-nums w-12">{brightness}%</span>
                 </div>
               </div>
-              <div className="flex items-center justify-between">
-                <Label>Dark Mode</Label>
-                <Switch checked={true} disabled data-testid="switch-darkmode" />
-              </div>
-              <p className="text-xs text-muted-foreground">NightDash is designed for dark environments.</p>
+              <p className="text-xs text-muted-foreground">NightDash is designed for dark environments and always runs in dark mode.</p>
             </div>
           </TabsContent>
 
