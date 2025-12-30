@@ -1168,16 +1168,16 @@ export default function Dashboard() {
           </div>
         </div>
         
-        {/* Row 2: Markets | 10-Day Forecast | Headlines */}
+        {/* Row 2: Headlines | 10-Day Forecast | Markets */}
         <div className="grid grid-cols-6 gap-3 mt-1">
           <div className="col-span-2">
-            <MarketsCard />
+            <NewsCard />
           </div>
           <div className="col-span-2">
             <ForecastCard />
           </div>
           <div className="col-span-2">
-            <NewsCard />
+            <MarketsCard />
           </div>
         </div>
       </div>
