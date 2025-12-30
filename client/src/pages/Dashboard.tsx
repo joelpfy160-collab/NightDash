@@ -54,7 +54,7 @@ function TimeCard() {
           {days.map((day) => (
             <div
               key={day.toISOString()}
-              className={`py-0.5 rounded-sm tabular-nums ${isToday(day) ? "bg-primary text-primary-foreground" : "text-foreground/70"}`}
+              className={`py-0.5 rounded-sm tabular-nums ${isToday(day) ? "bg-primary text-primary-foreground glow-blue-sm" : "text-foreground/70"}`}
             >
               {format(day, "d")}
             </div>
@@ -142,7 +142,7 @@ function RadarCard() {
         <div className="absolute inset-0 animate-radar-sweep" style={{ transformOrigin: "center center" }}>
           <div className="absolute top-1/2 left-1/2 -translate-y-1/2 h-[2px] origin-left bg-gradient-to-r from-primary to-primary/30" style={{ width: "71%" }} />
         </div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary z-10" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary glow-blue z-10" />
         <div className="absolute top-[15%] left-[20%] w-4 h-3 rounded-full bg-emerald-500/40 blur-[2px]" />
         <div className="absolute top-[25%] left-[35%] w-3 h-2 rounded-full bg-emerald-400/35 blur-[2px]" />
         <div className="absolute top-[10%] right-[25%] w-5 h-3 rounded-full bg-yellow-500/40 blur-[2px]" />
@@ -172,8 +172,8 @@ function AlarmsCard() {
         <div className="text-xs text-muted-foreground/60 mb-2">Next Alarm</div>
         {(alarms as any[]).slice(0, 4).map((alarm: any, idx: number) => (
           <div key={alarm.id} className="flex items-start gap-3" data-testid={`alarm-${alarm.id}`}>
-            <div className={`px-3 py-1.5 rounded-md ${idx === 0 ? 'bg-primary/20' : 'bg-muted/30'}`}>
-              <div className={`text-2xl font-bold tabular-nums ${idx === 0 ? 'text-primary' : 'text-foreground'}`}>{alarm.time}</div>
+            <div className={`px-3 py-1.5 rounded-md ${idx === 0 ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/30'}`}>
+              <div className={`text-2xl font-bold tabular-nums ${idx === 0 ? 'text-primary text-glow-blue-sm' : 'text-foreground'}`}>{alarm.time}</div>
             </div>
             <div className="flex-1">
               <div className="text-xs text-foreground">{alarm.label}</div>
@@ -366,7 +366,7 @@ function Header() {
           <button className="w-6 h-6 rounded-full bg-muted flex items-center justify-center" data-testid="button-theme-light">
             <Sun className="w-3.5 h-3.5 text-muted-foreground" />
           </button>
-          <button className="w-6 h-6 rounded-full bg-primary flex items-center justify-center" data-testid="button-theme-dark">
+          <button className="w-6 h-6 rounded-full bg-primary glow-blue-sm flex items-center justify-center" data-testid="button-theme-dark">
             <svg className="w-3.5 h-3.5 text-primary-foreground" fill="currentColor" viewBox="0 0 24 24">
               <path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
             </svg>
@@ -375,7 +375,7 @@ function Header() {
         <div className="flex items-center gap-2">
           <Sun className="w-3.5 h-3.5 text-muted-foreground/50" />
           <div className="w-20 h-1.5 bg-muted/50 rounded-full overflow-hidden">
-            <div className="h-full bg-primary rounded-full" style={{ width: "100%" }} />
+            <div className="h-full bg-primary rounded-full glow-blue-sm" style={{ width: "100%" }} />
           </div>
           <span className="text-xs text-muted-foreground tabular-nums">100%</span>
         </div>
