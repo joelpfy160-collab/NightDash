@@ -342,15 +342,15 @@ function ForecastCard() {
         <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">10-Day Forecast</span>
         <span className="ml-auto text-[10px] text-muted-foreground">San Francisco</span>
       </div>
-      <div className="space-y-2">
+      <div className="space-y-1">
         {forecast.map((d, i) => (
-          <div key={i} className={`flex items-center text-xs gap-3 py-1.5 ${i === 0 ? 'border-t border-b border-border/20' : ''}`} data-testid={`forecast-${i}`}>
-            <div className="w-12">
+          <div key={i} className={`grid grid-cols-[3rem_1.5rem_4rem_3.5rem_2.5rem_3.5rem_2rem] items-center text-xs gap-2 py-1 ${i === 0 ? 'border-t border-b border-border/20' : ''}`} data-testid={`forecast-${i}`}>
+            <div>
               <div className={`font-medium ${i === 0 ? 'text-foreground' : 'text-muted-foreground'}`}>{d.day}</div>
               <div className="text-[10px] text-muted-foreground/60">{d.date}</div>
             </div>
             <span>{getIcon(d.icon)}</span>
-            <span className="w-16 text-muted-foreground text-[11px] truncate">{d.cond}</span>
+            <span className="text-muted-foreground text-[11px] truncate">{d.cond}</span>
             <div className="flex items-center gap-0.5 tabular-nums">
               <span className="font-medium">{d.high}°</span>
               <span className="text-muted-foreground/50">/</span>
@@ -364,7 +364,7 @@ function ForecastCard() {
               <Wind className="h-3 w-3" />
               <span className="tabular-nums">{d.wind}mph</span>
             </div>
-            <span className="text-muted-foreground/50 tabular-nums text-[10px]">{d.time}</span>
+            <span className="text-muted-foreground/50 tabular-nums text-[10px] text-right">{d.time}</span>
           </div>
         ))}
       </div>
