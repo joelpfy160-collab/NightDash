@@ -202,6 +202,26 @@ function MarketsCard() {
     { sym: "AAPL", name: "Apple", price: 273.28, change: -0.18 },
     { sym: "GOOG", name: "Google", price: 314.53, change: +0.21 },
     { sym: "MSFT", name: "Microsoft", price: 487.98, change: +0.88 },
+    { sym: "AMZN", name: "Amazon", price: 227.15, change: +1.24 },
+    { sym: "META", name: "Meta", price: 612.77, change: +0.56 },
+    { sym: "TSLA", name: "Tesla", price: 462.28, change: -2.31 },
+    { sym: "AMD", name: "AMD", price: 119.45, change: +1.87 },
+    { sym: "INTC", name: "Intel", price: 19.82, change: -0.95 },
+    { sym: "CRM", name: "Salesforce", price: 347.22, change: +0.33 },
+    { sym: "ORCL", name: "Oracle", price: 172.56, change: +0.72 },
+    { sym: "ADBE", name: "Adobe", price: 445.89, change: -0.28 },
+    { sym: "NFLX", name: "Netflix", price: 938.12, change: +1.45 },
+    { sym: "AVGO", name: "Broadcom", price: 238.67, change: +0.89 },
+    { sym: "CSCO", name: "Cisco", price: 59.34, change: +0.12 },
+    { sym: "QCOM", name: "Qualcomm", price: 156.78, change: -1.02 },
+    { sym: "TXN", name: "Texas Inst", price: 192.45, change: +0.34 },
+    { sym: "IBM", name: "IBM", price: 227.89, change: +0.67 },
+    { sym: "NOW", name: "ServiceNow", price: 1124.56, change: +1.23 },
+    { sym: "SHOP", name: "Shopify", price: 115.34, change: +2.15 },
+    { sym: "UBER", name: "Uber", price: 62.78, change: +0.98 },
+    { sym: "SQ", name: "Block", price: 94.23, change: -0.45 },
+    { sym: "PLTR", name: "Palantir", price: 80.12, change: +3.21 },
+    { sym: "SNOW", name: "Snowflake", price: 178.45, change: -1.56 },
   ];
 
   return (
@@ -211,19 +231,19 @@ function MarketsCard() {
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Markets</span>
         <span className="ml-auto text-[10px] text-muted-foreground tabular-nums">{format(new Date(), "h:mm a")}</span>
       </div>
-      <div className="grid grid-cols-4 gap-3">
+      <div className="grid grid-cols-6 gap-2">
         {stocks.map((s) => {
           const up = s.change >= 0;
           return (
             <div key={s.sym} className="text-center" data-testid={`stock-${s.sym}`}>
               <div className="flex items-center justify-center gap-1">
-                <div className="w-6 h-6 rounded-full bg-muted/50 flex items-center justify-center">
-                  <span className="text-[10px] font-medium">{s.sym.charAt(0)}</span>
+                <div className="w-5 h-5 rounded-full bg-muted/50 flex items-center justify-center">
+                  <span className="text-[9px] font-medium">{s.sym.charAt(0)}</span>
                 </div>
-                <div className="text-xs font-medium">{s.sym}</div>
+                <div className="text-[10px] font-medium">{s.sym}</div>
               </div>
-              <div className="text-sm font-semibold tabular-nums mt-1">{s.price.toFixed(2)}</div>
-              <div className={`text-[10px] tabular-nums ${up ? "text-emerald-500" : "text-red-400"}`}>
+              <div className="text-xs font-semibold tabular-nums mt-0.5">{s.price.toFixed(2)}</div>
+              <div className={`text-[9px] tabular-nums ${up ? "text-emerald-500" : "text-red-400"}`}>
                 {up ? "+" : ""}{s.change.toFixed(2)}%
               </div>
             </div>
