@@ -366,10 +366,14 @@ export default function Dashboard() {
         </div>
         
         {/* Row 2: Stocks | Forecast | News (centered under Weather) */}
-        <div className="grid grid-cols-5 gap-4">
-          <StocksCard />
-          <ForecastCard />
-          <div className="col-span-3 pl-16">
+        <div className="flex gap-4">
+          <div className="w-52">
+            <StocksCard />
+          </div>
+          <div className="w-48">
+            <ForecastCard />
+          </div>
+          <div className="flex-1 pl-6">
             <NewsCard />
           </div>
         </div>
