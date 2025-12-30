@@ -29,8 +29,8 @@ function TimeCard() {
   const startDay = getDay(monthStart);
 
   return (
-    <div className="mat p-4 h-full" data-testid="card-clock">
-      <div className="mb-3">
+    <div className="mat p-4 h-full flex flex-col" data-testid="card-clock">
+      <div className="flex-1 flex flex-col justify-center">
         <div className="flex items-baseline gap-2" data-testid="text-time">
           <span className="text-8xl font-semibold tracking-tight tabular-nums">{format(time, "h:mm")}</span>
           <span className="text-2xl font-medium text-muted-foreground tabular-nums">{format(time, "ss")}</span>
@@ -374,7 +374,7 @@ export default function Dashboard() {
       <Header />
       <div className="flex flex-col gap-4">
         {/* Row 1: Time | Weather | Alarms | Radar */}
-        <div className="flex gap-4 h-[19.5rem]">
+        <div className="flex gap-4 h-[20rem]">
           <div className="flex-[2]">
             <TimeCard />
           </div>
