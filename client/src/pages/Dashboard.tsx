@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Sunrise, Sunset, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, Volume2, VolumeX, Play, Square, X, Settings, Trash2, Plus } from "lucide-react";
+import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Sunrise, Sunset, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, Volume2, VolumeX, Play, Pause, Square, X, Settings, Trash2, Plus } from "lucide-react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isToday, getDay } from "date-fns";
 
 function CardHeader({ icon: Icon, title }: { icon: any; title: string }) {
@@ -965,6 +965,40 @@ function SettingsModal({ open, onClose, brightness, setBrightness }: { open: boo
 }
 
 function Header({ onSettingsClick, brightness, setBrightness, theme, setTheme }: { onSettingsClick: () => void; brightness: number; setBrightness: (v: number) => void; theme: string; setTheme: (v: string) => void }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [volume, setVolume] = useState(100);
+
+  const handleMediaControl = (action: 'play' | 'pause' | 'stop') => {
+    const mediaElements = document.querySelectorAll('audio, video');
+    mediaElements.forEach((media: any) => {
+      if (action === 'play') {
+        media.play();
+        setIsPlaying(true);
+      } else if (action === 'pause' || action === 'stop') {
+        media.pause();
+        if (action === 'stop') media.currentTime = 0;
+        setIsPlaying(false);
+      }
+    });
+    
+    if ('mediaSession' in navigator) {
+      if (action === 'play') {
+        navigator.mediaSession.playbackState = 'playing';
+      } else {
+        navigator.mediaSession.playbackState = 'paused';
+      }
+    }
+  };
+
+  const handleVolumeChange = (delta: number) => {
+    const newVolume = Math.max(0, Math.min(100, volume + delta));
+    setVolume(newVolume);
+    const mediaElements = document.querySelectorAll('audio, video');
+    mediaElements.forEach((media: any) => {
+      media.volume = newVolume / 100;
+    });
+  };
+
   return (
     <div className="flex items-center justify-between mb-3 pb-3 border-b border-border/20">
       <div className="flex items-center gap-3">
@@ -980,18 +1014,19 @@ function Header({ onSettingsClick, brightness, setBrightness, theme, setTheme }:
         </div>
       </div>
       <div className="flex items-center gap-1 bg-primary/20 rounded-md p-1 glow-blue-sm">
-        <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-volume-down">
+        <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => handleVolumeChange(-10)} data-testid="button-volume-down">
           <VolumeX className="w-4 h-4 text-primary" />
         </Button>
-        <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-volume-up">
+        <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => handleVolumeChange(10)} data-testid="button-volume-up">
           <Volume2 className="w-4 h-4 text-primary" />
         </Button>
-        <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-start">
-          <Play className="w-4 h-4 text-primary" />
+        <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => handleMediaControl(isPlaying ? 'pause' : 'play')} data-testid="button-start">
+          {isPlaying ? <Pause className="w-4 h-4 text-primary" /> : <Play className="w-4 h-4 text-primary" />}
         </Button>
-        <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-stop">
+        <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => handleMediaControl('stop')} data-testid="button-stop">
           <Square className="w-4 h-4 text-primary" />
         </Button>
+        <span className="text-[10px] text-primary/70 tabular-nums w-8 text-center">{volume}%</span>
         <div className="w-px h-5 bg-primary/30 mx-1" />
         <Sun className="w-3.5 h-3.5 text-primary/50 ml-1" />
         <input
