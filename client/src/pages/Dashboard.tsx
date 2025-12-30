@@ -495,10 +495,10 @@ export default function Dashboard() {
             <TimeCard />
           </div>
           <div className="col-span-1">
-            <AlarmsCard />
+            <WeatherCard />
           </div>
           <div className="col-span-1">
-            <WeatherCard />
+            <AlarmsCard />
           </div>
           <div className="col-span-2">
             <RadarCard />
