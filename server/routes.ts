@@ -26,6 +26,40 @@ async function seedDatabase() {
     await storage.createCalendarEvent({ title: "New Year's Eve", date: "2024-12-31", time: "20:00", description: "Celebration" });
     await storage.createCalendarEvent({ title: "Project Review", date: "2025-01-02", time: "14:00", description: "Q4 review meeting" });
   }
+
+  const existingNews = await storage.getNewsBookmarks();
+  if (existingNews.length === 0) {
+    const newsArticles = [
+      { title: "Markets Rally as Fed Signals Rate Cuts Ahead", source: "Reuters", url: "https://reuters.com/1" },
+      { title: "Tech Giants Report Record Quarterly Earnings", source: "Bloomberg", url: "https://bloomberg.com/2" },
+      { title: "Congress Passes Bipartisan Infrastructure Bill", source: "Fox News", url: "https://foxnews.com/3" },
+      { title: "New Climate Agreement Reached at Global Summit", source: "AP News", url: "https://apnews.com/4" },
+      { title: "Major Breakthrough in Cancer Research Announced", source: "CNN", url: "https://cnn.com/5" },
+      { title: "Housing Market Shows Signs of Stabilization", source: "Wall Street Journal", url: "https://wsj.com/6" },
+      { title: "Unemployment Rate Drops to Historic Low", source: "Fox News", url: "https://foxnews.com/7" },
+      { title: "Electric Vehicle Sales Surge Past Expectations", source: "CNBC", url: "https://cnbc.com/8" },
+      { title: "Supreme Court Rules on Landmark Privacy Case", source: "Reuters", url: "https://reuters.com/9" },
+      { title: "International Trade Deal Boosts Economic Outlook", source: "Bloomberg", url: "https://bloomberg.com/10" },
+      { title: "New Space Mission Launches Successfully", source: "Fox News", url: "https://foxnews.com/11" },
+      { title: "Banking Sector Reports Strong Q4 Performance", source: "Financial Times", url: "https://ft.com/12" },
+      { title: "Healthcare Reform Bill Gains Momentum", source: "AP News", url: "https://apnews.com/13" },
+      { title: "Renewable Energy Investment Hits Record High", source: "CNN", url: "https://cnn.com/14" },
+      { title: "Consumer Confidence Index Rises Sharply", source: "Wall Street Journal", url: "https://wsj.com/15" },
+      { title: "Major Merger Announced in Telecom Industry", source: "CNBC", url: "https://cnbc.com/16" },
+      { title: "Education Funding Increase Approved by Senate", source: "Fox News", url: "https://foxnews.com/17" },
+      { title: "Global Supply Chain Issues Show Improvement", source: "Reuters", url: "https://reuters.com/18" },
+      { title: "New Cybersecurity Measures Implemented Nationwide", source: "Bloomberg", url: "https://bloomberg.com/19" },
+      { title: "Small Business Optimism Index Reaches Peak", source: "Fox News", url: "https://foxnews.com/20" },
+      { title: "Transportation Infrastructure Gets Major Upgrade", source: "AP News", url: "https://apnews.com/21" },
+      { title: "Manufacturing Output Exceeds Forecasts", source: "Financial Times", url: "https://ft.com/22" },
+      { title: "New Immigration Policy Takes Effect Today", source: "CNN", url: "https://cnn.com/23" },
+      { title: "Tech Startup Valuations Continue to Climb", source: "Wall Street Journal", url: "https://wsj.com/24" },
+      { title: "Federal Reserve Chair Delivers Economic Update", source: "Fox News", url: "https://foxnews.com/25" },
+    ];
+    for (const article of newsArticles) {
+      await storage.createNewsBookmark(article);
+    }
+  }
 }
 
 export async function registerRoutes(
