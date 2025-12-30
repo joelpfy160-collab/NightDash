@@ -17,6 +17,10 @@ NightDash is a professional standby mode/kiosk-style news dashboard featuring: l
 
 ## Recent Changes (December 30, 2025)
 
+- Added stock portfolio management with shares tracking
+- Stocks tab in Settings now has add/delete functionality like alarms
+- Portfolio value (shares * price) displayed in Markets card for owned stocks
+- Stock watchlist is now user-managed (dynamic from database, not hardcoded)
 - Made time display blue to match calendar highlight
 - Made all card titles orange with icons
 - Added blinking orange colon in time display
