@@ -494,13 +494,13 @@ export default function Dashboard() {
         
         {/* Row 2: Markets | 10-Day Forecast | Headlines */}
         <div className="grid grid-cols-6 gap-3">
-          <div className="col-span-2">
+          <div className="col-span-1">
             <MarketsCard />
           </div>
           <div className="col-span-2">
             <ForecastCard />
           </div>
-          <div className="col-span-2">
+          <div className="col-span-3">
             <NewsCard />
           </div>
         </div>
