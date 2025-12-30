@@ -88,7 +88,7 @@ function WeatherCard() {
             <div className="text-xs text-muted-foreground mt-1">Feels {weather.feelsLike}°</div>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-3 text-xs">
+        <div className="grid grid-cols-2 gap-2 text-xs">
           <div className="flex items-center gap-2">
             <Droplets className="h-3.5 w-3.5 text-muted-foreground/50" />
             <span className="text-muted-foreground flex-1">Humidity</span>
@@ -137,6 +137,9 @@ function RadarCard() {
           }} />
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="w-2 h-2 rounded-full bg-primary ring-2 ring-primary/30" />
+          </div>
+          <div className="absolute inset-0 flex items-center justify-center animate-radar-sweep">
+            <div className="absolute w-1/2 h-[2px] origin-left bg-gradient-to-r from-primary via-primary/50 to-transparent" />
           </div>
           <div className="absolute top-[15%] left-[10%] w-[35%] h-[25%] rounded-full bg-emerald-500/30 blur-sm animate-cloud-drift" />
           <div className="absolute top-[35%] left-[5%] w-[25%] h-[18%] rounded-full bg-emerald-400/25 blur-sm animate-cloud-drift" style={{ animationDelay: "-2s" }} />
