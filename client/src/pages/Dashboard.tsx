@@ -2,7 +2,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import { Switch } from "@/components/ui/switch";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Sunrise, Sunset, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw } from "lucide-react";
+import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw } from "lucide-react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isToday, getDay } from "date-fns";
 
 function CardHeader({ icon: Icon, title }: { icon: any; title: string }) {
@@ -69,7 +69,7 @@ function WeatherCard() {
   const weather = { 
     temp: 72, high: 78, low: 62, feelsLike: 70, condition: "Partly Cloudy", 
     humidity: 45, wind: 8, windDir: "NW", pressure: 30.12, visibility: 10,
-    dewPoint: 52, uvIndex: 4, sunrise: "6:45 AM", sunset: "5:32 PM"
+    dewPoint: 52, uvIndex: 4
   };
 
   return (
@@ -117,14 +117,13 @@ function WeatherCard() {
           </div>
         </div>
       </div>
-      <div className="flex justify-between gap-4 pt-2 mt-2 border-t border-border/30 text-xs text-muted-foreground">
-        <div className="flex items-center gap-1.5">
-          <Sunrise className="h-3.5 w-3.5 text-amber-500" />
-          <span>{weather.sunrise}</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <Sunset className="h-3.5 w-3.5 text-orange-500" />
-          <span>{weather.sunset}</span>
+      <div className="pt-2 mt-2 border-t border-border/30">
+        <div className="relative w-full h-16 rounded overflow-hidden">
+          <iframe
+            src="https://www.timeanddate.com/scripts/sunmap.php?iso=now"
+            className="absolute inset-0 w-full h-full border-0 scale-150"
+            style={{ filter: "brightness(0.9) contrast(1.1)" }}
+          />
         </div>
       </div>
     </div>
