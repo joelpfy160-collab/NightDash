@@ -199,7 +199,7 @@ function AlarmsCard() {
       <CardHeader icon={Bell} title="Alarms" />
       <div className="flex-1 flex flex-col min-h-0">
         <div className="text-xs text-muted-foreground/60 mb-3">Next Alarm</div>
-        <div className="space-y-4 overflow-hidden">
+        <div className="space-y-2 overflow-hidden">
           {(alarms as any[]).slice(0, 3).map((alarm: any, idx: number) => (
             <div key={alarm.id} className={`rounded-md p-3 ${idx === 0 ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`} data-testid={`alarm-${alarm.id}`}>
               <div className={`text-2xl font-bold tabular-nums leading-none ${idx === 0 ? 'text-primary text-glow-blue-sm' : 'text-foreground'}`}>{alarm.time}</div>
