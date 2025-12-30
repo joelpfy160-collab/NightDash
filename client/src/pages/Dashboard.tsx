@@ -29,8 +29,8 @@ function TimeCard() {
   const startDay = getDay(monthStart);
 
   return (
-    <div className="mat p-5 h-full" data-testid="card-clock">
-      <div className="mb-4">
+    <div className="mat p-4 h-full" data-testid="card-clock">
+      <div className="mb-3">
         <div className="flex items-baseline gap-2" data-testid="text-time">
           <span className="text-7xl font-light tracking-tight tabular-nums">{format(time, "h:mm")}</span>
           <span className="text-2xl font-light text-muted-foreground tabular-nums">{format(time, "ss")}</span>
@@ -40,11 +40,11 @@ function TimeCard() {
           {format(time, "EEEE, MMMM d, yyyy")}
         </div>
       </div>
-      <div className="border-t border-border/30 pt-4">
-        <div className="text-xs text-muted-foreground mb-2">{format(currentMonth, "MMMM yyyy")}</div>
-        <div className="grid grid-cols-7 gap-1 text-center text-xs">
+      <div className="border-t border-border/30 pt-3">
+        <div className="text-xs text-muted-foreground mb-1">{format(currentMonth, "MMMM yyyy")}</div>
+        <div className="grid grid-cols-7 gap-0.5 text-center text-xs">
           {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d, i) => (
-            <div key={i} className="text-muted-foreground/50 font-medium py-1">{d}</div>
+            <div key={i} className="text-muted-foreground/50 font-medium py-0.5">{d}</div>
           ))}
           {Array.from({ length: startDay }).map((_, i) => (
             <div key={`empty-${i}`} />
@@ -52,7 +52,7 @@ function TimeCard() {
           {days.map((day) => (
             <div
               key={day.toISOString()}
-              className={`py-1 rounded-sm tabular-nums ${isToday(day) ? "bg-primary text-primary-foreground" : "text-foreground/70"}`}
+              className={`py-0.5 rounded-sm tabular-nums ${isToday(day) ? "bg-primary text-primary-foreground" : "text-foreground/70"}`}
             >
               {format(day, "d")}
             </div>
@@ -356,7 +356,7 @@ export default function Dashboard() {
       <Header />
       <div className="flex flex-col gap-4">
         {/* Row 1: Time | Weather | Alarms | Radar */}
-        <div className="flex gap-4 h-64">
+        <div className="flex gap-4 h-[17rem]">
           <div className="flex-[2]">
             <TimeCard />
           </div>
