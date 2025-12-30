@@ -30,7 +30,7 @@ function TimeCard() {
 
   return (
     <div className="mat p-4 h-full flex flex-col" data-testid="card-clock">
-      <div className="flex-1 flex flex-col justify-center">
+      <div className="flex-1 flex flex-col items-center justify-center">
         <div className="flex items-center gap-2" data-testid="text-time">
           <span className="text-8xl font-semibold tracking-tight tabular-nums text-primary">{format(time, "h")}</span>
           <span className="text-8xl font-semibold tracking-tight text-primary animate-blink leading-none" style={{ marginTop: "-0.1em" }}>{":"}</span>
