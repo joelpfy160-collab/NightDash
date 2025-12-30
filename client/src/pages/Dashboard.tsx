@@ -356,24 +356,30 @@ export default function Dashboard() {
       <Header />
       <div className="flex flex-col gap-4">
         {/* Row 1: Time | Weather | Alarms | Radar */}
-        <div className="grid grid-cols-5 gap-4">
-          <div className="col-span-2">
+        <div className="flex gap-4 h-56">
+          <div className="flex-[2]">
             <TimeCard />
           </div>
-          <WeatherCard />
-          <AlarmsCard />
-          <RadarCard />
+          <div className="flex-[1.3]">
+            <WeatherCard />
+          </div>
+          <div className="flex-1">
+            <AlarmsCard />
+          </div>
+          <div className="flex-1">
+            <RadarCard />
+          </div>
         </div>
         
-        {/* Row 2: Stocks | Forecast | News (centered under Weather) */}
+        {/* Row 2: Stocks | Forecast | News */}
         <div className="flex gap-4">
-          <div className="w-52">
+          <div className="w-64">
             <StocksCard />
           </div>
-          <div className="w-48">
+          <div className="w-52">
             <ForecastCard />
           </div>
-          <div className="flex-1 pl-6">
+          <div className="flex-1">
             <NewsCard />
           </div>
         </div>
