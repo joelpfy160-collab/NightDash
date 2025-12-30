@@ -195,28 +195,23 @@ function AlarmsCard() {
   const dayLabels = ["S", "M", "T", "W", "T", "F", "S"];
 
   return (
-    <div className="mat p-4 h-full flex flex-col" data-testid="card-alarms">
+    <div className="mat p-4 h-full flex flex-col overflow-hidden" data-testid="card-alarms">
       <CardHeader icon={Bell} title="Alarms" />
-      <div className="flex-1 flex flex-col">
-        <div className="text-xs text-muted-foreground/60 mb-4">Next Alarm</div>
-        <div className="space-y-4">
-          {(alarms as any[]).slice(0, 4).map((alarm: any, idx: number) => (
-            <div key={alarm.id} className="flex items-start gap-4" data-testid={`alarm-${alarm.id}`}>
-              <div className={`px-4 py-2 rounded-md ${idx === 0 ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`}>
-                <div className={`text-2xl font-bold tabular-nums leading-none ${idx === 0 ? 'text-primary text-glow-blue-sm' : 'text-foreground'}`}>{alarm.time}</div>
-              </div>
-              <div className="flex-1 min-w-0 pt-0.5">
-                <div className="text-sm text-foreground truncate">{alarm.label}</div>
-                <div className="flex gap-1.5 mt-2">
-                  {[0,1,2,3,4,5,6].map(d => (
-                    <span 
-                      key={d} 
-                      className={`text-[10px] font-medium ${alarm.daysOfWeek?.includes(d) ? "text-primary" : "text-muted-foreground/40"}`}
-                    >
-                      {["S","M","T","W","T","F","S"][d]}
-                    </span>
+      <div className="flex-1 flex flex-col min-h-0">
+        <div className="text-xs text-muted-foreground/60 mb-3">Next Alarm</div>
+        <div className="space-y-3 overflow-hidden">
+          {(alarms as any[]).slice(0, 3).map((alarm: any, idx: number) => (
+            <div key={alarm.id} className="flex items-start gap-3" data-testid={`alarm-${alarm.id}`}>
+              <div className={`shrink-0 rounded-md ${idx === 0 ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`}>
+                <div className={`px-3 py-2 text-2xl font-bold tabular-nums leading-none ${idx === 0 ? 'text-primary text-glow-blue-sm' : 'text-foreground'}`}>{alarm.time}</div>
+                <div className="flex justify-center gap-0.5 px-2 pb-2 text-[8px]">
+                  {["S","M","T","W","T","F","S"].map((day, d) => (
+                    <span key={d} className={alarm.daysOfWeek?.includes(d) ? "text-primary" : "text-muted-foreground/30"}>{day}</span>
                   ))}
                 </div>
+              </div>
+              <div className="flex-1 min-w-0 pt-1">
+                <div className="text-sm text-foreground truncate">{alarm.label}</div>
               </div>
             </div>
           ))}
