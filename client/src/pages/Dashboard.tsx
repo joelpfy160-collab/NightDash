@@ -480,7 +480,7 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
   const [newAlarm, setNewAlarm] = useState({ time: "07:00", label: "", daysOfWeek: [1, 2, 3, 4, 5] });
   const [saving, setSaving] = useState(false);
   const [savingAlarms, setSavingAlarms] = useState(false);
-  const [editedAlarms, setEditedAlarms] = useState<Record<number, number[]>>({});
+  const [editedAlarms, setEditedAlarms] = useState<Record<number, { daysOfWeek?: number[]; time?: string }>>({});
 
   const createAlarm = useMutation({
     mutationFn: async (alarm: { time: string; label: string; daysOfWeek: number[] }) => {
@@ -510,17 +510,25 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
     const newDays = currentDays.includes(dayIndex)
       ? currentDays.filter(d => d !== dayIndex)
       : [...currentDays, dayIndex];
-    setEditedAlarms({ ...editedAlarms, [alarmId]: newDays });
+    setEditedAlarms({ ...editedAlarms, [alarmId]: { ...editedAlarms[alarmId], daysOfWeek: newDays } });
+  };
+
+  const updateAlarmTime = (alarmId: number, time: string) => {
+    setEditedAlarms({ ...editedAlarms, [alarmId]: { ...editedAlarms[alarmId], time } });
   };
 
   const getAlarmDays = (alarm: any) => {
-    return editedAlarms[alarm.id] ?? alarm.daysOfWeek ?? [];
+    return editedAlarms[alarm.id]?.daysOfWeek ?? alarm.daysOfWeek ?? [];
+  };
+
+  const getAlarmTime = (alarm: any) => {
+    return editedAlarms[alarm.id]?.time ?? alarm.time;
   };
 
   const saveAllAlarms = async () => {
     setSavingAlarms(true);
-    for (const [id, days] of Object.entries(editedAlarms)) {
-      await updateAlarm.mutateAsync({ id: Number(id), daysOfWeek: days });
+    for (const [id, changes] of Object.entries(editedAlarms)) {
+      await updateAlarm.mutateAsync({ id: Number(id), ...changes });
     }
     setEditedAlarms({});
     setSavingAlarms(false);
@@ -652,8 +660,14 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
                 {(alarms as any[]).map((alarm: any) => (
                   <div key={alarm.id} className="flex items-center gap-3 p-3 bg-muted/30 rounded-md">
                     <div className="flex-1">
-                      <div className="font-bold tabular-nums text-primary">{alarm.time}</div>
-                      <div className="text-xs text-muted-foreground">{alarm.label || "No label"}</div>
+                      <Input
+                        type="time"
+                        value={getAlarmTime(alarm)}
+                        onChange={(e) => updateAlarmTime(alarm.id, e.target.value)}
+                        className="bg-muted/50 w-28 font-bold tabular-nums text-primary"
+                        data-testid={`input-alarm-time-${alarm.id}`}
+                      />
+                      <div className="text-xs text-muted-foreground mt-1">{alarm.label || "No label"}</div>
                     </div>
                     <div className="flex gap-2">
                       {dayNames.map((d, i) => (
