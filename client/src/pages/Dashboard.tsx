@@ -197,31 +197,38 @@ function AlarmsCard() {
 }
 
 function MarketsCard() {
+  const indices = [
+    { sym: "DJI", val: "42,840.26", change: +0.32 },
+    { sym: "SPX", val: "5,930.85", change: +0.18 },
+    { sym: "IXIC", val: "19,480.91", change: -0.12 },
+    { sym: "RUT", val: "2,285.34", change: +0.45 },
+  ];
+
   const stocks = [
-    { sym: "NVDA", name: "Nvidia", price: 187.44, change: -0.41 },
-    { sym: "AAPL", name: "Apple", price: 273.28, change: -0.18 },
-    { sym: "GOOG", name: "Google", price: 314.53, change: +0.21 },
-    { sym: "MSFT", name: "Microsoft", price: 487.98, change: +0.88 },
-    { sym: "AMZN", name: "Amazon", price: 227.15, change: +1.24 },
-    { sym: "META", name: "Meta", price: 612.77, change: +0.56 },
-    { sym: "TSLA", name: "Tesla", price: 462.28, change: -2.31 },
-    { sym: "AMD", name: "AMD", price: 119.45, change: +1.87 },
-    { sym: "INTC", name: "Intel", price: 19.82, change: -0.95 },
-    { sym: "CRM", name: "Salesforce", price: 347.22, change: +0.33 },
-    { sym: "ORCL", name: "Oracle", price: 172.56, change: +0.72 },
-    { sym: "ADBE", name: "Adobe", price: 445.89, change: -0.28 },
-    { sym: "NFLX", name: "Netflix", price: 938.12, change: +1.45 },
-    { sym: "AVGO", name: "Broadcom", price: 238.67, change: +0.89 },
-    { sym: "CSCO", name: "Cisco", price: 59.34, change: +0.12 },
-    { sym: "QCOM", name: "Qualcomm", price: 156.78, change: -1.02 },
-    { sym: "TXN", name: "Texas Inst", price: 192.45, change: +0.34 },
-    { sym: "IBM", name: "IBM", price: 227.89, change: +0.67 },
-    { sym: "NOW", name: "ServiceNow", price: 1124.56, change: +1.23 },
-    { sym: "SHOP", name: "Shopify", price: 115.34, change: +2.15 },
-    { sym: "UBER", name: "Uber", price: 62.78, change: +0.98 },
-    { sym: "SQ", name: "Block", price: 94.23, change: -0.45 },
-    { sym: "PLTR", name: "Palantir", price: 80.12, change: +3.21 },
-    { sym: "SNOW", name: "Snowflake", price: 178.45, change: -1.56 },
+    { sym: "NVDA", price: 187.44, change: -0.41 },
+    { sym: "AAPL", price: 273.28, change: -0.18 },
+    { sym: "GOOG", price: 314.53, change: +0.21 },
+    { sym: "MSFT", price: 487.98, change: +0.88 },
+    { sym: "AMZN", price: 227.15, change: +1.24 },
+    { sym: "META", price: 612.77, change: +0.56 },
+    { sym: "TSLA", price: 462.28, change: -2.31 },
+    { sym: "AMD", price: 119.45, change: +1.87 },
+    { sym: "INTC", price: 19.82, change: -0.95 },
+    { sym: "CRM", price: 347.22, change: +0.33 },
+    { sym: "ORCL", price: 172.56, change: +0.72 },
+    { sym: "ADBE", price: 445.89, change: -0.28 },
+    { sym: "NFLX", price: 938.12, change: +1.45 },
+    { sym: "AVGO", price: 238.67, change: +0.89 },
+    { sym: "CSCO", price: 59.34, change: +0.12 },
+    { sym: "QCOM", price: 156.78, change: -1.02 },
+    { sym: "TXN", price: 192.45, change: +0.34 },
+    { sym: "IBM", price: 227.89, change: +0.67 },
+    { sym: "NOW", price: 1124.56, change: +1.23 },
+    { sym: "SHOP", price: 115.34, change: +2.15 },
+    { sym: "UBER", price: 62.78, change: +0.98 },
+    { sym: "SQ", price: 94.23, change: -0.45 },
+    { sym: "PLTR", price: 80.12, change: +3.21 },
+    { sym: "SNOW", price: 178.45, change: -1.56 },
   ];
 
   return (
@@ -231,11 +238,25 @@ function MarketsCard() {
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Markets</span>
         <span className="ml-auto text-[10px] text-muted-foreground tabular-nums">{format(new Date(), "h:mm a")}</span>
       </div>
-      <div className="grid grid-cols-6 gap-2">
+      <div className="grid grid-cols-4 gap-3 mb-3 pb-2 border-b border-border/20">
+        {indices.map((idx) => {
+          const up = idx.change >= 0;
+          return (
+            <div key={idx.sym} className="text-center" data-testid={`index-${idx.sym}`}>
+              <div className="text-[10px] text-muted-foreground">{idx.sym}</div>
+              <div className="text-sm font-semibold tabular-nums">{idx.val}</div>
+              <div className={`text-[10px] tabular-nums ${up ? "text-emerald-500" : "text-red-400"}`}>
+                {up ? "+" : ""}{idx.change.toFixed(2)}%
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="flex gap-3 overflow-x-auto pb-1">
         {stocks.map((s) => {
           const up = s.change >= 0;
           return (
-            <div key={s.sym} className="text-center" data-testid={`stock-${s.sym}`}>
+            <div key={s.sym} className="text-center shrink-0" data-testid={`stock-${s.sym}`}>
               <div className="flex items-center justify-center gap-1">
                 <div className="w-5 h-5 rounded-full bg-muted/50 flex items-center justify-center">
                   <span className="text-[9px] font-medium">{s.sym.charAt(0)}</span>
