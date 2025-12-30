@@ -239,21 +239,19 @@ function CalendarCard() {
   const { data: events = [] } = useQuery({ queryKey: ["/api/calendar"], refetchInterval: 60000 });
 
   return (
-    <div className="mat px-4 py-2" data-testid="card-calendar">
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <CalendarIcon className="h-4 w-4" />
-          <span className="text-sm font-medium">Schedule</span>
-        </div>
-        <div className="flex flex-wrap gap-x-6 gap-y-0.5">
-          {(events as any[]).slice(0, 6).map((e: any) => (
-            <div key={e.id} className="flex items-center gap-2 text-xs" data-testid={`event-${e.id}`}>
-              <span className="text-muted-foreground tabular-nums">{e.date?.slice(5)}</span>
-              <span>{e.title}</span>
-              <span className="text-muted-foreground/50">{e.time}</span>
-            </div>
-          ))}
-        </div>
+    <div className="mat px-4 py-1.5 flex items-center gap-3" data-testid="card-calendar">
+      <div className="flex items-center gap-1.5 text-muted-foreground shrink-0">
+        <CalendarIcon className="h-3.5 w-3.5" />
+        <span className="text-xs font-medium">Schedule</span>
+      </div>
+      <div className="flex items-center gap-4 overflow-x-auto text-xs">
+        {(events as any[]).slice(0, 6).map((e: any) => (
+          <div key={e.id} className="flex items-center gap-1.5 shrink-0" data-testid={`event-${e.id}`}>
+            <span className="text-muted-foreground/60 tabular-nums">{e.date?.slice(5)}</span>
+            <span>{e.title}</span>
+            <span className="text-muted-foreground/40">{e.time}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
