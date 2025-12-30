@@ -222,7 +222,7 @@ function AlarmsCard() {
           className="mt-3 w-full py-2 text-xs font-bold uppercase tracking-wider bg-red-500/20 text-red-400 rounded-md hover:bg-red-500/30 transition-colors"
           data-testid="button-turn-off-all-alarms"
         >
-          Turn Off All Alarms
+          TURN OFF ALL ALARMS
         </button>
       </div>
     </div>
