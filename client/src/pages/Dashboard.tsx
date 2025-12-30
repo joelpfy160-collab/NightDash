@@ -129,22 +129,27 @@ function RadarCard() {
   return (
     <div className="mat p-4 flex flex-col h-full" data-testid="card-radar">
       <CardHeader icon={MapPin} title="Radar" />
-      <div className="flex-1 flex items-end justify-center overflow-hidden">
-        <div className="relative w-full aspect-square bg-gradient-to-br from-slate-900 to-slate-800 rounded-t-full" style={{ marginBottom: "-50%" }}>
-          <div className="absolute inset-0 opacity-20 rounded-t-full overflow-hidden" style={{
-            backgroundImage: "linear-gradient(0deg, transparent 24%, rgba(59, 130, 246, 0.1) 25%, rgba(59, 130, 246, 0.1) 26%, transparent 27%, transparent 74%, rgba(59, 130, 246, 0.1) 75%, rgba(59, 130, 246, 0.1) 76%, transparent 77%), linear-gradient(90deg, transparent 24%, rgba(59, 130, 246, 0.1) 25%, rgba(59, 130, 246, 0.1) 26%, transparent 27%, transparent 74%, rgba(59, 130, 246, 0.1) 75%, rgba(59, 130, 246, 0.1) 76%, transparent 77%)",
-            backgroundSize: "20px 20px"
+      <div className="flex-1 flex items-center justify-center">
+        <div className="relative w-full max-w-[180px] aspect-square rounded-full bg-slate-900 border border-primary/20 overflow-hidden">
+          <div className="absolute inset-0 rounded-full" style={{
+            background: "repeating-radial-gradient(circle at center, transparent 0px, transparent 20px, rgba(59, 130, 246, 0.15) 21px, transparent 22px)"
           }} />
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-2 h-2 rounded-full bg-primary ring-2 ring-primary/30" />
+            <div className="absolute w-full h-[1px] bg-primary/20" />
+            <div className="absolute h-full w-[1px] bg-primary/20" />
           </div>
-          <div className="absolute inset-0 flex items-center justify-center animate-radar-sweep">
-            <div className="absolute w-1/2 h-[2px] origin-left bg-gradient-to-r from-primary via-primary/50 to-transparent" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-2 h-2 rounded-full bg-primary" />
           </div>
-          <div className="absolute top-[15%] left-[10%] w-[35%] h-[25%] rounded-full bg-emerald-500/30 blur-sm animate-cloud-drift" />
-          <div className="absolute top-[35%] left-[5%] w-[25%] h-[18%] rounded-full bg-emerald-400/25 blur-sm animate-cloud-drift" style={{ animationDelay: "-2s" }} />
-          <div className="absolute top-[25%] right-[15%] w-[20%] h-[15%] rounded-full bg-yellow-500/30 blur-sm animate-cloud-drift" style={{ animationDelay: "-4s" }} />
-          <div className="absolute top-[10%] right-[25%] w-[18%] h-[12%] rounded-full bg-emerald-500/20 blur-sm animate-cloud-drift" style={{ animationDelay: "-6s" }} />
+          <div className="absolute inset-0 animate-radar-sweep" style={{ transformOrigin: "center center" }}>
+            <div className="absolute top-0 left-1/2 w-1/2 h-1/2 origin-bottom-left" style={{
+              background: "conic-gradient(from 0deg, transparent 0deg, rgba(59, 130, 246, 0.4) 30deg, transparent 60deg)"
+            }} />
+          </div>
+          <div className="absolute top-[20%] left-[15%] w-3 h-3 rounded-full bg-emerald-500/60" />
+          <div className="absolute top-[35%] left-[25%] w-2 h-2 rounded-full bg-emerald-400/50" />
+          <div className="absolute top-[25%] right-[20%] w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
+          <div className="absolute bottom-[30%] right-[25%] w-2 h-2 rounded-full bg-emerald-500/40" />
         </div>
       </div>
       <div className="flex items-center justify-between text-xs text-muted-foreground pt-3 mt-2">
