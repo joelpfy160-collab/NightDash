@@ -212,9 +212,9 @@ function AlarmsCard() {
             <div key={alarm.id} className={`rounded-md px-3 py-2 ${idx === 0 && alarm.isEnabled ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`} data-testid={`alarm-${alarm.id}`}>
               <div className={`text-xl font-bold tabular-nums leading-none ${idx === 0 && alarm.isEnabled ? 'text-primary text-glow-blue-sm' : !alarm.isEnabled ? 'text-muted-foreground/50' : 'text-foreground'}`}>{alarm.time}</div>
               <div className={`text-xs mt-0.5 truncate ${!alarm.isEnabled ? 'text-muted-foreground/50' : 'text-foreground'}`}>{alarm.label}</div>
-              <div className="flex gap-1 mt-1 text-[9px]">
+              <div className="flex gap-2 mt-1.5 text-[11px]">
                 {["S","M","T","W","T","F","S"].map((day, d) => (
-                  <span key={d} className={alarm.daysOfWeek?.includes(d) && alarm.isEnabled ? "text-primary font-medium" : "text-muted-foreground/40"}>{day}</span>
+                  <span key={d} className={alarm.daysOfWeek?.includes(d) && alarm.isEnabled ? "text-primary font-semibold" : "text-muted-foreground/40"}>{day}</span>
                 ))}
               </div>
             </div>
