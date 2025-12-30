@@ -33,9 +33,9 @@ function TimeCard() {
       <div className="grid place-items-center">
         <div className="text-center">
           <div className="flex items-center justify-center gap-1" data-testid="text-time">
-            <span className="text-8xl font-bold tracking-tight tabular-nums text-primary text-glow-blue">{format(time, "h")}</span>
-            <span className="text-8xl font-bold tracking-tight text-primary text-glow-blue animate-blink leading-none">{":"}</span>
-            <span className="text-8xl font-bold tracking-tight tabular-nums text-primary text-glow-blue">{format(time, "mm")}</span>
+            <span className="text-[8.5rem] font-bold tracking-tight tabular-nums text-primary text-glow-blue">{format(time, "h")}</span>
+            <span className="text-[8.5rem] font-bold tracking-tight text-primary text-glow-blue animate-blink leading-none">{":"}</span>
+            <span className="text-[8.5rem] font-bold tracking-tight tabular-nums text-primary text-glow-blue">{format(time, "mm")}</span>
           </div>
           <div className="text-sm text-muted-foreground mt-1" data-testid="text-date">
             {format(time, "EEEE, MMMM d, yyyy")}
@@ -208,28 +208,33 @@ function AlarmsCard() {
         <div className="text-xs text-muted-foreground/60 mb-3">Next Alarm</div>
         <div className="space-y-1.5 overflow-hidden flex-1">
           {(alarms as any[]).slice(0, 3).map((alarm: any, idx: number) => (
-            <div key={alarm.id} className={`rounded-md px-3 py-2 ${idx === 0 && !allOff ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`} data-testid={`alarm-${alarm.id}`}>
-              <div className={`text-xl font-bold tabular-nums leading-none ${idx === 0 && !allOff ? 'text-primary text-glow-blue-sm' : allOff ? 'text-muted-foreground/50' : 'text-foreground'}`}>{alarm.time}</div>
-              <div className={`text-xs mt-0.5 truncate ${allOff ? 'text-muted-foreground/50' : 'text-foreground'}`}>{alarm.label}</div>
+            <div key={alarm.id} className={`rounded-md px-3 py-2 ${idx === 0 && alarm.isEnabled ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`} data-testid={`alarm-${alarm.id}`}>
+              <div className={`text-xl font-bold tabular-nums leading-none ${idx === 0 && alarm.isEnabled ? 'text-primary text-glow-blue-sm' : !alarm.isEnabled ? 'text-muted-foreground/50' : 'text-foreground'}`}>{alarm.time}</div>
+              <div className={`text-xs mt-0.5 truncate ${!alarm.isEnabled ? 'text-muted-foreground/50' : 'text-foreground'}`}>{alarm.label}</div>
               <div className="flex gap-1 mt-1 text-[9px]">
                 {["S","M","T","W","T","F","S"].map((day, d) => (
-                  <span key={d} className={alarm.daysOfWeek?.includes(d) && !allOff ? "text-primary font-medium" : "text-muted-foreground/40"}>{day}</span>
+                  <span key={d} className={alarm.daysOfWeek?.includes(d) && alarm.isEnabled ? "text-primary font-medium" : "text-muted-foreground/40"}>{day}</span>
                 ))}
               </div>
             </div>
           ))}
         </div>
-        <button
-          onClick={() => toggleAll.mutate()}
-          className={`mt-3 w-full py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${
-            allOff 
-              ? 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30' 
-              : 'bg-red-500/20 text-red-400 hover:bg-red-500/30'
-          }`}
-          data-testid="button-toggle-all-alarms"
-        >
-          {allOff ? 'TURN ON ALL ALARMS' : 'TURN OFF ALL ALARMS'}
-        </button>
+        <div className="mt-3 flex gap-2">
+          {(alarms as any[]).slice(0, 3).map((alarm: any, idx: number) => (
+            <button
+              key={alarm.id}
+              onClick={() => toggleAlarm.mutate({ id: alarm.id, isEnabled: !alarm.isEnabled })}
+              className={`flex-1 py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${
+                alarm.isEnabled 
+                  ? 'bg-red-500/20 text-red-400 hover:bg-red-500/30' 
+                  : 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30'
+              }`}
+              data-testid={`button-toggle-alarm-${idx + 1}`}
+            >
+              A{idx + 1}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
