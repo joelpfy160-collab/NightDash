@@ -278,23 +278,16 @@ function MarketsCard() {
           );
         })}
       </div>
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         {stocks.map((s) => {
           const up = s.change >= 0;
           return (
-            <div key={s.sym} className="flex items-center text-xs" data-testid={`stock-${s.sym}`}>
-              <div className="w-6 h-6 rounded-md bg-emerald-500/20 flex items-center justify-center shrink-0">
-                <TrendingUp className="h-3 w-3 text-emerald-500" />
-              </div>
-              <div className="ml-2">
-                <div className="font-medium">{s.sym}</div>
-                <div className="text-[10px] text-muted-foreground">{s.name}</div>
-              </div>
-              <div className="ml-auto text-right">
-                <div className="font-medium tabular-nums">${s.price.toFixed(2)}</div>
-                <div className={`text-[10px] tabular-nums ${up ? "text-emerald-500" : "text-red-400"}`}>
-                  {up ? "+" : ""}{s.change.toFixed(2)} ({up ? "+" : ""}{s.changePct.toFixed(2)}%)
-                </div>
+            <div key={s.sym} className="flex items-center text-xs gap-2" data-testid={`stock-${s.sym}`}>
+              <div className="font-medium shrink-0">{s.sym}</div>
+              <div className="flex-1 border-b border-dotted border-muted-foreground/20 mb-1" />
+              <div className="font-medium tabular-nums shrink-0">${s.price.toFixed(2)}</div>
+              <div className={`text-[10px] tabular-nums shrink-0 w-16 text-right ${up ? "text-emerald-500" : "text-red-400"}`}>
+                {up ? "+" : ""}{s.changePct.toFixed(2)}%
               </div>
             </div>
           );
