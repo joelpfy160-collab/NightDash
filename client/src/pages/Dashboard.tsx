@@ -91,23 +91,23 @@ function WeatherCard() {
         <div className="grid grid-cols-2 gap-3 text-xs">
           <div className="flex items-center gap-2">
             <Droplets className="h-3.5 w-3.5 text-muted-foreground/50" />
-            <span className="text-muted-foreground">Humidity</span>
-            <span className="ml-auto">{weather.humidity}%</span>
+            <span className="text-muted-foreground flex-1">Humidity</span>
+            <span className="tabular-nums text-right min-w-[3rem]">{weather.humidity}%</span>
           </div>
           <div className="flex items-center gap-2">
             <Wind className="h-3.5 w-3.5 text-muted-foreground/50" />
-            <span className="text-muted-foreground">Wind</span>
-            <span className="ml-auto">{weather.wind} {weather.windDir}</span>
+            <span className="text-muted-foreground flex-1">Wind</span>
+            <span className="tabular-nums text-right min-w-[3rem]">{weather.wind} {weather.windDir}</span>
           </div>
           <div className="flex items-center gap-2">
             <Gauge className="h-3.5 w-3.5 text-muted-foreground/50" />
-            <span className="text-muted-foreground">Pressure</span>
-            <span className="ml-auto">{weather.pressure}"</span>
+            <span className="text-muted-foreground flex-1">Pressure</span>
+            <span className="tabular-nums text-right min-w-[3rem]">{weather.pressure}"</span>
           </div>
           <div className="flex items-center gap-2">
             <Eye className="h-3.5 w-3.5 text-muted-foreground/50" />
-            <span className="text-muted-foreground">Visibility</span>
-            <span className="ml-auto">{weather.visibility} mi</span>
+            <span className="text-muted-foreground flex-1">Visibility</span>
+            <span className="tabular-nums text-right min-w-[3rem]">{weather.visibility} mi</span>
           </div>
         </div>
       </div>
