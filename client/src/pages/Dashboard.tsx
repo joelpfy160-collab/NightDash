@@ -129,9 +129,9 @@ function RadarCard() {
   return (
     <div className="mat p-4 flex flex-col h-full" data-testid="card-radar">
       <CardHeader icon={MapPin} title="Radar" />
-      <div className="flex-1 flex items-center justify-center">
-        <div className="relative w-full aspect-square max-w-[150px] overflow-hidden rounded-md bg-gradient-to-br from-slate-900 to-slate-800">
-          <div className="absolute inset-0 opacity-20" style={{
+      <div className="flex-1 flex items-end justify-center overflow-hidden">
+        <div className="relative w-full aspect-square bg-gradient-to-br from-slate-900 to-slate-800 rounded-t-full" style={{ marginBottom: "-50%" }}>
+          <div className="absolute inset-0 opacity-20 rounded-t-full overflow-hidden" style={{
             backgroundImage: "linear-gradient(0deg, transparent 24%, rgba(59, 130, 246, 0.1) 25%, rgba(59, 130, 246, 0.1) 26%, transparent 27%, transparent 74%, rgba(59, 130, 246, 0.1) 75%, rgba(59, 130, 246, 0.1) 76%, transparent 77%), linear-gradient(90deg, transparent 24%, rgba(59, 130, 246, 0.1) 25%, rgba(59, 130, 246, 0.1) 26%, transparent 27%, transparent 74%, rgba(59, 130, 246, 0.1) 75%, rgba(59, 130, 246, 0.1) 76%, transparent 77%)",
             backgroundSize: "20px 20px"
           }} />
@@ -143,12 +143,8 @@ function RadarCard() {
           </div>
           <div className="absolute top-[15%] left-[10%] w-[35%] h-[25%] rounded-full bg-emerald-500/30 blur-sm animate-cloud-drift" />
           <div className="absolute top-[35%] left-[5%] w-[25%] h-[18%] rounded-full bg-emerald-400/25 blur-sm animate-cloud-drift" style={{ animationDelay: "-2s" }} />
-          <div className="absolute top-[55%] left-[15%] w-[20%] h-[15%] rounded-full bg-yellow-500/30 blur-sm animate-cloud-drift" style={{ animationDelay: "-4s" }} />
-          <div className="absolute bottom-[20%] left-[8%] w-[30%] h-[20%] rounded-full bg-emerald-500/20 blur-sm animate-cloud-drift" style={{ animationDelay: "-6s" }} />
-          <div className="absolute top-2 right-2 flex items-center gap-1 text-[10px] text-muted-foreground/70">
-            <Wind className="h-3 w-3" />
-            <span>W</span>
-          </div>
+          <div className="absolute top-[25%] right-[15%] w-[20%] h-[15%] rounded-full bg-yellow-500/30 blur-sm animate-cloud-drift" style={{ animationDelay: "-4s" }} />
+          <div className="absolute top-[10%] right-[25%] w-[18%] h-[12%] rounded-full bg-emerald-500/20 blur-sm animate-cloud-drift" style={{ animationDelay: "-6s" }} />
         </div>
       </div>
       <div className="flex items-center justify-between text-xs text-muted-foreground pt-3 mt-2">
