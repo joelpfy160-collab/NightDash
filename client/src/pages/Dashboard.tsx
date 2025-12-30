@@ -508,10 +508,12 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
           </DialogTitle>
         </DialogHeader>
         <Tabs defaultValue="location" className="mt-4">
-          <TabsList className="grid w-full grid-cols-3 bg-muted/50">
-            <TabsTrigger value="location" data-testid="tab-location">Location</TabsTrigger>
-            <TabsTrigger value="display" data-testid="tab-display">Display</TabsTrigger>
-            <TabsTrigger value="alarms" data-testid="tab-alarms">Alarms</TabsTrigger>
+          <TabsList className="w-full flex bg-transparent border-b border-border rounded-none p-0 h-auto">
+            <TabsTrigger value="location" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-location">Location</TabsTrigger>
+            <TabsTrigger value="display" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-display">Display</TabsTrigger>
+            <TabsTrigger value="alarms" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-alarms">Alarms</TabsTrigger>
+            <TabsTrigger value="news" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-news">News</TabsTrigger>
+            <TabsTrigger value="stocks" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-stocks">Stocks</TabsTrigger>
           </TabsList>
 
           <TabsContent value="location" className="space-y-4 mt-4">
@@ -658,6 +660,61 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
                     {createAlarm.isPending ? "Adding..." : "Add"}
                   </Button>
                 </div>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="news" className="space-y-4 mt-4">
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label>News Categories</Label>
+                <p className="text-xs text-muted-foreground">Select which news categories to display</p>
+                <div className="grid grid-cols-3 gap-2 mt-2">
+                  {["Headlines", "Politics", "Business", "Tech", "Sports", "Entertainment"].map((cat) => (
+                    <div key={cat} className="flex items-center gap-2">
+                      <input type="checkbox" id={`news-${cat}`} defaultChecked className="accent-primary" />
+                      <Label htmlFor={`news-${cat}`} className="text-sm">{cat}</Label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label>Refresh Interval</Label>
+                <select className="w-full bg-muted/50 border border-border rounded-md p-2 text-sm" data-testid="select-news-refresh">
+                  <option value="5">Every 5 minutes</option>
+                  <option value="10">Every 10 minutes</option>
+                  <option value="15">Every 15 minutes</option>
+                  <option value="30">Every 30 minutes</option>
+                </select>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="stocks" className="space-y-4 mt-4">
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label>Market Indices</Label>
+                <p className="text-xs text-muted-foreground">Toggle which indices to display</p>
+                <div className="grid grid-cols-3 gap-2 mt-2">
+                  {[
+                    { symbol: "DJI", name: "Dow Jones" },
+                    { symbol: "SPX", name: "S&P 500" },
+                    { symbol: "IXIC", name: "Nasdaq" },
+                    { symbol: "RUT", name: "Russell 2000" },
+                    { symbol: "VIX", name: "VIX" },
+                    { symbol: "TNX", name: "10-Yr Treasury" },
+                  ].map((idx) => (
+                    <div key={idx.symbol} className="flex items-center gap-2">
+                      <input type="checkbox" id={`stock-${idx.symbol}`} defaultChecked className="accent-primary" />
+                      <Label htmlFor={`stock-${idx.symbol}`} className="text-sm">{idx.name}</Label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label>Custom Watchlist</Label>
+                <p className="text-xs text-muted-foreground">Add stock symbols to track (comma separated)</p>
+                <Input placeholder="AAPL, MSFT, GOOGL..." className="bg-muted/50" data-testid="input-watchlist" />
               </div>
             </div>
           </TabsContent>
