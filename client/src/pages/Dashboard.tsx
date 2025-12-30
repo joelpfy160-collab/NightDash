@@ -2,7 +2,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import { Switch } from "@/components/ui/switch";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw } from "lucide-react";
+import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, Volume2, VolumeX, Play, Square } from "lucide-react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isToday, getDay } from "date-fns";
 
 function CardHeader({ icon: Icon, title }: { icon: any; title: string }) {
@@ -480,6 +480,20 @@ function Header() {
             <span className="text-primary">Dash</span>
           </h1>
           <span className="text-[10px] text-muted-foreground/50">v0.78</span>
+        </div>
+        <div className="flex items-center gap-1 ml-4">
+          <button className="w-7 h-7 rounded-md bg-muted/40 flex items-center justify-center hover:bg-muted/60 transition-colors" data-testid="button-volume-down">
+            <VolumeX className="w-3.5 h-3.5 text-muted-foreground" />
+          </button>
+          <button className="w-7 h-7 rounded-md bg-muted/40 flex items-center justify-center hover:bg-muted/60 transition-colors" data-testid="button-volume-up">
+            <Volume2 className="w-3.5 h-3.5 text-muted-foreground" />
+          </button>
+          <button className="w-7 h-7 rounded-md bg-emerald-500/20 flex items-center justify-center hover:bg-emerald-500/30 transition-colors ml-1" data-testid="button-start">
+            <Play className="w-3.5 h-3.5 text-emerald-400" />
+          </button>
+          <button className="w-7 h-7 rounded-md bg-red-500/20 flex items-center justify-center hover:bg-red-500/30 transition-colors" data-testid="button-stop">
+            <Square className="w-3.5 h-3.5 text-red-400" />
+          </button>
         </div>
       </div>
       <div className="flex items-center gap-4">
