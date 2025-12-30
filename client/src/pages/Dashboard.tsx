@@ -250,7 +250,7 @@ function AlarmsCard() {
 function MarketsCard() {
   const { data: liveStocks = [], isLoading } = useQuery({ 
     queryKey: ["/api/stocks/live"],
-    refetchInterval: 60000,
+    refetchInterval: 15 * 60 * 1000,
   });
 
   const allStocks = liveStocks as any[];
