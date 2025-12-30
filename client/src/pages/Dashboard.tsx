@@ -242,18 +242,14 @@ function CalendarCard() {
   const { data: events = [] } = useQuery({ queryKey: ["/api/calendar"], refetchInterval: 60000 });
 
   return (
-    <div className="mat p-4" data-testid="card-calendar">
+    <div className="mat p-3" data-testid="card-calendar">
       <CardHeader icon={CalendarIcon} title="Schedule" />
-      <div className="space-y-2">
-        {(events as any[]).slice(0, 4).map((e: any) => (
-          <div key={e.id} className="flex justify-between items-center" data-testid={`event-${e.id}`}>
-            <div className="flex-1 min-w-0">
-              <span className="text-sm">{e.title}</span>
-              {e.description && <span className="text-xs text-muted-foreground/60 ml-2">{e.description}</span>}
-            </div>
-            <div className="text-xs text-muted-foreground tabular-nums ml-3">
-              {e.date?.slice(5)} · {e.time}
-            </div>
+      <div className="flex flex-wrap gap-x-6 gap-y-1">
+        {(events as any[]).slice(0, 6).map((e: any) => (
+          <div key={e.id} className="flex items-center gap-2 text-xs" data-testid={`event-${e.id}`}>
+            <span className="text-muted-foreground tabular-nums">{e.date?.slice(5)}</span>
+            <span>{e.title}</span>
+            <span className="text-muted-foreground/50">{e.time}</span>
           </div>
         ))}
       </div>
