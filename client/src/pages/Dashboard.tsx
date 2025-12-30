@@ -305,7 +305,7 @@ function ForecastCard() {
 }
 
 function NewsCard() {
-  const { data: news = [] } = useQuery({ queryKey: ["/api/news-bookmarks"] });
+  const { data: news = [] } = useQuery({ queryKey: ["/api/news/bookmarks"] });
 
   return (
     <div className="mat p-4" data-testid="card-news">
