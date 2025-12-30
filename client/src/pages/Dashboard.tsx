@@ -89,22 +89,26 @@ function WeatherCard() {
           </div>
         </div>
         
-        <div className="space-y-3 text-sm">
+        <div className="space-y-2 text-sm">
           <div className="flex items-center gap-2">
             <Droplets className="h-4 w-4 text-primary shrink-0" />
             <span className="text-muted-foreground">Humidity</span>
             <span className="tabular-nums">{weather.humidity}%</span>
-            <span className="text-muted-foreground ml-2">Wind</span>
-            <span className="tabular-nums">{weather.wind}</span>
-            <span className="text-muted-foreground">{weather.windDir}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Wind className="h-4 w-4 text-primary shrink-0" />
+            <span className="text-muted-foreground">Wind</span>
+            <span className="tabular-nums">{weather.wind} {weather.windDir}</span>
           </div>
           <div className="flex items-center gap-2">
             <Gauge className="h-4 w-4 text-primary shrink-0" />
             <span className="text-muted-foreground">Pressure</span>
             <span className="tabular-nums">{weather.pressure}</span>
-            <span className="text-muted-foreground ml-2">Visibility</span>
-            <span className="tabular-nums">{weather.visibility}</span>
-            <span className="text-muted-foreground">mi</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Eye className="h-4 w-4 text-primary shrink-0" />
+            <span className="text-muted-foreground">Visibility</span>
+            <span className="tabular-nums">{weather.visibility} mi</span>
           </div>
           <div className="flex items-center gap-2">
             <Sun className="h-4 w-4 text-primary shrink-0" />
