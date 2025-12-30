@@ -230,5 +230,42 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
+  // Live Stock Quotes
+  app.get("/api/stocks/live", async (req, res) => {
+    try {
+      const symbols = [
+        "NVDA", "AAPL", "GOOGL", "MSFT", "AMZN", "META", "TSLA", "AMD",
+        "INTC", "CRM", "ORCL", "ADBE", "NFLX", "AVGO", "CSCO", "QCOM",
+        "TXN", "IBM", "NOW", "SHOP", "UBER", "SQ", "PLTR", "SNOW", "PYPL", "SPOT", "ZM"
+      ];
+      
+      const symbolsStr = symbols.join(",");
+      const response = await fetch(
+        `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${symbolsStr}`
+      );
+      
+      if (!response.ok) {
+        throw new Error("Yahoo Finance API error");
+      }
+      
+      const data = await response.json();
+      const quotes = data.quoteResponse?.result || [];
+      
+      const stocks = quotes.map((q: any) => ({
+        symbol: q.symbol,
+        name: q.shortName || q.longName || q.symbol,
+        price: q.regularMarketPrice || 0,
+        change: q.regularMarketChange || 0,
+        changePct: q.regularMarketChangePercent || 0,
+        marketState: q.marketState,
+      }));
+      
+      res.json(stocks);
+    } catch (err) {
+      console.error("Stock API error:", err);
+      res.status(500).json({ message: "Failed to fetch stock data" });
+    }
+  });
+
   return httpServer;
 }
