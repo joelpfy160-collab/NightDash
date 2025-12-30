@@ -72,9 +72,10 @@
   }
 }
 
-/* Mat surface - no border, subtle background */
+/* Mat surface - no border, subtle background with blue glow */
 .mat {
   @apply bg-card/70 rounded-lg;
+  box-shadow: 0 8px 32px -8px rgba(59, 130, 246, 0.2);
 }
 
 /* Custom Scrollbar */

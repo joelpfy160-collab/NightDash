@@ -132,7 +132,7 @@ function WeatherCard() {
 
 function RadarCard() {
   return (
-    <div className="mat p-4 flex flex-col h-full" data-testid="card-radar" style={{ boxShadow: "0 8px 32px -4px rgba(59, 130, 246, 0.25)" }}>
+    <div className="mat p-4 flex flex-col h-full" data-testid="card-radar">
       <div className="flex items-center gap-2 mb-3">
         <MapPin className="h-3.5 w-3.5 text-orange-500" />
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Weather Radar</span>
