@@ -374,7 +374,7 @@ export default function Dashboard() {
       <Header />
       <div className="flex flex-col gap-4">
         {/* Row 1: Time | Weather | Alarms | Radar */}
-        <div className="flex gap-4 h-[19rem]">
+        <div className="flex gap-4 h-[19.5rem]">
           <div className="flex-[2]">
             <TimeCard />
           </div>
