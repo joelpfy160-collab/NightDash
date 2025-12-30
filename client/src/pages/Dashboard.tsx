@@ -253,7 +253,7 @@ function MarketsCard() {
           );
         })}
       </div>
-      <div className="space-y-2 max-h-52 overflow-y-auto">
+      <div className="space-y-2">
         {stocks.map((s) => {
           const up = s.change >= 0;
           return (
