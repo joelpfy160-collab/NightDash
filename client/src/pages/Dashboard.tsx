@@ -442,7 +442,7 @@ function NewsCard() {
         </span>
       </div>
       <div className="grid grid-cols-3 gap-3">
-        {headlines.slice(0, 12).map((n: any, i: number) => (
+        {headlines.slice(0, 30).map((n: any, i: number) => (
           <a 
             key={i} 
             href={n.url} 
