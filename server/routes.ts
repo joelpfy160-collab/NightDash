@@ -238,13 +238,21 @@ export async function registerRoutes(
         return res.status(500).json({ message: "FINNHUB_API_KEY not configured" });
       }
 
-      const symbols = [
+      const indices = ["^DJI", "^GSPC", "^IXIC", "^RUT", "^VIX", "^TNX"];
+      const stocks = [
         "NVDA", "AAPL", "GOOGL", "MSFT", "AMZN", "META", "TSLA", "AMD",
         "INTC", "CRM", "ORCL", "ADBE", "NFLX", "AVGO", "CSCO", "QCOM",
         "TXN", "IBM", "NOW", "SHOP", "UBER", "SQ", "PLTR", "SNOW", "PYPL", "SPOT", "ZM"
       ];
+      const symbols = [...indices, ...stocks];
 
       const stockNames: Record<string, string> = {
+        "^DJI": "Dow Jones",
+        "^GSPC": "S&P 500",
+        "^IXIC": "NASDAQ",
+        "^RUT": "Russell 2000",
+        "^VIX": "VIX",
+        "^TNX": "10Y Treasury",
         "NVDA": "NVIDIA Corporation",
         "AAPL": "Apple Inc.",
         "GOOGL": "Alphabet Inc.",
@@ -274,6 +282,15 @@ export async function registerRoutes(
         "ZM": "Zoom Video Comm."
       };
 
+      const displaySymbols: Record<string, string> = {
+        "^DJI": "DJI",
+        "^GSPC": "SPX",
+        "^IXIC": "IXIC",
+        "^RUT": "RUT",
+        "^VIX": "VIX",
+        "^TNX": "TNX",
+      };
+
       const quotes = await Promise.all(
         symbols.map(async (symbol) => {
           try {
@@ -282,15 +299,16 @@ export async function registerRoutes(
             );
             const data = await response.json();
             return {
-              symbol,
+              symbol: displaySymbols[symbol] || symbol,
               name: stockNames[symbol] || symbol,
               price: data.c || 0,
               change: data.d || 0,
               changePct: data.dp || 0,
               prevClose: data.pc || 0,
+              isIndex: indices.includes(symbol),
             };
           } catch {
-            return { symbol, name: stockNames[symbol] || symbol, price: 0, change: 0, changePct: 0 };
+            return { symbol: displaySymbols[symbol] || symbol, name: stockNames[symbol] || symbol, price: 0, change: 0, changePct: 0, isIndex: indices.includes(symbol) };
           }
         })
       );

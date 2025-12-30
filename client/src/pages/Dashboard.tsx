@@ -254,8 +254,8 @@ function MarketsCard() {
   });
 
   const allStocks = liveStocks as any[];
-  const indices = allStocks.slice(0, 3);
-  const stocks = allStocks.slice(3);
+  const indices = allStocks.filter((s: any) => s.isIndex);
+  const stocks = allStocks.filter((s: any) => !s.isIndex);
 
   return (
     <div className="mat p-3" data-testid="card-markets">
@@ -266,14 +266,14 @@ function MarketsCard() {
           <RefreshCw className={`h-3 w-3 ${isLoading ? "animate-spin" : ""}`} />
         </span>
       </div>
-      <div className="grid grid-cols-3 gap-2 mb-3">
+      <div className="grid grid-cols-6 gap-2 mb-3">
         {indices.map((idx: any) => {
           const up = idx.changePct >= 0;
           return (
-            <div key={idx.symbol} className="border border-border/30 rounded-md p-2" data-testid={`index-${idx.symbol}`}>
-              <div className="text-xs text-muted-foreground">{idx.symbol}</div>
-              <div className="text-lg font-semibold tabular-nums">{idx.price?.toFixed(2) || "—"}</div>
-              <div className={`text-xs tabular-nums ${up ? "text-emerald-500" : "text-red-400"}`}>
+            <div key={idx.symbol} className="border border-border/30 rounded-md p-2 text-center" data-testid={`index-${idx.symbol}`}>
+              <div className="text-[10px] text-muted-foreground">{idx.symbol}</div>
+              <div className="text-sm font-semibold tabular-nums">{idx.price?.toFixed(2) || "—"}</div>
+              <div className={`text-[10px] tabular-nums ${up ? "text-emerald-500" : "text-red-400"}`}>
                 {up ? "+" : ""}{idx.changePct?.toFixed(2) || 0}%
               </div>
             </div>
