@@ -111,6 +111,11 @@ function WeatherCard() {
             <span className="text-muted-foreground">Visibility</span>
             <span className="ml-auto tabular-nums">{weather.visibility} mi</span>
           </div>
+          <div className="flex items-center gap-2">
+            <Sun className="h-3.5 w-3.5 text-muted-foreground/50 shrink-0" />
+            <span className="text-muted-foreground">UV Index</span>
+            <span className="ml-auto tabular-nums">{weather.uvIndex}</span>
+          </div>
         </div>
       </div>
       <div className="flex justify-between pt-3 mt-3 border-t border-border/30 text-xs text-muted-foreground">
@@ -137,7 +142,7 @@ function RadarCard() {
           backgroundSize: "24px 24px"
         }} />
         <div className="absolute inset-0 animate-radar-sweep" style={{ transformOrigin: "center center" }}>
-          <div className="absolute left-1/2 top-1/2 -translate-y-1/2 w-[45%] h-[2px] origin-left bg-gradient-to-r from-primary via-primary/50 to-transparent" />
+          <div className="absolute left-1/2 top-1/2 -translate-y-1/2 w-1/2 h-[2px] origin-left bg-gradient-to-r from-primary to-primary/30" />
         </div>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary z-10" />
         <div className="absolute top-[15%] left-[20%] w-4 h-3 rounded-full bg-emerald-500/40 blur-[2px]" />
@@ -228,7 +233,10 @@ function StocksCard() {
           const up = p.change >= 0;
           return (
             <div key={s.id} className="flex items-center text-xs" data-testid={`stock-${s.symbol}`}>
-              <span className="font-medium tracking-wide">{s.symbol}</span>
+              <div className="w-12">
+                <div className="font-medium tracking-wide">{s.symbol}</div>
+                <div className="text-[9px] text-muted-foreground/50 truncate">{s.name?.split(' ')[0]}</div>
+              </div>
               <span className="flex-1 mx-2 border-b border-dotted border-muted-foreground/20" />
               <span className="tabular-nums text-muted-foreground">{p.price.toFixed(2)}</span>
               <span className={`tabular-nums w-14 text-right ${up ? "text-emerald-500/80" : "text-red-400/80"}`}>
@@ -252,8 +260,9 @@ function CalendarCard() {
         <span className="text-xs font-medium">Schedule</span>
       </div>
       <div className="flex items-center gap-4 overflow-x-auto text-xs">
-        {(events as any[]).slice(0, 6).map((e: any) => (
+        {(events as any[]).slice(0, 6).map((e: any, i: number) => (
           <div key={e.id} className="flex items-center gap-1.5 shrink-0" data-testid={`event-${e.id}`}>
+            {i > 0 && <span className="text-muted-foreground/30 mr-2">•</span>}
             <span className="text-muted-foreground/60 tabular-nums">{e.date?.slice(5)}</span>
             <span>{e.title}</span>
             <span className="text-muted-foreground/40">{e.time}</span>
