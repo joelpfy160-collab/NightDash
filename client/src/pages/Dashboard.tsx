@@ -144,9 +144,10 @@ function RadarCard() {
         <iframe
           src="https://embed.windy.com/embed2.html?lat=35.58&lon=-80.82&zoom=8&level=surface&overlay=radar&menu=&message=&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=35.58&detailLon=-80.82&metricWind=default&metricTemp=default&radarRange=-1"
           className="absolute inset-0 w-full h-full border-0"
-          style={{ filter: "brightness(0.85)" }}
+          style={{ filter: "brightness(0.7) saturate(0.8)" }}
         />
-        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(circle at center, transparent 60%, rgba(5, 13, 26, 0.4) 100%)" }} />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "rgba(59, 130, 246, 0.15)", mixBlendMode: "overlay" }} />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(circle at center, transparent 60%, rgba(5, 13, 26, 0.5) 100%)" }} />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="w-[90%] h-[90%] rounded-full" style={{ border: "1px solid rgba(59, 130, 246, 0.15)" }} />
         </div>
