@@ -32,9 +32,9 @@ function TimeCard() {
     <div className="mat p-4 h-full" data-testid="card-clock">
       <div className="mb-3">
         <div className="flex items-baseline gap-2" data-testid="text-time">
-          <span className="text-7xl font-light tracking-tight tabular-nums">{format(time, "h:mm")}</span>
-          <span className="text-2xl font-light text-muted-foreground tabular-nums">{format(time, "ss")}</span>
-          <span className="text-xl font-light text-muted-foreground/60">{format(time, "a")}</span>
+          <span className="text-8xl font-semibold tracking-tight tabular-nums">{format(time, "h:mm")}</span>
+          <span className="text-2xl font-medium text-muted-foreground tabular-nums">{format(time, "ss")}</span>
+          <span className="text-xl font-medium text-muted-foreground/60">{format(time, "a")}</span>
         </div>
         <div className="text-sm text-muted-foreground mt-1" data-testid="text-date">
           {format(time, "EEEE, MMMM d, yyyy")}
@@ -211,10 +211,28 @@ function StocksCard() {
     AAPL: { price: 193.42, change: 1.23 }, GOOGL: { price: 141.80, change: -0.45 },
     MSFT: { price: 376.17, change: 2.10 }, TSLA: { price: 248.50, change: -3.20 },
   };
+  const indices = [
+    { sym: "DJI", val: "42,840", chg: +0.32 },
+    { sym: "SPX", val: "5,930", chg: +0.18 },
+    { sym: "IXIC", val: "19,480", chg: -0.12 },
+    { sym: "RUT", val: "2,285", chg: +0.45 },
+    { sym: "VIX", val: "13.42", chg: -2.10 },
+    { sym: "TNX", val: "4.28", chg: +0.05 },
+  ];
 
   return (
     <div className="mat p-4" data-testid="card-stocks">
       <CardHeader icon={TrendingUp} title="Watchlist" />
+      <div className="grid grid-cols-3 gap-x-3 gap-y-1 mb-3 pb-2 border-b border-border/20">
+        {indices.map((idx) => (
+          <div key={idx.sym} className="text-[10px] flex items-center justify-between">
+            <span className="text-muted-foreground">{idx.sym}</span>
+            <span className={idx.chg >= 0 ? "text-emerald-500/80" : "text-red-400/80"}>
+              {idx.chg >= 0 ? "+" : ""}{idx.chg.toFixed(2)}%
+            </span>
+          </div>
+        ))}
+      </div>
       <div className="space-y-2">
         {(stocks as any[]).map((s: any) => {
           const p = prices[s.symbol] || { price: 0, change: 0 };
@@ -329,7 +347,7 @@ function NewsCard() {
 
 function Header() {
   return (
-    <div className="flex items-center gap-3 mb-5 pb-4 border-b border-border/20">
+    <div className="flex items-center gap-3 mb-2 pb-3 border-b border-border/20">
       <div className="relative h-10 w-10">
         <div className="absolute inset-0 rounded-lg bg-primary/10" />
         <div className="absolute inset-0 flex items-center justify-center">
