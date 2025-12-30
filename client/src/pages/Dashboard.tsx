@@ -8,8 +8,8 @@ import { format, startOfMonth, endOfMonth, eachDayOfInterval, isToday, getDay } 
 function CardHeader({ icon: Icon, title }: { icon: any; title: string }) {
   return (
     <div className="flex items-center gap-2 mb-3">
-      <Icon className="h-4 w-4 text-primary/70" />
-      <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{title}</span>
+      <Icon className="h-4 w-4 text-orange-500" />
+      <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">{title}</span>
     </div>
   );
 }
