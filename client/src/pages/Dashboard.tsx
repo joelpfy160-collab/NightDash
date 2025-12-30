@@ -152,6 +152,17 @@ function WeatherCard() {
             className="absolute inset-0 w-full h-full object-cover"
             style={{ filter: "brightness(0.85) saturate(1.2)", objectPosition: "center 40%" }}
           />
+          <div 
+            className="absolute w-2 h-2 rounded-full z-10"
+            style={{ 
+              left: "27.5%", 
+              top: "30%",
+              background: "#3b82f6",
+              boxShadow: "0 0 8px 3px rgba(59, 130, 246, 0.7), 0 0 16px 6px rgba(59, 130, 246, 0.4)",
+              transform: "translate(-50%, -50%)"
+            }}
+            title="Mooresville, NC"
+          />
         </div>
       </div>
     </div>
@@ -928,10 +939,7 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
                   </div>
                   <Button
                     type="button"
-                    onClick={() => {
-                      console.log("Add stock clicked:", newStock);
-                      createStock.mutate(newStock);
-                    }}
+                    onClick={() => createStock.mutate(newStock)}
                     disabled={!newStock.symbol || createStock.isPending}
                     className="glow-blue-sm"
                     data-testid="button-add-stock"
