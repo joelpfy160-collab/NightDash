@@ -1,6 +1,7 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import { Switch } from "@/components/ui/switch";
+import { Button } from "@/components/ui/button";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, Volume2, VolumeX, Play, Square } from "lucide-react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isToday, getDay } from "date-fns";
@@ -482,18 +483,18 @@ function Header() {
           <span className="text-[10px] text-muted-foreground/50">v0.78</span>
         </div>
         <div className="flex items-center gap-1 ml-4 bg-primary/20 rounded-md p-1 glow-blue-sm">
-          <button className="w-6 h-6 rounded flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-volume-down">
-            <VolumeX className="w-3.5 h-3.5 text-primary" />
-          </button>
-          <button className="w-6 h-6 rounded flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-volume-up">
-            <Volume2 className="w-3.5 h-3.5 text-primary" />
-          </button>
-          <button className="w-6 h-6 rounded flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-start">
-            <Play className="w-3.5 h-3.5 text-primary" />
-          </button>
-          <button className="w-6 h-6 rounded flex items-center justify-center hover:bg-primary/30 transition-colors" data-testid="button-stop">
-            <Square className="w-3.5 h-3.5 text-primary" />
-          </button>
+          <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-volume-down">
+            <VolumeX className="w-4 h-4 text-primary" />
+          </Button>
+          <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-volume-up">
+            <Volume2 className="w-4 h-4 text-primary" />
+          </Button>
+          <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-start">
+            <Play className="w-4 h-4 text-primary" />
+          </Button>
+          <Button size="icon" variant="ghost" className="h-7 w-7" data-testid="button-stop">
+            <Square className="w-4 h-4 text-primary" />
+          </Button>
         </div>
       </div>
       <div className="flex items-center gap-4">
