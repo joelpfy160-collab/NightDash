@@ -142,7 +142,7 @@ function RadarCard() {
           backgroundSize: "24px 24px"
         }} />
         <div className="absolute inset-0 animate-radar-sweep" style={{ transformOrigin: "center center" }}>
-          <div className="absolute left-1/2 top-1/2 -translate-y-1/2 w-1/2 h-[2px] origin-left bg-gradient-to-r from-primary to-primary/30" />
+          <div className="absolute top-1/2 left-1/2 -translate-y-1/2 h-[2px] origin-left bg-gradient-to-r from-primary to-primary/30" style={{ width: "71%" }} />
         </div>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary z-10" />
         <div className="absolute top-[15%] left-[20%] w-4 h-3 rounded-full bg-emerald-500/40 blur-[2px]" />
