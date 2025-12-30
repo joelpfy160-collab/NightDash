@@ -363,15 +363,46 @@ function ForecastCard() {
 
 function NewsCard() {
   const headlines = [
-    { category: "ECONOMY", time: "2h ago", title: "Federal Reserve signals potential rate cuts in early 2025", source: "" },
-    { category: "TECH", time: "3h ago", title: "Tech giants report strong Q4 earnings amid AI boom", source: "" },
-    { category: "ENERGY", time: "4h ago", title: "Oil prices stabilize as OPEC+ maintains production", source: "Bloomberg" },
+    { category: "ECONOMY", time: "2h ago", title: "Federal Reserve signals potential rate cuts in early 2025" },
+    { category: "TECH", time: "3h ago", title: "Tech giants report strong Q4 earnings amid AI boom" },
+    { category: "ENERGY", time: "4h ago", title: "Oil prices stabilize as OPEC+ maintains production" },
+    { category: "POLITICS", time: "4h ago", title: "Congress reaches bipartisan deal on infrastructure bill" },
+    { category: "HEALTH", time: "5h ago", title: "New breakthrough treatment shows promise for rare diseases" },
+    { category: "TECH", time: "5h ago", title: "Apple announces next-generation Vision Pro headset" },
+    { category: "MARKETS", time: "6h ago", title: "S&P 500 hits new all-time high on strong earnings" },
+    { category: "CRYPTO", time: "6h ago", title: "Bitcoin surges past $100K milestone for first time" },
+    { category: "ECONOMY", time: "7h ago", title: "Unemployment rate drops to lowest level in decades" },
+    { category: "TECH", time: "7h ago", title: "OpenAI releases GPT-5 with major reasoning capabilities" },
+    { category: "ENERGY", time: "8h ago", title: "Solar energy adoption accelerates across Europe" },
+    { category: "POLITICS", time: "8h ago", title: "Trade negotiations resume between US and China" },
+    { category: "HEALTH", time: "9h ago", title: "FDA approves revolutionary weight loss medication" },
+    { category: "MARKETS", time: "9h ago", title: "Tesla stock jumps 12% on record delivery numbers" },
+    { category: "TECH", time: "10h ago", title: "Microsoft unveils new AI-powered Windows features" },
+    { category: "ECONOMY", time: "10h ago", title: "Housing market shows signs of cooling in major cities" },
+    { category: "CRYPTO", time: "11h ago", title: "Ethereum upgrades network with improved scalability" },
+    { category: "ENERGY", time: "11h ago", title: "Natural gas prices fall on warmer weather forecast" },
+    { category: "POLITICS", time: "12h ago", title: "Climate summit reaches historic emissions agreement" },
+    { category: "HEALTH", time: "12h ago", title: "Researchers develop faster COVID testing method" },
+    { category: "TECH", time: "13h ago", title: "Amazon expands drone delivery to 20 new cities" },
+    { category: "MARKETS", time: "13h ago", title: "Bond yields stabilize after volatile trading week" },
+    { category: "ECONOMY", time: "14h ago", title: "Consumer spending rises as inflation cools further" },
+    { category: "TECH", time: "14h ago", title: "Google announces breakthrough in quantum computing" },
+    { category: "ENERGY", time: "15h ago", title: "Electric vehicle sales surpass gas cars in Norway" },
+    { category: "POLITICS", time: "15h ago", title: "Supreme Court to hear major antitrust case" },
+    { category: "HEALTH", time: "16h ago", title: "New study links exercise to improved mental health" },
+    { category: "CRYPTO", time: "16h ago", title: "Major banks announce cryptocurrency custody services" },
+    { category: "MARKETS", time: "17h ago", title: "Nvidia becomes most valuable company by market cap" },
+    { category: "TECH", time: "17h ago", title: "Meta launches advanced AI assistant for businesses" },
   ];
 
   const categoryColors: Record<string, string> = {
     ECONOMY: "bg-emerald-500/20 text-emerald-400",
     TECH: "bg-blue-500/20 text-blue-400",
     ENERGY: "bg-amber-500/20 text-amber-400",
+    POLITICS: "bg-purple-500/20 text-purple-400",
+    HEALTH: "bg-pink-500/20 text-pink-400",
+    MARKETS: "bg-cyan-500/20 text-cyan-400",
+    CRYPTO: "bg-orange-500/20 text-orange-400",
   };
 
   return (
@@ -381,17 +412,14 @@ function NewsCard() {
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Headlines</span>
         <span className="ml-auto text-[10px] text-muted-foreground/60">Updated just now</span>
       </div>
-      <div className="flex gap-3">
+      <div className="space-y-2 max-h-64 overflow-y-auto">
         {headlines.map((n, i) => (
-          <div key={i} className="flex-1" data-testid={`news-${i}`}>
-            <div className="flex items-center gap-2 mb-1">
-              <span className={`text-[9px] px-1.5 py-0.5 rounded font-medium ${categoryColors[n.category] || 'bg-muted text-muted-foreground'}`}>
-                {n.category}
-              </span>
-              <span className="text-[10px] text-muted-foreground/50">{n.time}</span>
-            </div>
-            <div className="text-xs leading-tight">{n.title}</div>
-            {n.source && <div className="text-[10px] text-muted-foreground/40 mt-1">{n.source}</div>}
+          <div key={i} className="flex items-start gap-2" data-testid={`news-${i}`}>
+            <span className={`text-[9px] px-1.5 py-0.5 rounded font-medium shrink-0 ${categoryColors[n.category] || 'bg-muted text-muted-foreground'}`}>
+              {n.category}
+            </span>
+            <div className="text-xs leading-tight flex-1">{n.title}</div>
+            <span className="text-[10px] text-muted-foreground/50 shrink-0">{n.time}</span>
           </div>
         ))}
       </div>
