@@ -134,8 +134,8 @@ function RadarCard() {
           backgroundImage: "linear-gradient(0deg, transparent 24%, rgba(59, 130, 246, 0.08) 25%, rgba(59, 130, 246, 0.08) 26%, transparent 27%, transparent 74%, rgba(59, 130, 246, 0.08) 75%, rgba(59, 130, 246, 0.08) 76%, transparent 77%), linear-gradient(90deg, transparent 24%, rgba(59, 130, 246, 0.08) 25%, rgba(59, 130, 246, 0.08) 26%, transparent 27%, transparent 74%, rgba(59, 130, 246, 0.08) 75%, rgba(59, 130, 246, 0.08) 76%, transparent 77%)",
           backgroundSize: "24px 24px"
         }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-radar-sweep origin-center">
-          <div className="w-[80px] h-[2px] bg-gradient-to-r from-primary via-primary/40 to-transparent" />
+        <div className="absolute inset-0 animate-radar-sweep" style={{ transformOrigin: "center center" }}>
+          <div className="absolute left-1/2 top-1/2 -translate-y-1/2 w-[45%] h-[2px] origin-left bg-gradient-to-r from-primary via-primary/50 to-transparent" />
         </div>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary z-10" />
         <div className="absolute top-[15%] left-[20%] w-4 h-3 rounded-full bg-emerald-500/40 blur-[2px]" />
