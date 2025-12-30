@@ -189,6 +189,14 @@ function AlarmsCard() {
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/alarms"] }),
   });
+  const turnOffAll = useMutation({
+    mutationFn: async () => {
+      for (const alarm of alarms as any[]) {
+        await apiRequest("PUT", `/api/alarms/${alarm.id}`, { isEnabled: false });
+      }
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/alarms"] }),
+  });
   const dayLabels = ["S", "M", "T", "W", "T", "F", "S"];
 
   return (
@@ -196,7 +204,7 @@ function AlarmsCard() {
       <CardHeader icon={Bell} title="Alarms" />
       <div className="flex-1 flex flex-col min-h-0">
         <div className="text-xs text-muted-foreground/60 mb-3">Next Alarm</div>
-        <div className="space-y-1.5 overflow-hidden">
+        <div className="space-y-1.5 overflow-hidden flex-1">
           {(alarms as any[]).slice(0, 3).map((alarm: any, idx: number) => (
             <div key={alarm.id} className={`rounded-md px-3 py-2 ${idx === 0 ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`} data-testid={`alarm-${alarm.id}`}>
               <div className={`text-xl font-bold tabular-nums leading-none ${idx === 0 ? 'text-primary text-glow-blue-sm' : 'text-foreground'}`}>{alarm.time}</div>
@@ -209,6 +217,13 @@ function AlarmsCard() {
             </div>
           ))}
         </div>
+        <button
+          onClick={() => turnOffAll.mutate()}
+          className="mt-3 w-full py-2 text-xs font-bold uppercase tracking-wider bg-red-500/20 text-red-400 rounded-md hover:bg-red-500/30 transition-colors"
+          data-testid="button-turn-off-all-alarms"
+        >
+          Turn Off All Alarms
+        </button>
       </div>
     </div>
   );
