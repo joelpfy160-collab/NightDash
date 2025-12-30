@@ -132,7 +132,7 @@ function WeatherCard() {
 
 function RadarCard() {
   return (
-    <div className="mat p-4 flex flex-col h-full" data-testid="card-radar">
+    <div className="mat p-4 flex flex-col h-full" data-testid="card-radar" style={{ boxShadow: "0 8px 32px -4px rgba(34, 211, 238, 0.15)" }}>
       <div className="flex items-center gap-2 mb-3">
         <MapPin className="h-3.5 w-3.5 text-orange-500" />
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Weather Radar</span>
@@ -146,18 +146,18 @@ function RadarCard() {
         />
         <div className="absolute inset-0" style={{ background: "radial-gradient(circle at center, transparent 0%, rgba(5, 13, 26, 0.7) 100%)" }} />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-[90%] h-[90%] rounded-full border border-cyan-500/15" />
+          <div className="w-[90%] h-[90%] rounded-full" style={{ border: "1px solid rgba(34, 211, 238, 0.15)" }} />
         </div>
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-[60%] h-[60%] rounded-full border border-cyan-500/15" />
+          <div className="w-[60%] h-[60%] rounded-full" style={{ border: "1px solid rgba(34, 211, 238, 0.15)" }} />
         </div>
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-[30%] h-[30%] rounded-full border border-cyan-500/15" />
+          <div className="w-[30%] h-[30%] rounded-full" style={{ border: "1px solid rgba(34, 211, 238, 0.15)" }} />
         </div>
         <div className="absolute inset-0 animate-radar-sweep pointer-events-none" style={{ transformOrigin: "center center" }}>
-          <div className="absolute top-1/2 left-1/2 -translate-y-1/2 h-[2px] origin-left bg-gradient-to-r from-cyan-400 to-cyan-400/20" style={{ width: "45%" }} />
+          <div className="absolute top-1/2 left-1/2 -translate-y-1/2 h-[2px] origin-left" style={{ width: "45%", background: "linear-gradient(to right, #22d3ee, transparent)" }} />
         </div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-cyan-400 z-10 pointer-events-none" style={{ boxShadow: "0 0 20px 8px rgba(34, 211, 238, 0.6), 0 0 40px 16px rgba(34, 211, 238, 0.3)" }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full z-10 pointer-events-none" style={{ background: "#22d3ee", boxShadow: "0 0 30px 12px rgba(34, 211, 238, 0.7), 0 0 60px 24px rgba(34, 211, 238, 0.4), 0 0 90px 36px rgba(34, 211, 238, 0.2)" }} />
         <div className="absolute top-[20%] left-[25%] w-5 h-4 rounded-full bg-emerald-500/60 blur-[4px] pointer-events-none" />
         <div className="absolute top-[30%] left-[55%] w-4 h-3 rounded-full bg-emerald-400/50 blur-[4px] pointer-events-none" />
         <div className="absolute top-[15%] right-[30%] w-6 h-4 rounded-full bg-yellow-500/50 blur-[4px] pointer-events-none" />
