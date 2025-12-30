@@ -877,13 +877,107 @@ function Header({ onSettingsClick }: { onSettingsClick: () => void }) {
   );
 }
 
+function useAlarmSystem() {
+  const { data: alarms = [] } = useQuery({ queryKey: ["/api/alarms"] });
+  const [activeAlarm, setActiveAlarm] = useState<any>(null);
+  const [audioContext, setAudioContext] = useState<AudioContext | null>(null);
+  const [oscillator, setOscillator] = useState<OscillatorNode | null>(null);
+
+  const playAlarmSound = () => {
+    const ctx = new AudioContext();
+    setAudioContext(ctx);
+    
+    const playChime = (startTime: number, freq: number) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = freq;
+      osc.type = "sine";
+      gain.gain.setValueAtTime(0.3, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.5);
+      osc.start(startTime);
+      osc.stop(startTime + 0.5);
+    };
+
+    const now = ctx.currentTime;
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((freq, i) => playChime(now + i * 0.15, freq));
+    
+    const repeatAlarm = setInterval(() => {
+      if (ctx.state === "closed") {
+        clearInterval(repeatAlarm);
+        return;
+      }
+      const t = ctx.currentTime;
+      notes.forEach((freq, i) => playChime(t + i * 0.15, freq));
+    }, 2000);
+
+    return () => clearInterval(repeatAlarm);
+  };
+
+  const stopAlarm = () => {
+    if (audioContext) {
+      audioContext.close();
+      setAudioContext(null);
+    }
+    setActiveAlarm(null);
+  };
+
+  useEffect(() => {
+    const checkAlarms = () => {
+      const now = new Date();
+      const currentTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const currentDay = now.getDay();
+
+      (alarms as any[]).forEach((alarm: any) => {
+        if (
+          alarm.isEnabled &&
+          alarm.time === currentTime &&
+          alarm.daysOfWeek?.includes(currentDay) &&
+          now.getSeconds() === 0
+        ) {
+          setActiveAlarm(alarm);
+          playAlarmSound();
+        }
+      });
+    };
+
+    const interval = setInterval(checkAlarms, 1000);
+    return () => clearInterval(interval);
+  }, [alarms]);
+
+  return { activeAlarm, stopAlarm };
+}
+
+function AlarmModal({ alarm, onDismiss }: { alarm: any; onDismiss: () => void }) {
+  if (!alarm) return null;
+  
+  return (
+    <Dialog open={!!alarm} onOpenChange={() => onDismiss()}>
+      <DialogContent className="max-w-sm bg-card border-primary glow-blue">
+        <div className="text-center py-6">
+          <Bell className="w-16 h-16 mx-auto text-primary animate-bounce mb-4" />
+          <div className="text-4xl font-bold text-primary tabular-nums mb-2">{alarm.time}</div>
+          <div className="text-lg text-muted-foreground mb-6">{alarm.label || "Alarm"}</div>
+          <Button onClick={onDismiss} className="glow-blue-sm px-8" data-testid="button-dismiss-alarm">
+            Dismiss
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export default function Dashboard() {
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const { activeAlarm, stopAlarm } = useAlarmSystem();
   
   return (
     <div className="min-h-screen bg-background p-4">
       <Header onSettingsClick={() => setSettingsOpen(true)} />
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <AlarmModal alarm={activeAlarm} onDismiss={stopAlarm} />
       <div className="flex flex-col gap-3">
         {/* Row 1: Time/Calendar | Alarms | Weather | Radar */}
         <div className="grid grid-cols-6 gap-3" style={{ height: "24rem" }}>
