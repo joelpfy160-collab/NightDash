@@ -517,17 +517,17 @@ export default function Dashboard() {
       <Header />
       <div className="flex flex-col gap-3">
         {/* Row 1: Time/Calendar | Alarms | Weather | Radar */}
-        <div className="grid grid-cols-6 gap-3" style={{ height: "21rem" }}>
-          <div className="col-span-2">
+        <div className="grid grid-cols-6 gap-3" style={{ height: "20rem" }}>
+          <div className="col-span-2 h-full overflow-hidden">
             <TimeCard />
           </div>
-          <div className="col-span-1">
+          <div className="col-span-1 h-full overflow-hidden">
             <WeatherCard />
           </div>
-          <div className="col-span-1">
+          <div className="col-span-1 h-full overflow-hidden">
             <AlarmsCard />
           </div>
-          <div className="col-span-2">
+          <div className="col-span-2 h-full overflow-hidden">
             <RadarCard />
           </div>
         </div>
