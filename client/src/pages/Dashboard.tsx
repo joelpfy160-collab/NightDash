@@ -138,27 +138,33 @@ function RadarCard() {
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Weather Radar</span>
         <span className="ml-auto text-[10px] text-muted-foreground">SF Bay Area</span>
       </div>
-      <div className="flex-1 relative rounded-lg overflow-hidden min-h-[200px]" style={{ background: "radial-gradient(circle at center, #0a1628 0%, #050d1a 100%)" }}>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-[90%] h-[90%] rounded-full border border-cyan-500/10" />
+      <div className="flex-1 relative rounded-lg overflow-hidden min-h-[200px]">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-122.6,37.6,-122.2,37.9&layer=mapnik"
+          className="absolute inset-0 w-full h-full border-0"
+          style={{ filter: "brightness(0.3) saturate(0.5) hue-rotate(180deg)" }}
+        />
+        <div className="absolute inset-0" style={{ background: "radial-gradient(circle at center, transparent 0%, rgba(5, 13, 26, 0.7) 100%)" }} />
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="w-[90%] h-[90%] rounded-full border border-cyan-500/15" />
         </div>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-[60%] h-[60%] rounded-full border border-cyan-500/10" />
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="w-[60%] h-[60%] rounded-full border border-cyan-500/15" />
         </div>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-[30%] h-[30%] rounded-full border border-cyan-500/10" />
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="w-[30%] h-[30%] rounded-full border border-cyan-500/15" />
         </div>
-        <div className="absolute inset-0 animate-radar-sweep" style={{ transformOrigin: "center center" }}>
+        <div className="absolute inset-0 animate-radar-sweep pointer-events-none" style={{ transformOrigin: "center center" }}>
           <div className="absolute top-1/2 left-1/2 -translate-y-1/2 h-[2px] origin-left bg-gradient-to-r from-cyan-400 to-cyan-400/20" style={{ width: "45%" }} />
         </div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-cyan-400 z-10" style={{ boxShadow: "0 0 20px 8px rgba(34, 211, 238, 0.6), 0 0 40px 16px rgba(34, 211, 238, 0.3)" }} />
-        <div className="absolute top-[20%] left-[25%] w-5 h-4 rounded-full bg-emerald-500/60 blur-[4px]" />
-        <div className="absolute top-[30%] left-[55%] w-4 h-3 rounded-full bg-emerald-400/50 blur-[4px]" />
-        <div className="absolute top-[15%] right-[30%] w-6 h-4 rounded-full bg-yellow-500/50 blur-[4px]" />
-        <div className="absolute top-[45%] right-[20%] w-4 h-3 rounded-full bg-emerald-500/45 blur-[4px]" />
-        <div className="absolute top-[60%] right-[45%] w-3 h-3 rounded-full bg-orange-500/40 blur-[4px]" />
-        <div className="absolute bottom-[30%] left-[30%] w-4 h-3 rounded-full bg-emerald-500/50 blur-[4px]" />
-        <div className="absolute bottom-[20%] right-[35%] w-5 h-4 rounded-full bg-yellow-500/50 blur-[4px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-cyan-400 z-10 pointer-events-none" style={{ boxShadow: "0 0 20px 8px rgba(34, 211, 238, 0.6), 0 0 40px 16px rgba(34, 211, 238, 0.3)" }} />
+        <div className="absolute top-[20%] left-[25%] w-5 h-4 rounded-full bg-emerald-500/60 blur-[4px] pointer-events-none" />
+        <div className="absolute top-[30%] left-[55%] w-4 h-3 rounded-full bg-emerald-400/50 blur-[4px] pointer-events-none" />
+        <div className="absolute top-[15%] right-[30%] w-6 h-4 rounded-full bg-yellow-500/50 blur-[4px] pointer-events-none" />
+        <div className="absolute top-[45%] right-[20%] w-4 h-3 rounded-full bg-emerald-500/45 blur-[4px] pointer-events-none" />
+        <div className="absolute top-[60%] right-[45%] w-3 h-3 rounded-full bg-orange-500/40 blur-[4px] pointer-events-none" />
+        <div className="absolute bottom-[30%] left-[30%] w-4 h-3 rounded-full bg-emerald-500/50 blur-[4px] pointer-events-none" />
+        <div className="absolute bottom-[20%] right-[35%] w-5 h-4 rounded-full bg-yellow-500/50 blur-[4px] pointer-events-none" />
       </div>
       <div className="flex items-center justify-between mt-3">
         <div className="flex items-center gap-3 text-[9px]">
