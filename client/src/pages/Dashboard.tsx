@@ -476,7 +476,7 @@ function Header() {
         </div>
         <div className="flex items-baseline gap-2">
           <h1 className="text-lg font-medium tracking-tight">
-            <span className="text-foreground">Nightly</span>
+            <span className="text-foreground">Night</span>
             <span className="text-primary">Dash</span>
           </h1>
           <span className="text-[10px] text-muted-foreground/50">v0.78</span>
