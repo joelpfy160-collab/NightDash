@@ -2,8 +2,12 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, Volume2, VolumeX, Play, Square } from "lucide-react";
+import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, Volume2, VolumeX, Play, Square, X, Settings, Trash2, Plus } from "lucide-react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isToday, getDay } from "date-fns";
 
 function CardHeader({ icon: Icon, title }: { icon: any; title: string }) {
@@ -469,7 +473,201 @@ function NewsCard() {
   );
 }
 
-function Header() {
+function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { data: alarms = [] } = useQuery({ queryKey: ["/api/alarms"] });
+  const [location, setLocation] = useState({ city: "Mooresville", state: "NC", zip: "28117" });
+  const [brightness, setBrightness] = useState(100);
+  const [newAlarm, setNewAlarm] = useState({ time: "07:00", label: "", daysOfWeek: [1, 2, 3, 4, 5] });
+
+  const createAlarm = useMutation({
+    mutationFn: async (alarm: { time: string; label: string; daysOfWeek: number[] }) => {
+      await apiRequest("POST", "/api/alarms", { ...alarm, isEnabled: true });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/alarms"] });
+      setNewAlarm({ time: "07:00", label: "", daysOfWeek: [1, 2, 3, 4, 5] });
+    },
+  });
+
+  const deleteAlarm = useMutation({
+    mutationFn: async (id: number) => {
+      await apiRequest("DELETE", `/api/alarms/${id}`);
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/alarms"] }),
+  });
+
+  const dayNames = ["S", "M", "T", "W", "T", "F", "S"];
+
+  return (
+    <Dialog open={open} onOpenChange={(o) => { if (!o) onClose(); }}>
+      <DialogContent className="max-w-2xl bg-card border-border glow-blue">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2 text-primary">
+            <Settings className="w-5 h-5" />
+            Settings
+          </DialogTitle>
+        </DialogHeader>
+        <Tabs defaultValue="location" className="mt-4">
+          <TabsList className="grid w-full grid-cols-3 bg-muted/50">
+            <TabsTrigger value="location" data-testid="tab-location">Location</TabsTrigger>
+            <TabsTrigger value="display" data-testid="tab-display">Display</TabsTrigger>
+            <TabsTrigger value="alarms" data-testid="tab-alarms">Alarms</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="location" className="space-y-4 mt-4">
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="city">City</Label>
+                  <Input
+                    id="city"
+                    value={location.city}
+                    onChange={(e) => setLocation({ ...location, city: e.target.value })}
+                    className="bg-muted/50"
+                    data-testid="input-city"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="state">State</Label>
+                  <Input
+                    id="state"
+                    value={location.state}
+                    onChange={(e) => setLocation({ ...location, state: e.target.value })}
+                    className="bg-muted/50"
+                    data-testid="input-state"
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="zip">Zip Code</Label>
+                <Input
+                  id="zip"
+                  value={location.zip}
+                  onChange={(e) => setLocation({ ...location, zip: e.target.value })}
+                  className="bg-muted/50 w-32"
+                  data-testid="input-zip"
+                />
+              </div>
+              <p className="text-xs text-muted-foreground">Location is used for weather and radar data.</p>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="display" className="space-y-4 mt-4">
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label>Screen Brightness</Label>
+                <div className="flex items-center gap-4">
+                  <input
+                    type="range"
+                    min="20"
+                    max="100"
+                    value={brightness}
+                    onChange={(e) => setBrightness(Number(e.target.value))}
+                    className="flex-1 accent-primary"
+                    data-testid="slider-brightness"
+                  />
+                  <span className="text-sm tabular-nums w-12">{brightness}%</span>
+                </div>
+              </div>
+              <div className="flex items-center justify-between">
+                <Label>Dark Mode</Label>
+                <Switch checked={true} disabled data-testid="switch-darkmode" />
+              </div>
+              <p className="text-xs text-muted-foreground">NightDash is designed for dark environments.</p>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="alarms" className="space-y-4 mt-4">
+            <div className="space-y-4">
+              <div className="space-y-3 max-h-48 overflow-y-auto">
+                {(alarms as any[]).map((alarm: any) => (
+                  <div key={alarm.id} className="flex items-center gap-3 p-3 bg-muted/30 rounded-md">
+                    <div className="flex-1">
+                      <div className="font-bold tabular-nums text-primary">{alarm.time}</div>
+                      <div className="text-xs text-muted-foreground">{alarm.label || "No label"}</div>
+                    </div>
+                    <div className="flex gap-1">
+                      {dayNames.map((d, i) => (
+                        <span key={i} className={`text-[10px] ${alarm.daysOfWeek?.includes(i) ? 'text-primary font-bold' : 'text-muted-foreground/40'}`}>{d}</span>
+                      ))}
+                    </div>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="h-8 w-8 text-red-400 hover:text-red-300"
+                      onClick={() => deleteAlarm.mutate(alarm.id)}
+                      disabled={deleteAlarm.isPending}
+                      data-testid={`button-delete-alarm-${alarm.id}`}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+
+              <div className="border-t border-border pt-4">
+                <Label className="text-sm font-medium">Add New Alarm</Label>
+                <div className="flex items-end gap-3 mt-3">
+                  <div className="space-y-1">
+                    <Label className="text-xs">Time</Label>
+                    <Input
+                      type="time"
+                      value={newAlarm.time}
+                      onChange={(e) => setNewAlarm({ ...newAlarm, time: e.target.value })}
+                      className="bg-muted/50 w-28"
+                      data-testid="input-new-alarm-time"
+                    />
+                  </div>
+                  <div className="space-y-1 flex-1">
+                    <Label className="text-xs">Label</Label>
+                    <Input
+                      value={newAlarm.label}
+                      onChange={(e) => setNewAlarm({ ...newAlarm, label: e.target.value })}
+                      placeholder="Alarm label"
+                      className="bg-muted/50"
+                      data-testid="input-new-alarm-label"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs">Days</Label>
+                    <div className="flex gap-1">
+                      {dayNames.map((d, i) => (
+                        <button
+                          key={i}
+                          onClick={() => {
+                            const days = newAlarm.daysOfWeek.includes(i)
+                              ? newAlarm.daysOfWeek.filter(x => x !== i)
+                              : [...newAlarm.daysOfWeek, i];
+                            setNewAlarm({ ...newAlarm, daysOfWeek: days });
+                          }}
+                          className={`w-6 h-6 text-[10px] rounded ${newAlarm.daysOfWeek.includes(i) ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}
+                          data-testid={`button-day-${i}`}
+                        >
+                          {d}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <Button
+                    onClick={() => createAlarm.mutate(newAlarm)}
+                    disabled={!newAlarm.time || createAlarm.isPending}
+                    className="glow-blue-sm"
+                    data-testid="button-add-alarm"
+                  >
+                    <Plus className="w-4 h-4 mr-1" />
+                    {createAlarm.isPending ? "Adding..." : "Add"}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+        </Tabs>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function Header({ onSettingsClick }: { onSettingsClick: () => void }) {
   return (
     <div className="flex items-center justify-between mb-3 pb-3 border-b border-border/20">
       <div className="flex items-center gap-3">
@@ -499,11 +697,8 @@ function Header() {
         </div>
       </div>
       <div className="flex items-center gap-4">
-        <button className="text-muted-foreground hover:text-foreground" data-testid="button-settings">
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
+        <button className="text-muted-foreground hover:text-foreground" onClick={onSettingsClick} data-testid="button-settings">
+          <Settings className="w-5 h-5" />
         </button>
         <div className="flex items-center gap-2 bg-muted/30 rounded-full p-1">
           <button className="w-6 h-6 rounded-full bg-muted flex items-center justify-center" data-testid="button-theme-light">
@@ -528,9 +723,12 @@ function Header() {
 }
 
 export default function Dashboard() {
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  
   return (
     <div className="min-h-screen bg-background p-4">
-      <Header />
+      <Header onSettingsClick={() => setSettingsOpen(true)} />
+      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
       <div className="flex flex-col gap-3">
         {/* Row 1: Time/Calendar | Alarms | Weather | Radar */}
         <div className="grid grid-cols-6 gap-3" style={{ height: "24rem" }}>
