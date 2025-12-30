@@ -160,6 +160,53 @@ export async function registerRoutes(
     res.json(bookmarks);
   });
 
+  // Live News from NewsAPI
+  app.get("/api/news/live", async (req, res) => {
+    try {
+      const apiKey = process.env.NEWS_API_KEY;
+      if (!apiKey) {
+        return res.status(500).json({ message: "NEWS_API_KEY not configured" });
+      }
+      const response = await fetch(
+        `https://newsapi.org/v2/top-headlines?country=us&pageSize=12&apiKey=${apiKey}`
+      );
+      const data = await response.json();
+      if (data.status !== "ok") {
+        return res.status(500).json({ message: data.message || "News API error" });
+      }
+      const articles = data.articles.map((a: any) => ({
+        title: a.title,
+        source: a.source?.name || "Unknown",
+        url: a.url,
+        publishedAt: a.publishedAt,
+        category: getCategoryFromSource(a.source?.name),
+      }));
+      res.json(articles);
+    } catch (err) {
+      console.error("News API error:", err);
+      res.status(500).json({ message: "Failed to fetch news" });
+    }
+  });
+
+  function getCategoryFromSource(source: string): string {
+    const categories: Record<string, string> = {
+      "CNN": "POLITICS",
+      "Fox News": "POLITICS",
+      "Reuters": "ECONOMY",
+      "Bloomberg": "ECONOMY",
+      "CNBC": "ECONOMY",
+      "Wall Street Journal": "ECONOMY",
+      "TechCrunch": "TECH",
+      "The Verge": "TECH",
+      "Ars Technica": "TECH",
+      "ESPN": "SPORTS",
+      "BBC News": "WORLD",
+      "AP News": "POLITICS",
+      "NPR": "POLITICS",
+    };
+    return categories[source] || "NEWS";
+  }
+
   app.post(api.newsBookmarks.create.path, async (req, res) => {
     const input = api.newsBookmarks.create.input.parse(req.body);
     const bookmark = await storage.createNewsBookmark(input);

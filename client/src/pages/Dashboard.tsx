@@ -401,38 +401,21 @@ function ForecastCard() {
 }
 
 function NewsCard() {
-  const headlines = [
-    { category: "ECONOMY", time: "2h ago", title: "Federal Reserve signals potential rate cuts in early 2025" },
-    { category: "TECH", time: "3h ago", title: "Tech giants report strong Q4 earnings amid AI boom" },
-    { category: "ENERGY", time: "4h ago", title: "Oil prices stabilize as OPEC+ maintains production" },
-    { category: "POLITICS", time: "4h ago", title: "Congress reaches bipartisan deal on infrastructure bill" },
-    { category: "HEALTH", time: "5h ago", title: "New breakthrough treatment shows promise for rare diseases" },
-    { category: "TECH", time: "5h ago", title: "Apple announces next-generation Vision Pro headset" },
-    { category: "MARKETS", time: "6h ago", title: "S&P 500 hits new all-time high on strong earnings" },
-    { category: "CRYPTO", time: "6h ago", title: "Bitcoin surges past $100K milestone for first time" },
-    { category: "ECONOMY", time: "7h ago", title: "Unemployment rate drops to lowest level in decades" },
-    { category: "TECH", time: "7h ago", title: "OpenAI releases GPT-5 with major reasoning capabilities" },
-    { category: "ENERGY", time: "8h ago", title: "Solar energy adoption accelerates across Europe" },
-    { category: "POLITICS", time: "8h ago", title: "Trade negotiations resume between US and China" },
-    { category: "HEALTH", time: "9h ago", title: "FDA approves revolutionary weight loss medication" },
-    { category: "MARKETS", time: "9h ago", title: "Tesla stock jumps 12% on record delivery numbers" },
-    { category: "TECH", time: "10h ago", title: "Microsoft unveils new AI-powered Windows features" },
-    { category: "ECONOMY", time: "10h ago", title: "Housing market shows signs of cooling in major cities" },
-    { category: "CRYPTO", time: "11h ago", title: "Ethereum upgrades network with improved scalability" },
-    { category: "ENERGY", time: "11h ago", title: "Natural gas prices fall on warmer weather forecast" },
-    { category: "POLITICS", time: "12h ago", title: "Climate summit reaches historic emissions agreement" },
-    { category: "HEALTH", time: "12h ago", title: "Researchers develop faster COVID testing method" },
-    { category: "TECH", time: "13h ago", title: "Amazon expands drone delivery to 20 new cities" },
-    { category: "MARKETS", time: "13h ago", title: "Bond yields stabilize after volatile trading week" },
-    { category: "ECONOMY", time: "14h ago", title: "Consumer spending rises as inflation cools further" },
-    { category: "TECH", time: "14h ago", title: "Google announces breakthrough in quantum computing" },
-    { category: "ENERGY", time: "15h ago", title: "Electric vehicle sales surpass gas cars in Norway" },
-    { category: "POLITICS", time: "15h ago", title: "Supreme Court to hear major antitrust case" },
-    { category: "HEALTH", time: "16h ago", title: "New study links exercise to improved mental health" },
-    { category: "CRYPTO", time: "16h ago", title: "Major banks announce cryptocurrency custody services" },
-    { category: "MARKETS", time: "17h ago", title: "Nvidia becomes most valuable company by market cap" },
-    { category: "TECH", time: "17h ago", title: "Meta launches advanced AI assistant for businesses" },
-  ];
+  const { data: liveNews, isLoading } = useQuery({ 
+    queryKey: ["/api/news/live"], 
+    refetchInterval: 300000 // Refresh every 5 minutes
+  });
+
+  const getTimeAgo = (publishedAt: string) => {
+    const now = new Date();
+    const published = new Date(publishedAt);
+    const diffMs = now.getTime() - published.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    if (diffMins < 60) return `${diffMins}m ago`;
+    const diffHours = Math.floor(diffMins / 60);
+    if (diffHours < 24) return `${diffHours}h ago`;
+    return `${Math.floor(diffHours / 24)}d ago`;
+  };
 
   const categoryColors: Record<string, string> = {
     ECONOMY: "bg-emerald-500/20 text-emerald-400",
@@ -442,26 +425,42 @@ function NewsCard() {
     HEALTH: "bg-pink-500/20 text-pink-400",
     MARKETS: "bg-cyan-500/20 text-cyan-400",
     CRYPTO: "bg-orange-500/20 text-orange-400",
+    NEWS: "bg-gray-500/20 text-gray-400",
+    WORLD: "bg-indigo-500/20 text-indigo-400",
+    SPORTS: "bg-red-500/20 text-red-400",
   };
+
+  const headlines = (liveNews as any[]) || [];
 
   return (
     <div className="mat p-3" data-testid="card-news">
       <div className="flex items-center gap-2 mb-2">
         <Newspaper className="h-3.5 w-3.5 text-orange-500" />
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Headlines</span>
-        <span className="ml-auto text-[10px] text-muted-foreground/60">Updated just now</span>
+        <span className="ml-auto text-[10px] text-muted-foreground/60">
+          {isLoading ? "Loading..." : "Live"}
+        </span>
       </div>
       <div className="grid grid-cols-3 gap-3">
-        {headlines.map((n, i) => (
-          <div key={i} className="space-y-1" data-testid={`news-${i}`}>
+        {headlines.slice(0, 12).map((n: any, i: number) => (
+          <a 
+            key={i} 
+            href={n.url} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="space-y-1 hover:opacity-80 transition-opacity" 
+            data-testid={`news-${i}`}
+          >
             <div className="flex items-center gap-2">
               <span className={`text-[9px] px-1.5 py-0.5 rounded font-medium ${categoryColors[n.category] || 'bg-muted text-muted-foreground'}`}>
                 {n.category}
               </span>
-              <span className="text-[10px] text-muted-foreground/50">{n.time}</span>
+              <span className="text-[10px] text-muted-foreground/50">
+                {n.publishedAt ? getTimeAgo(n.publishedAt) : n.source}
+              </span>
             </div>
-            <div className="text-xs leading-tight">{n.title}</div>
-          </div>
+            <div className="text-xs leading-tight line-clamp-2">{n.title}</div>
+          </a>
         ))}
       </div>
     </div>
