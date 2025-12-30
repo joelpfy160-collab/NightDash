@@ -230,37 +230,72 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
-  // Live Stock Quotes
+  // Live Stock Quotes via Finnhub
   app.get("/api/stocks/live", async (req, res) => {
     try {
+      const apiKey = process.env.FINNHUB_API_KEY;
+      if (!apiKey) {
+        return res.status(500).json({ message: "FINNHUB_API_KEY not configured" });
+      }
+
       const symbols = [
         "NVDA", "AAPL", "GOOGL", "MSFT", "AMZN", "META", "TSLA", "AMD",
         "INTC", "CRM", "ORCL", "ADBE", "NFLX", "AVGO", "CSCO", "QCOM",
         "TXN", "IBM", "NOW", "SHOP", "UBER", "SQ", "PLTR", "SNOW", "PYPL", "SPOT", "ZM"
       ];
-      
-      const symbolsStr = symbols.join(",");
-      const response = await fetch(
-        `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${symbolsStr}`
+
+      const stockNames: Record<string, string> = {
+        "NVDA": "NVIDIA Corporation",
+        "AAPL": "Apple Inc.",
+        "GOOGL": "Alphabet Inc.",
+        "MSFT": "Microsoft Corporation",
+        "AMZN": "Amazon.com Inc.",
+        "META": "Meta Platforms Inc.",
+        "TSLA": "Tesla Inc.",
+        "AMD": "Advanced Micro Devices",
+        "INTC": "Intel Corporation",
+        "CRM": "Salesforce Inc.",
+        "ORCL": "Oracle Corporation",
+        "ADBE": "Adobe Inc.",
+        "NFLX": "Netflix Inc.",
+        "AVGO": "Broadcom Inc.",
+        "CSCO": "Cisco Systems Inc.",
+        "QCOM": "Qualcomm Inc.",
+        "TXN": "Texas Instruments Inc.",
+        "IBM": "IBM Corporation",
+        "NOW": "ServiceNow Inc.",
+        "SHOP": "Shopify Inc.",
+        "UBER": "Uber Technologies Inc.",
+        "SQ": "Block Inc.",
+        "PLTR": "Palantir Technologies",
+        "SNOW": "Snowflake Inc.",
+        "PYPL": "PayPal Holdings Inc.",
+        "SPOT": "Spotify Technology",
+        "ZM": "Zoom Video Comm."
+      };
+
+      const quotes = await Promise.all(
+        symbols.map(async (symbol) => {
+          try {
+            const response = await fetch(
+              `https://finnhub.io/api/v1/quote?symbol=${symbol}&token=${apiKey}`
+            );
+            const data = await response.json();
+            return {
+              symbol,
+              name: stockNames[symbol] || symbol,
+              price: data.c || 0,
+              change: data.d || 0,
+              changePct: data.dp || 0,
+              prevClose: data.pc || 0,
+            };
+          } catch {
+            return { symbol, name: stockNames[symbol] || symbol, price: 0, change: 0, changePct: 0 };
+          }
+        })
       );
-      
-      if (!response.ok) {
-        throw new Error("Yahoo Finance API error");
-      }
-      
-      const data = await response.json();
-      const quotes = data.quoteResponse?.result || [];
-      
-      const stocks = quotes.map((q: any) => ({
-        symbol: q.symbol,
-        name: q.shortName || q.longName || q.symbol,
-        price: q.regularMarketPrice || 0,
-        change: q.regularMarketChange || 0,
-        changePct: q.regularMarketChangePercent || 0,
-        marketState: q.marketState,
-      }));
-      
-      res.json(stocks);
+
+      res.json(quotes);
     } catch (err) {
       console.error("Stock API error:", err);
       res.status(500).json({ message: "Failed to fetch stock data" });
