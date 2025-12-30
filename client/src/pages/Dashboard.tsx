@@ -479,6 +479,8 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
   const [brightness, setBrightness] = useState(100);
   const [newAlarm, setNewAlarm] = useState({ time: "07:00", label: "", daysOfWeek: [1, 2, 3, 4, 5] });
   const [saving, setSaving] = useState(false);
+  const [savingAlarms, setSavingAlarms] = useState(false);
+  const [editedAlarms, setEditedAlarms] = useState<Record<number, number[]>>({});
 
   const createAlarm = useMutation({
     mutationFn: async (alarm: { time: string; label: string; daysOfWeek: number[] }) => {
@@ -496,6 +498,33 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/alarms"] }),
   });
+
+  const updateAlarm = useMutation({
+    mutationFn: async ({ id, daysOfWeek }: { id: number; daysOfWeek: number[] }) => {
+      await apiRequest("PATCH", `/api/alarms/${id}`, { daysOfWeek });
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/alarms"] }),
+  });
+
+  const toggleDay = (alarmId: number, currentDays: number[], dayIndex: number) => {
+    const newDays = currentDays.includes(dayIndex)
+      ? currentDays.filter(d => d !== dayIndex)
+      : [...currentDays, dayIndex];
+    setEditedAlarms({ ...editedAlarms, [alarmId]: newDays });
+  };
+
+  const getAlarmDays = (alarm: any) => {
+    return editedAlarms[alarm.id] ?? alarm.daysOfWeek ?? [];
+  };
+
+  const saveAllAlarms = async () => {
+    setSavingAlarms(true);
+    for (const [id, days] of Object.entries(editedAlarms)) {
+      await updateAlarm.mutateAsync({ id: Number(id), daysOfWeek: days });
+    }
+    setEditedAlarms({});
+    setSavingAlarms(false);
+  };
 
   const dayNames = ["S", "M", "T", "W", "T", "F", "S"];
 
@@ -628,7 +657,14 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
                     </div>
                     <div className="flex gap-2">
                       {dayNames.map((d, i) => (
-                        <span key={i} className={`w-8 h-8 flex items-center justify-center rounded text-sm font-medium ${alarm.daysOfWeek?.includes(i) ? 'bg-primary text-primary-foreground' : 'bg-muted/50 text-muted-foreground/40'}`}>{d}</span>
+                        <button
+                          key={i}
+                          onClick={() => toggleDay(alarm.id, getAlarmDays(alarm), i)}
+                          className={`w-8 h-8 flex items-center justify-center rounded text-sm font-medium ${getAlarmDays(alarm).includes(i) ? 'bg-primary text-primary-foreground' : 'bg-muted/50 text-muted-foreground/40'}`}
+                          data-testid={`button-alarm-${alarm.id}-day-${i}`}
+                        >
+                          {d}
+                        </button>
                       ))}
                     </div>
                     <Button
@@ -698,6 +734,16 @@ function SettingsModal({ open, onClose }: { open: boolean; onClose: () => void }
                     {createAlarm.isPending ? "Adding..." : "Add"}
                   </Button>
                 </div>
+              </div>
+              <div className="flex justify-end pt-2">
+                <Button 
+                  className={savingAlarms ? "bg-green-600 text-white" : "glow-blue-sm"}
+                  onClick={saveAllAlarms}
+                  disabled={savingAlarms || Object.keys(editedAlarms).length === 0}
+                  data-testid="button-save-alarms"
+                >
+                  {savingAlarms ? "Saved!" : "Save Alarms"}
+                </Button>
               </div>
             </div>
           </TabsContent>

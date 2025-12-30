@@ -96,6 +96,13 @@ export async function registerRoutes(
     res.json(alarm);
   });
 
+  app.patch("/api/alarms/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    const alarm = await storage.updateAlarm(id, req.body);
+    if (!alarm) return res.status(404).json({ message: "Alarm not found" });
+    res.json(alarm);
+  });
+
   app.delete(api.alarms.delete.path, async (req, res) => {
     const id = parseInt(req.params.id);
     await storage.deleteAlarm(id);
