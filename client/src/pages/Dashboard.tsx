@@ -966,7 +966,7 @@ function SettingsModal({ open, onClose, brightness, setBrightness }: { open: boo
   );
 }
 
-function Header({ onSettingsClick, brightness, setBrightness }: { onSettingsClick: () => void; brightness: number; setBrightness: (v: number) => void }) {
+function Header({ onSettingsClick, brightness, setBrightness, theme, setTheme }: { onSettingsClick: () => void; brightness: number; setBrightness: (v: number) => void; theme: string; setTheme: (v: string) => void }) {
   return (
     <div className="flex items-center justify-between mb-3 pb-3 border-b border-border/20">
       <div className="flex items-center gap-3">
@@ -1012,11 +1012,19 @@ function Header({ onSettingsClick, brightness, setBrightness }: { onSettingsClic
           <Settings className="w-5 h-5" />
         </button>
         <div className="flex items-center gap-2 bg-muted/30 rounded-full p-1">
-          <button className="w-6 h-6 rounded-full bg-muted flex items-center justify-center" data-testid="button-theme-light">
-            <Sun className="w-3.5 h-3.5 text-muted-foreground" />
+          <button 
+            className={`w-6 h-6 rounded-full flex items-center justify-center ${theme === 'light' ? 'bg-primary glow-blue-sm' : 'bg-muted'}`}
+            onClick={() => setTheme('light')}
+            data-testid="button-theme-light"
+          >
+            <Sun className={`w-3.5 h-3.5 ${theme === 'light' ? 'text-primary-foreground' : 'text-muted-foreground'}`} />
           </button>
-          <button className="w-6 h-6 rounded-full bg-primary glow-blue-sm flex items-center justify-center" data-testid="button-theme-dark">
-            <svg className="w-3.5 h-3.5 text-primary-foreground" fill="currentColor" viewBox="0 0 24 24">
+          <button 
+            className={`w-6 h-6 rounded-full flex items-center justify-center ${theme === 'dark' ? 'bg-primary glow-blue-sm' : 'bg-muted'}`}
+            onClick={() => setTheme('dark')}
+            data-testid="button-theme-dark"
+          >
+            <svg className={`w-3.5 h-3.5 ${theme === 'dark' ? 'text-primary-foreground' : 'text-muted-foreground'}`} fill="currentColor" viewBox="0 0 24 24">
               <path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
             </svg>
           </button>
@@ -1121,11 +1129,26 @@ function AlarmModal({ alarm, onDismiss }: { alarm: any; onDismiss: () => void })
 export default function Dashboard() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [brightness, setBrightness] = useState(100);
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('theme') || 'dark';
+    }
+    return 'dark';
+  });
   const { activeAlarm, stopAlarm } = useAlarmSystem();
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
   
   return (
     <div className="min-h-screen bg-background p-4" style={{ filter: `brightness(${brightness / 100})` }}>
-      <Header onSettingsClick={() => setSettingsOpen(true)} brightness={brightness} setBrightness={setBrightness} />
+      <Header onSettingsClick={() => setSettingsOpen(true)} brightness={brightness} setBrightness={setBrightness} theme={theme} setTheme={setTheme} />
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} brightness={brightness} setBrightness={setBrightness} />
       <AlarmModal alarm={activeAlarm} onDismiss={stopAlarm} />
       <div className="flex flex-col gap-3">
