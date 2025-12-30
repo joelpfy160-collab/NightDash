@@ -134,22 +134,27 @@ function RadarCard() {
   return (
     <div className="mat p-4 flex flex-col h-full" data-testid="card-radar">
       <CardHeader icon={MapPin} title="Radar" />
-      <div className="flex-1 relative rounded-md bg-slate-900 overflow-hidden">
-        <div className="absolute inset-0" style={{
-          backgroundImage: "linear-gradient(0deg, transparent 24%, rgba(59, 130, 246, 0.08) 25%, rgba(59, 130, 246, 0.08) 26%, transparent 27%, transparent 74%, rgba(59, 130, 246, 0.08) 75%, rgba(59, 130, 246, 0.08) 76%, transparent 77%), linear-gradient(90deg, transparent 24%, rgba(59, 130, 246, 0.08) 25%, rgba(59, 130, 246, 0.08) 26%, transparent 27%, transparent 74%, rgba(59, 130, 246, 0.08) 75%, rgba(59, 130, 246, 0.08) 76%, transparent 77%)",
-          backgroundSize: "24px 24px"
-        }} />
+      <div className="flex-1 relative rounded-md overflow-hidden min-h-[200px]">
+        <img 
+          src="https://tile.openstreetmap.org/10/163/395.png"
+          alt="Map"
+          className="absolute inset-0 w-full h-full object-cover opacity-40"
+          style={{ filter: "hue-rotate(180deg) saturate(0.3)" }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
         <div className="absolute inset-0 animate-radar-sweep" style={{ transformOrigin: "center center" }}>
-          <div className="absolute top-1/2 left-1/2 -translate-y-1/2 h-[2px] origin-left bg-gradient-to-r from-primary to-primary/30" style={{ width: "71%" }} />
+          <div className="absolute top-1/2 left-1/2 -translate-y-1/2 h-[2px] origin-left bg-gradient-to-r from-primary to-primary/30" style={{ width: "50%" }} />
         </div>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary glow-blue z-10" />
-        <div className="absolute top-[15%] left-[20%] w-4 h-3 rounded-full bg-emerald-500/40 blur-[2px]" />
-        <div className="absolute top-[25%] left-[35%] w-3 h-2 rounded-full bg-emerald-400/35 blur-[2px]" />
-        <div className="absolute top-[10%] right-[25%] w-5 h-3 rounded-full bg-yellow-500/40 blur-[2px]" />
-        <div className="absolute top-[35%] right-[15%] w-3 h-2 rounded-full bg-emerald-500/30 blur-[2px]" />
-        <div className="absolute top-[20%] right-[40%] w-2 h-2 rounded-full bg-emerald-400/25 blur-[2px]" />
-        <div className="absolute bottom-[25%] left-[30%] w-3 h-2 rounded-full bg-emerald-500/35 blur-[2px]" />
-        <div className="absolute bottom-[15%] right-[35%] w-4 h-2 rounded-full bg-yellow-500/35 blur-[2px]" />
+        <div className="absolute top-[15%] left-[20%] w-6 h-4 rounded-full bg-emerald-500/50 blur-[3px]" />
+        <div className="absolute top-[25%] left-[45%] w-4 h-3 rounded-full bg-emerald-400/45 blur-[3px]" />
+        <div className="absolute top-[10%] right-[25%] w-8 h-5 rounded-full bg-yellow-500/50 blur-[3px]" />
+        <div className="absolute top-[40%] right-[15%] w-5 h-3 rounded-full bg-emerald-500/40 blur-[3px]" />
+        <div className="absolute top-[55%] right-[40%] w-3 h-3 rounded-full bg-orange-500/35 blur-[3px]" />
+        <div className="absolute bottom-[25%] left-[25%] w-5 h-3 rounded-full bg-emerald-500/45 blur-[3px]" />
+        <div className="absolute bottom-[15%] right-[30%] w-6 h-4 rounded-full bg-yellow-500/45 blur-[3px]" />
+        <div className="absolute bottom-[35%] left-[50%] w-4 h-3 rounded-full bg-red-500/30 blur-[3px]" />
+        <div className="absolute bottom-2 left-2 text-[9px] text-muted-foreground/60">San Francisco Bay Area</div>
       </div>
     </div>
   );
