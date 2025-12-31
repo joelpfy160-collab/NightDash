@@ -589,7 +589,7 @@ function NewsCard({ categories }: { categories: string[] }) {
           {isLoading ? "Loading..." : "Live"}
         </span>
       </div>
-      <div className="flex-1 grid grid-cols-3 gap-2 overflow-y-auto min-h-0">
+      <div className="flex-1 grid grid-cols-3 gap-2 overflow-hidden min-h-0">
         {headlines.map((n: any, i: number) => (
           <a 
             key={i} 
