@@ -547,7 +547,7 @@ function ForecastCard() {
   );
 }
 
-function NewsCard() {
+function NewsCard({ categories }: { categories: string[] }) {
   const { data: liveNews, isLoading } = useQuery({ 
     queryKey: ["/api/news/live"], 
     refetchInterval: 300000 // Refresh every 5 minutes
@@ -577,7 +577,8 @@ function NewsCard() {
     SPORTS: "bg-red-500/20 text-red-400",
   };
 
-  const headlines = (liveNews as any[]) || [];
+  const allHeadlines = (liveNews as any[]) || [];
+  const headlines = allHeadlines.filter((n: any) => categories.includes(n.category));
 
   return (
     <div className="mat p-3 h-full flex flex-col overflow-hidden" data-testid="card-news">
@@ -614,7 +615,7 @@ function NewsCard() {
   );
 }
 
-function SettingsModal({ open, onClose, brightness, setBrightness, location, setLocation }: { open: boolean; onClose: () => void; brightness: number; setBrightness: (v: number) => void; location: { city: string; state: string; zip: string; lat: number; lon: number }; setLocation: (loc: { city: string; state: string; zip: string; lat: number; lon: number }) => void }) {
+function SettingsModal({ open, onClose, brightness, setBrightness, location, setLocation, newsCategories, setNewsCategories }: { open: boolean; onClose: () => void; brightness: number; setBrightness: (v: number) => void; location: { city: string; state: string; zip: string; lat: number; lon: number }; setLocation: (loc: { city: string; state: string; zip: string; lat: number; lon: number }) => void; newsCategories: string[]; setNewsCategories: (cats: string[]) => void }) {
   const { toast } = useToast();
   const { data: trafficRoutes = [] } = useQuery({ queryKey: ["/api/traffic/routes"] });
   const { data: stocks = [] } = useQuery({ queryKey: ["/api/stocks"] });
@@ -890,10 +891,30 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
                 <Label>News Categories</Label>
                 <p className="text-xs text-muted-foreground">Select which news categories to display</p>
                 <div className="grid grid-cols-3 gap-2 mt-2">
-                  {["Headlines", "Politics", "Business", "Tech", "Sports", "Entertainment"].map((cat) => (
-                    <div key={cat} className="flex items-center gap-2">
-                      <input type="checkbox" id={`news-${cat}`} defaultChecked className="accent-primary" />
-                      <Label htmlFor={`news-${cat}`} className="text-sm">{cat}</Label>
+                  {[
+                    { label: "Headlines", value: "NEWS" },
+                    { label: "Politics", value: "POLITICS" },
+                    { label: "Business", value: "ECONOMY" },
+                    { label: "Tech", value: "TECH" },
+                    { label: "Sports", value: "SPORTS" },
+                    { label: "World", value: "WORLD" },
+                  ].map((cat) => (
+                    <div key={cat.value} className="flex items-center gap-2">
+                      <input 
+                        type="checkbox" 
+                        id={`news-${cat.value}`} 
+                        checked={newsCategories.includes(cat.value)}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setNewsCategories([...newsCategories, cat.value]);
+                          } else {
+                            setNewsCategories(newsCategories.filter(c => c !== cat.value));
+                          }
+                        }}
+                        className="accent-primary" 
+                        data-testid={`checkbox-news-${cat.value}`}
+                      />
+                      <Label htmlFor={`news-${cat.value}`} className="text-sm">{cat.label}</Label>
                     </div>
                   ))}
                 </div>
@@ -1093,6 +1114,17 @@ export default function Dashboard() {
     }
     return { city: "Mooresville", state: "NC", zip: "28117", lat: 35.58, lon: -80.82 };
   });
+  const [newsCategories, setNewsCategories] = useState<string[]>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('newsCategories');
+      if (saved) return JSON.parse(saved);
+    }
+    return ["NEWS", "POLITICS", "ECONOMY", "TECH", "SPORTS", "WORLD"];
+  });
+  
+  useEffect(() => {
+    localStorage.setItem('newsCategories', JSON.stringify(newsCategories));
+  }, [newsCategories]);
   
   useEffect(() => {
     if (theme === 'dark') {
@@ -1106,7 +1138,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-background p-4" style={{ filter: `brightness(${brightness / 100})` }}>
       <Header onSettingsClick={() => setSettingsOpen(true)} brightness={brightness} setBrightness={setBrightness} theme={theme} setTheme={setTheme} />
-      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} brightness={brightness} setBrightness={setBrightness} location={location} setLocation={setLocation} />
+      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} brightness={brightness} setBrightness={setBrightness} location={location} setLocation={setLocation} newsCategories={newsCategories} setNewsCategories={setNewsCategories} />
             <div className="flex flex-col gap-3">
         {/* Row 1: Time/Calendar | Traffic | Weather | Radar */}
         <div className="grid grid-cols-6 gap-3" style={{ height: "24rem" }}>
@@ -1127,7 +1159,7 @@ export default function Dashboard() {
         {/* Row 2: Headlines | 10-Day Forecast | Markets */}
         <div className="grid grid-cols-6 gap-3 mt-1" style={{ height: "18rem" }}>
           <div className="col-span-2 h-full overflow-hidden">
-            <NewsCard />
+            <NewsCard categories={newsCategories} />
           </div>
           <div className="col-span-2 h-full overflow-hidden">
             <ForecastCard />
