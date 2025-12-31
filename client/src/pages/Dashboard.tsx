@@ -172,8 +172,46 @@ function RadarCard({ location }: { location: { city: string; state: string; lat:
   const lon = location?.lon || -80.82;
   const city = location?.city || "Mooresville";
   const state = location?.state || "NC";
+  const [radarFrame, setRadarFrame] = useState<string | null>(null);
+  const [radarHost, setRadarHost] = useState<string>("");
   
-  const radarUrl = `https://www.rainviewer.com/map.html?loc=${lat},${lon},8&oFa=0&oC=0&oU=0&oCS=0&oF=0&oAP=0&c=3&o=70&lm=1&layer=radar&sm=1&sn=0`;
+  useEffect(() => {
+    fetch("https://api.rainviewer.com/public/weather-maps.json")
+      .then(res => res.json())
+      .then(data => {
+        setRadarHost(data.host);
+        const frames = data.radar?.past || [];
+        if (frames.length > 0) {
+          setRadarFrame(frames[frames.length - 1].path);
+        }
+      })
+      .catch(console.error);
+      
+    const interval = setInterval(() => {
+      fetch("https://api.rainviewer.com/public/weather-maps.json")
+        .then(res => res.json())
+        .then(data => {
+          setRadarHost(data.host);
+          const frames = data.radar?.past || [];
+          if (frames.length > 0) {
+            setRadarFrame(frames[frames.length - 1].path);
+          }
+        })
+        .catch(console.error);
+    }, 5 * 60 * 1000);
+    
+    return () => clearInterval(interval);
+  }, []);
+
+  const zoom = 7;
+  const tileX = Math.floor((lon + 180) / 360 * Math.pow(2, zoom));
+  const tileY = Math.floor((1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * Math.pow(2, zoom));
+  
+  const radarTileUrl = radarFrame && radarHost 
+    ? `${radarHost}${radarFrame}/256/${zoom}/${tileX}/${tileY}/2/1_0.png`
+    : null;
+
+  const baseTileUrl = `https://cartodb-basemaps-a.global.ssl.fastly.net/dark_all/${zoom}/${tileX}/${tileY}.png`;
   
   return (
     <div className="mat p-4 flex flex-col h-full" data-testid="card-radar">
@@ -182,29 +220,42 @@ function RadarCard({ location }: { location: { city: string; state: string; lat:
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Weather Radar</span>
         <span className="ml-auto text-[10px] text-muted-foreground">{city}, {state}</span>
       </div>
-      <div className="flex-1 relative rounded-lg overflow-hidden min-h-[200px]">
-        <iframe
-          key={`${lat}-${lon}`}
-          src={radarUrl}
-          className="absolute inset-0 w-full h-full border-0"
-          style={{ filter: "brightness(0.85) saturate(0.9)" }}
-          allow="geolocation"
-        />
-        <div className="absolute inset-0 pointer-events-none" style={{ background: "rgba(59, 130, 246, 0.15)", mixBlendMode: "overlay" }} />
-        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(circle at center, transparent 60%, rgba(5, 13, 26, 0.5) 100%)" }} />
+      <div className="flex-1 relative rounded-lg overflow-hidden min-h-[200px] bg-black">
+        <div className="absolute inset-0 grid grid-cols-3 grid-rows-3">
+          {[-1, 0, 1].map(dy => 
+            [-1, 0, 1].map(dx => (
+              <div key={`${dx}-${dy}`} className="relative">
+                <img 
+                  src={`https://cartodb-basemaps-a.global.ssl.fastly.net/dark_all/${zoom}/${tileX + dx}/${tileY + dy}.png`}
+                  className="w-full h-full object-cover"
+                  alt=""
+                />
+                {radarTileUrl && (
+                  <img 
+                    src={`${radarHost}${radarFrame}/256/${zoom}/${tileX + dx}/${tileY + dy}/2/1_0.png`}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    style={{ opacity: 0.7 }}
+                    alt=""
+                  />
+                )}
+              </div>
+            ))
+          )}
+        </div>
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.6) 100%)" }} />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-[90%] h-[90%] rounded-full" style={{ border: "1px solid rgba(59, 130, 246, 0.15)" }} />
+          <div className="w-[80%] h-[80%] rounded-full" style={{ border: "1px solid rgba(59, 130, 246, 0.2)" }} />
         </div>
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-[60%] h-[60%] rounded-full" style={{ border: "1px solid rgba(59, 130, 246, 0.15)" }} />
+          <div className="w-[50%] h-[50%] rounded-full" style={{ border: "1px solid rgba(59, 130, 246, 0.2)" }} />
         </div>
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-[30%] h-[30%] rounded-full" style={{ border: "1px solid rgba(59, 130, 246, 0.15)" }} />
+          <div className="w-[20%] h-[20%] rounded-full" style={{ border: "1px solid rgba(59, 130, 246, 0.2)" }} />
         </div>
         <div className="absolute inset-0 animate-radar-sweep pointer-events-none" style={{ transformOrigin: "center center" }}>
-          <div className="absolute top-1/2 left-1/2 -translate-y-1/2 h-[2px] origin-left" style={{ width: "45%", background: "linear-gradient(to right, #3b82f6, transparent)" }} />
+          <div className="absolute top-1/2 left-1/2 -translate-y-1/2 h-[2px] origin-left" style={{ width: "40%", background: "linear-gradient(to right, #3b82f6, transparent)" }} />
         </div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full z-10 pointer-events-none" style={{ background: "#3b82f6", boxShadow: "0 0 12px 4px rgba(59, 130, 246, 0.6), 0 0 24px 8px rgba(59, 130, 246, 0.3)" }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full z-10 pointer-events-none" style={{ background: "#3b82f6", boxShadow: "0 0 8px 3px rgba(59, 130, 246, 0.6)" }} />
       </div>
       <div className="flex items-center justify-between mt-3">
         <div className="flex items-center gap-3 text-[9px]">
@@ -221,7 +272,7 @@ function RadarCard({ location }: { location: { city: string; state: string; lat:
             <span className="text-muted-foreground">Heavy</span>
           </div>
         </div>
-        <span className="text-[9px] text-muted-foreground/60">Live radar data</span>
+        <span className="text-[9px] text-muted-foreground/60">Live radar</span>
       </div>
     </div>
   );
