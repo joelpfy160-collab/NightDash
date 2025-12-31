@@ -141,13 +141,33 @@ export async function registerRoutes(
       
       const data = await response.json();
       
-      // Transform TomTom data to our format
-      const incidents = (data.incidents || []).slice(0, 10).map((incident: any) => {
+      // Major interstate highway patterns
+      const majorHighwayPatterns = [
+        /^I-\d+/i,      // I-77, I-85, I-40, etc.
+        /^US-\d+/i,     // US-21, US-64, etc.
+        /^US \d+/i,     // US 21, US 64, etc.
+        /^Interstate/i, // Interstate 77, etc.
+      ];
+      
+      const isMajorHighway = (roadNumbers: string[]) => {
+        return roadNumbers.some(road => 
+          majorHighwayPatterns.some(pattern => pattern.test(road))
+        );
+      };
+
+      // Transform TomTom data to our format - filter for major highways only
+      const allIncidents = (data.incidents || []).map((incident: any) => {
         const props = incident.properties || {};
         const events = props.events || [];
         const description = events[0]?.description || "Traffic incident";
         const roadNumbers = props.roadNumbers || [];
-        const highway = roadNumbers.length > 0 ? roadNumbers[0] : "Local Road";
+        
+        // Skip if not a major highway
+        if (!isMajorHighway(roadNumbers)) {
+          return null;
+        }
+        
+        const highway = roadNumbers[0] || "Highway";
         
         // Magnitude: 0=unknown, 1=minor, 2=moderate, 3=major, 4=undefined
         const magnitude = props.magnitudeOfDelay || 0;
@@ -189,7 +209,9 @@ export async function registerRoutes(
           startTime: props.startTime,
           endTime: props.endTime
         };
-      });
+      }).filter(Boolean);
+      
+      const incidents = allIncidents.slice(0, 10);
       
       res.json({
         incidents,
