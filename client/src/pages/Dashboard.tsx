@@ -168,21 +168,27 @@ function WeatherCard() {
 }
 
 function RadarCard({ location }: { location: { city: string; state: string; lat: number; lon: number } }) {
-  const radarUrl = `https://embed.windy.com/embed2.html?lat=${location.lat}&lon=${location.lon}&zoom=8&level=surface&overlay=radar&menu=&message=&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=${location.lat}&detailLon=${location.lon}&metricWind=default&metricTemp=default&radarRange=-1`;
+  const lat = location?.lat || 35.58;
+  const lon = location?.lon || -80.82;
+  const city = location?.city || "Mooresville";
+  const state = location?.state || "NC";
+  
+  const radarUrl = `https://www.rainviewer.com/map.html?loc=${lat},${lon},8&oFa=1&oC=1&oU=1&oCS=1&oF=0&oAP=1&c=1&o=83&lm=0&layer=radar&sm=1&sn=1`;
   
   return (
     <div className="mat p-4 flex flex-col h-full" data-testid="card-radar">
       <div className="flex items-center gap-2 mb-3">
         <MapPin className="h-3.5 w-3.5 text-orange-500" />
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Weather Radar</span>
-        <span className="ml-auto text-[10px] text-muted-foreground">{location.city}, {location.state}</span>
+        <span className="ml-auto text-[10px] text-muted-foreground">{city}, {state}</span>
       </div>
       <div className="flex-1 relative rounded-lg overflow-hidden min-h-[200px]">
         <iframe
-          key={`${location.lat}-${location.lon}`}
+          key={`${lat}-${lon}`}
           src={radarUrl}
           className="absolute inset-0 w-full h-full border-0"
-          style={{ filter: "brightness(0.7) saturate(0.8)" }}
+          style={{ filter: "brightness(0.85) saturate(0.9)" }}
+          allow="geolocation"
         />
         <div className="absolute inset-0 pointer-events-none" style={{ background: "rgba(59, 130, 246, 0.15)", mixBlendMode: "overlay" }} />
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(circle at center, transparent 60%, rgba(5, 13, 26, 0.5) 100%)" }} />
