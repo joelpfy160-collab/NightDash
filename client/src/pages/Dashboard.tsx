@@ -334,26 +334,23 @@ function TrafficCard({ location }: { location: { lat: number; lon: number } }) {
               <div className="text-xs text-muted-foreground mt-1">No incidents reported nearby</div>
             </div>
           ) : (
-            incidents.slice(0, 6).map((incident: any) => (
-              <div key={incident.id} className={`rounded-md px-2.5 py-2 ${getSeverityBg(incident.severity)}`} data-testid={`incident-${incident.id}`}>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0 flex-1">
-                    <span className="text-xs font-bold text-primary shrink-0">{incident.highway}</span>
-                    <span className="text-xs truncate">{getTypeIcon(incident.type)}</span>
+            incidents.slice(0, 5).map((incident: any) => (
+              <div key={incident.id} className={`rounded-md px-2 py-1.5 ${getSeverityBg(incident.severity)}`} data-testid={`incident-${incident.id}`}>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[11px] font-bold text-primary truncate max-w-[60%]">{incident.highway}</span>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <span className="text-[10px]">{getTypeIcon(incident.type)}</span>
+                    {incident.delayMinutes > 0 && (
+                      <span className={`text-[10px] font-bold tabular-nums ${getSeverityColor(incident.severity)}`}>
+                        +{incident.delayMinutes}m
+                      </span>
+                    )}
                   </div>
-                  {incident.delayMinutes > 0 && (
-                    <span className={`text-xs font-bold tabular-nums shrink-0 ${getSeverityColor(incident.severity)}`}>
-                      +{incident.delayMinutes}min
-                    </span>
-                  )}
                 </div>
-                {(incident.from || incident.to) && (
-                  <div className="text-[10px] text-muted-foreground mt-0.5 truncate">
-                    {incident.from}{incident.from && incident.to ? " → " : ""}{incident.to}
+                {(incident.from || incident.lengthMiles > 0) && (
+                  <div className="text-[9px] text-muted-foreground/70 truncate">
+                    {incident.from ? incident.from.split('/')[0] : ''}{incident.lengthMiles > 0 ? ` · ${incident.lengthMiles}mi` : ''}
                   </div>
-                )}
-                {incident.lengthMiles > 0 && (
-                  <div className="text-[10px] text-muted-foreground/70">{incident.lengthMiles} mi affected</div>
                 )}
               </div>
             ))
