@@ -590,7 +590,7 @@ function NewsCard({ categories }: { categories: string[] }) {
         </span>
       </div>
       <div className="flex-1 grid grid-cols-3 gap-2 overflow-y-auto min-h-0">
-        {headlines.slice(0, 30).map((n: any, i: number) => (
+        {headlines.map((n: any, i: number) => (
           <a 
             key={i} 
             href={n.url} 
