@@ -167,17 +167,20 @@ function WeatherCard() {
   );
 }
 
-function RadarCard() {
+function RadarCard({ location }: { location: { city: string; state: string; lat: number; lon: number } }) {
+  const radarUrl = `https://embed.windy.com/embed2.html?lat=${location.lat}&lon=${location.lon}&zoom=8&level=surface&overlay=radar&menu=&message=&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=${location.lat}&detailLon=${location.lon}&metricWind=default&metricTemp=default&radarRange=-1`;
+  
   return (
     <div className="mat p-4 flex flex-col h-full" data-testid="card-radar">
       <div className="flex items-center gap-2 mb-3">
         <MapPin className="h-3.5 w-3.5 text-orange-500" />
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Weather Radar</span>
-        <span className="ml-auto text-[10px] text-muted-foreground">Mooresville, NC</span>
+        <span className="ml-auto text-[10px] text-muted-foreground">{location.city}, {location.state}</span>
       </div>
       <div className="flex-1 relative rounded-lg overflow-hidden min-h-[200px]">
         <iframe
-          src="https://embed.windy.com/embed2.html?lat=35.58&lon=-80.82&zoom=8&level=surface&overlay=radar&menu=&message=&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&detailLat=35.58&detailLon=-80.82&metricWind=default&metricTemp=default&radarRange=-1"
+          key={`${location.lat}-${location.lon}`}
+          src={radarUrl}
           className="absolute inset-0 w-full h-full border-0"
           style={{ filter: "brightness(0.7) saturate(0.8)" }}
         />
@@ -487,11 +490,11 @@ function NewsCard() {
   );
 }
 
-function SettingsModal({ open, onClose, brightness, setBrightness }: { open: boolean; onClose: () => void; brightness: number; setBrightness: (v: number) => void }) {
+function SettingsModal({ open, onClose, brightness, setBrightness, location, setLocation }: { open: boolean; onClose: () => void; brightness: number; setBrightness: (v: number) => void; location: { city: string; state: string; zip: string; lat: number; lon: number }; setLocation: (loc: { city: string; state: string; zip: string; lat: number; lon: number }) => void }) {
   const { toast } = useToast();
   const { data: alarms = [] } = useQuery({ queryKey: ["/api/alarms"] });
   const { data: stocks = [] } = useQuery({ queryKey: ["/api/stocks"] });
-  const [location, setLocation] = useState({ city: "Mooresville", state: "NC", zip: "28117" });
+  const [tempLocation, setTempLocation] = useState(location);
   const [newAlarm, setNewAlarm] = useState({ time: "07:00", label: "", daysOfWeek: [1, 2, 3, 4, 5] });
   const [newStock, setNewStock] = useState({ symbol: "", name: "", shares: 0 });
   const [saving, setSaving] = useState(false);
@@ -639,8 +642,8 @@ function SettingsModal({ open, onClose, brightness, setBrightness }: { open: boo
                 <div className="flex items-center gap-2">
                   <Input
                     id="zip"
-                    value={location.zip}
-                    onChange={(e) => setLocation({ ...location, zip: e.target.value })}
+                    value={tempLocation.zip}
+                    onChange={(e) => setTempLocation({ ...tempLocation, zip: e.target.value })}
                     className="bg-muted/50 w-32"
                     placeholder="28117"
                     data-testid="input-zip"
@@ -648,15 +651,19 @@ function SettingsModal({ open, onClose, brightness, setBrightness }: { open: boo
                   <Button
                     variant="outline"
                     onClick={async () => {
-                      if (location.zip.length === 5) {
+                      if (tempLocation.zip.length === 5) {
                         try {
-                          const res = await fetch(`https://api.zippopotam.us/us/${location.zip}`);
+                          const res = await fetch(`https://api.zippopotam.us/us/${tempLocation.zip}`);
                           if (res.ok) {
                             const data = await res.json();
-                            setLocation({
-                              ...location,
+                            const lat = parseFloat(data.places[0].latitude);
+                            const lon = parseFloat(data.places[0].longitude);
+                            setTempLocation({
+                              ...tempLocation,
                               city: data.places[0]["place name"],
-                              state: data.places[0]["state abbreviation"]
+                              state: data.places[0]["state abbreviation"],
+                              lat,
+                              lon
                             });
                           }
                         } catch (e) {
@@ -664,7 +671,7 @@ function SettingsModal({ open, onClose, brightness, setBrightness }: { open: boo
                         }
                       }
                     }}
-                    disabled={location.zip.length !== 5}
+                    disabled={tempLocation.zip.length !== 5}
                     data-testid="button-lookup-zip"
                   >
                     Lookup
@@ -676,7 +683,7 @@ function SettingsModal({ open, onClose, brightness, setBrightness }: { open: boo
                   <Label htmlFor="city">City</Label>
                   <Input
                     id="city"
-                    value={location.city}
+                    value={tempLocation.city}
                     readOnly
                     className="bg-muted/30"
                     data-testid="input-city"
@@ -686,7 +693,7 @@ function SettingsModal({ open, onClose, brightness, setBrightness }: { open: boo
                   <Label htmlFor="state">State</Label>
                   <Input
                     id="state"
-                    value={location.state}
+                    value={tempLocation.state}
                     readOnly
                     className="bg-muted/30"
                     data-testid="input-state"
@@ -699,8 +706,11 @@ function SettingsModal({ open, onClose, brightness, setBrightness }: { open: boo
                   className={saving ? "bg-green-600 text-white" : "glow-blue-sm"}
                   onClick={async () => {
                     setSaving(true);
-                    await new Promise(r => setTimeout(r, 800));
+                    setLocation(tempLocation);
+                    localStorage.setItem('dashboardLocation', JSON.stringify(tempLocation));
+                    await new Promise(r => setTimeout(r, 500));
                     setSaving(false);
+                    toast({ title: "Location saved", description: `${tempLocation.city}, ${tempLocation.state}` });
                   }}
                   disabled={saving}
                   data-testid="button-save-location"
@@ -1120,6 +1130,13 @@ export default function Dashboard() {
     }
     return 'dark';
   });
+  const [location, setLocation] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('dashboardLocation');
+      if (saved) return JSON.parse(saved);
+    }
+    return { city: "Mooresville", state: "NC", zip: "28117", lat: 35.58, lon: -80.82 };
+  });
   const { activeAlarm, stopAlarm } = useAlarmSystem();
 
   useEffect(() => {
@@ -1134,7 +1151,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-background p-4" style={{ filter: `brightness(${brightness / 100})` }}>
       <Header onSettingsClick={() => setSettingsOpen(true)} brightness={brightness} setBrightness={setBrightness} theme={theme} setTheme={setTheme} />
-      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} brightness={brightness} setBrightness={setBrightness} />
+      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} brightness={brightness} setBrightness={setBrightness} location={location} setLocation={setLocation} />
       <AlarmModal alarm={activeAlarm} onDismiss={stopAlarm} />
       <div className="flex flex-col gap-3">
         {/* Row 1: Time/Calendar | Alarms | Weather | Radar */}
@@ -1149,7 +1166,7 @@ export default function Dashboard() {
             <AlarmsCard />
           </div>
           <div className="col-span-2 h-full overflow-hidden">
-            <RadarCard />
+            <RadarCard location={location} />
           </div>
         </div>
         
