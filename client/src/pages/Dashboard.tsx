@@ -227,75 +227,93 @@ function RadarCard({ location }: { location: { city: string; state: string; lat:
   );
 }
 
-function TrafficCard() {
-  const { data: routes = [] } = useQuery({ queryKey: ["/api/traffic/routes"] });
-  const trafficRoutes = routes as any[];
+function TrafficCard({ location }: { location: { lat: number; lon: number } }) {
+  const { data: trafficData, isLoading } = useQuery({ 
+    queryKey: ["/api/traffic/incidents", location.lat, location.lon],
+    queryFn: async () => {
+      const res = await fetch(`/api/traffic/incidents?lat=${location.lat}&lon=${location.lon}`);
+      if (!res.ok) throw new Error("Failed to fetch traffic");
+      return res.json();
+    },
+    refetchInterval: 5 * 60 * 1000,
+  });
 
-  const getTrafficStatus = (index: number) => {
-    const statuses = ["clear", "moderate", "heavy", "clear", "moderate"];
-    return statuses[index % statuses.length];
-  };
+  const incidents = (trafficData?.incidents || []) as any[];
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "clear": return "text-emerald-500";
+  const getSeverityColor = (severity: string) => {
+    switch (severity) {
+      case "minor": return "text-emerald-500";
       case "moderate": return "text-yellow-500";
-      case "heavy": return "text-red-500";
+      case "major": return "text-red-500";
       default: return "text-muted-foreground";
     }
   };
 
-  const getStatusBg = (status: string) => {
-    switch (status) {
-      case "clear": return "bg-emerald-500/20";
+  const getSeverityBg = (severity: string) => {
+    switch (severity) {
+      case "minor": return "bg-emerald-500/20";
       case "moderate": return "bg-yellow-500/20";
-      case "heavy": return "bg-red-500/20";
+      case "major": return "bg-red-500/20";
       default: return "bg-muted/40";
     }
   };
 
-  const getTravelTime = (index: number) => {
-    const times = [22, 35, 48, 18, 42];
-    return times[index % times.length];
+  const getTypeIcon = (type: string) => {
+    switch (type) {
+      case "Accident": return "Accident";
+      case "Road Works": return "Construction";
+      case "Road Closed": return "Closed";
+      case "Lane Closed": return "Lane Closed";
+      case "Jam": return "Congestion";
+      default: return type;
+    }
   };
 
   return (
     <div className="mat p-4 h-full flex flex-col overflow-hidden" data-testid="card-traffic">
-      <CardHeader icon={Car} title="Traffic" />
+      <CardHeader icon={Car} title="Highway Conditions" />
       <div className="flex-1 flex flex-col min-h-0">
-        <div className="text-xs text-muted-foreground/60 mb-3">Your Commutes</div>
-        <div className="space-y-2 overflow-hidden flex-1">
-          {trafficRoutes.length === 0 ? (
-            <div className="text-sm text-muted-foreground text-center py-4">
-              No routes configured.<br/>Add routes in Settings.
+        <div className="text-xs text-muted-foreground/60 mb-2">30-mile radius</div>
+        <div className="space-y-1.5 overflow-y-auto flex-1 pr-1">
+          {isLoading ? (
+            <div className="text-sm text-muted-foreground text-center py-4">Loading traffic data...</div>
+          ) : incidents.length === 0 ? (
+            <div className="text-center py-4">
+              <div className="text-emerald-500 text-lg font-bold">All Clear</div>
+              <div className="text-xs text-muted-foreground mt-1">No incidents reported nearby</div>
             </div>
           ) : (
-            trafficRoutes.slice(0, 3).map((route: any, idx: number) => {
-              const status = getTrafficStatus(idx);
-              const time = getTravelTime(idx);
-              return (
-                <div key={route.id} className={`rounded-md px-3 py-2.5 ${getStatusBg(status)}`} data-testid={`route-${route.id}`}>
-                  <div className="flex items-center justify-between">
-                    <div className="text-sm font-semibold truncate flex-1">{route.name}</div>
-                    <div className={`text-lg font-bold tabular-nums ${getStatusColor(status)}`}>{time} min</div>
+            incidents.slice(0, 6).map((incident: any) => (
+              <div key={incident.id} className={`rounded-md px-2.5 py-2 ${getSeverityBg(incident.severity)}`} data-testid={`incident-${incident.id}`}>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0 flex-1">
+                    <span className="text-xs font-bold text-primary shrink-0">{incident.highway}</span>
+                    <span className="text-xs truncate">{getTypeIcon(incident.type)}</span>
                   </div>
-                  <div className="text-xs text-muted-foreground mt-1 truncate">
-                    {route.origin} → {route.destination}
-                  </div>
-                  <div className={`text-[10px] mt-1 uppercase tracking-wider font-semibold ${getStatusColor(status)}`}>
-                    {status === "clear" ? "Clear" : status === "moderate" ? "Moderate Traffic" : "Heavy Traffic"}
-                  </div>
+                  {incident.delayMinutes > 0 && (
+                    <span className={`text-xs font-bold tabular-nums shrink-0 ${getSeverityColor(incident.severity)}`}>
+                      +{incident.delayMinutes}min
+                    </span>
+                  )}
                 </div>
-              );
-            })
+                {(incident.from || incident.to) && (
+                  <div className="text-[10px] text-muted-foreground mt-0.5 truncate">
+                    {incident.from}{incident.from && incident.to ? " → " : ""}{incident.to}
+                  </div>
+                )}
+                {incident.lengthMiles > 0 && (
+                  <div className="text-[10px] text-muted-foreground/70">{incident.lengthMiles} mi affected</div>
+                )}
+              </div>
+            ))
           )}
         </div>
-        <div className="mt-3 flex items-center justify-between text-[10px] text-muted-foreground/60">
-          <span>Updated just now</span>
+        <div className="mt-2 flex items-center justify-between text-[10px] text-muted-foreground/60">
+          <span>{trafficData?.updatedAt ? format(new Date(trafficData.updatedAt), "h:mm a") : "—"}</span>
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1">
               <div className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>Clear</span>
+              <span>Minor</span>
             </div>
             <div className="flex items-center gap-1">
               <div className="w-2 h-2 rounded-full bg-yellow-500" />
@@ -303,7 +321,7 @@ function TrafficCard() {
             </div>
             <div className="flex items-center gap-1">
               <div className="w-2 h-2 rounded-full bg-red-500" />
-              <span>Heavy</span>
+              <span>Major</span>
             </div>
           </div>
         </div>
@@ -1010,7 +1028,7 @@ export default function Dashboard() {
             <WeatherCard />
           </div>
           <div className="col-span-1 h-full overflow-hidden">
-            <TrafficCard />
+            <TrafficCard location={location} />
           </div>
           <div className="col-span-2 h-full overflow-hidden">
             <RadarCard location={location} />

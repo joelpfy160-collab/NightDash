@@ -112,6 +112,97 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
+  // Traffic Incidents from TomTom (30-mile radius highway conditions)
+  app.get("/api/traffic/incidents", async (req, res) => {
+    try {
+      const lat = parseFloat(req.query.lat as string) || 35.58;
+      const lon = parseFloat(req.query.lon as string) || -80.82;
+      const radiusMiles = 30;
+      const radiusMeters = radiusMiles * 1609.34;
+      
+      const apiKey = process.env.TOMTOM_API_KEY;
+      if (!apiKey) {
+        return res.status(500).json({ message: "TomTom API key not configured" });
+      }
+
+      // TomTom Traffic Incidents API - get incidents in bounding box
+      const latOffset = radiusMiles / 69; // ~69 miles per degree latitude
+      const lonOffset = radiusMiles / (69 * Math.cos(lat * Math.PI / 180));
+      
+      const bbox = `${lon - lonOffset},${lat - latOffset},${lon + lonOffset},${lat + latOffset}`;
+      
+      const url = `https://api.tomtom.com/traffic/services/5/incidentDetails?key=${apiKey}&bbox=${bbox}&fields={incidents{type,geometry{type,coordinates},properties{iconCategory,magnitudeOfDelay,events{description,code},startTime,endTime,from,to,length,delay,roadNumbers,timeValidity}}}`;
+      
+      const response = await fetch(url);
+      if (!response.ok) {
+        console.error("TomTom API error:", response.status, await response.text());
+        return res.status(502).json({ message: "Failed to fetch traffic data" });
+      }
+      
+      const data = await response.json();
+      
+      // Transform TomTom data to our format
+      const incidents = (data.incidents || []).slice(0, 10).map((incident: any) => {
+        const props = incident.properties || {};
+        const events = props.events || [];
+        const description = events[0]?.description || "Traffic incident";
+        const roadNumbers = props.roadNumbers || [];
+        const highway = roadNumbers.length > 0 ? roadNumbers[0] : "Local Road";
+        
+        // Magnitude: 0=unknown, 1=minor, 2=moderate, 3=major, 4=undefined
+        const magnitude = props.magnitudeOfDelay || 0;
+        let severity = "minor";
+        if (magnitude >= 3) severity = "major";
+        else if (magnitude >= 2) severity = "moderate";
+        
+        // Icon categories for incident types
+        const iconMap: Record<number, string> = {
+          0: "Unknown",
+          1: "Accident",
+          2: "Fog",
+          3: "Dangerous Conditions",
+          4: "Rain",
+          5: "Ice",
+          6: "Jam",
+          7: "Lane Closed",
+          8: "Road Closed",
+          9: "Road Works",
+          10: "Wind",
+          11: "Flooding",
+          14: "Broken Down Vehicle"
+        };
+        
+        const type = iconMap[props.iconCategory] || "Incident";
+        const delayMinutes = props.delay ? Math.round(props.delay / 60) : 0;
+        const lengthMiles = props.length ? (props.length / 1609.34).toFixed(1) : "0";
+        
+        return {
+          id: incident.id || Math.random().toString(36).substr(2, 9),
+          type,
+          description,
+          highway,
+          from: props.from || "",
+          to: props.to || "",
+          severity,
+          delayMinutes,
+          lengthMiles: parseFloat(lengthMiles),
+          startTime: props.startTime,
+          endTime: props.endTime
+        };
+      });
+      
+      res.json({
+        incidents,
+        location: { lat, lon },
+        radius: radiusMiles,
+        updatedAt: new Date().toISOString()
+      });
+    } catch (err) {
+      console.error("Traffic incidents error:", err);
+      res.status(500).json({ message: "Failed to fetch traffic incidents" });
+    }
+  });
+
   // Stocks
   app.get(api.stocks.list.path, async (req, res) => {
     const stocks = await storage.getStocks();
