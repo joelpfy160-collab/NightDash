@@ -582,24 +582,24 @@ function NewsCard({ categories }: { categories: string[] }) {
 
   return (
     <div className="mat p-3" data-testid="card-news">
-      <div className="flex items-center gap-2 mb-3">
+      <div className="flex items-center gap-2 mb-2">
         <Newspaper className="h-3.5 w-3.5 text-orange-500" />
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Headlines</span>
         <span className="ml-auto text-[10px] text-muted-foreground/60">
           {isLoading ? "Loading..." : "Live"}
         </span>
       </div>
-      <div className="grid grid-cols-4 gap-3">
+      <div className="space-y-2">
         {headlines.map((n: any, i: number) => (
           <a 
             key={i} 
             href={n.url} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="space-y-1 hover:opacity-80 transition-opacity" 
+            className="block hover:opacity-80 transition-opacity" 
             data-testid={`news-${i}`}
           >
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 mb-0.5">
               <span className={`text-[9px] px-1.5 py-0.5 rounded font-medium ${categoryColors[n.category] || 'bg-muted text-muted-foreground'}`}>
                 {n.category}
               </span>
@@ -607,7 +607,7 @@ function NewsCard({ categories }: { categories: string[] }) {
                 {n.publishedAt ? getTimeAgo(n.publishedAt) : n.source}
               </span>
             </div>
-            <div className="text-xs leading-tight line-clamp-2">{n.title}</div>
+            <div className="text-xs leading-tight">{n.title}</div>
           </a>
         ))}
       </div>
@@ -1156,19 +1156,17 @@ export default function Dashboard() {
           </div>
         </div>
         
-        {/* Row 2: 10-Day Forecast | Markets */}
-        <div className="grid grid-cols-6 gap-3 mt-1" style={{ height: "18rem" }}>
-          <div className="col-span-3 h-full overflow-hidden">
+        {/* Row 2: Headlines | 10-Day Forecast | Markets */}
+        <div className="grid grid-cols-6 gap-3 mt-1">
+          <div className="col-span-2">
+            <NewsCard categories={newsCategories} />
+          </div>
+          <div className="col-span-2" style={{ height: "18rem" }}>
             <ForecastCard />
           </div>
-          <div className="col-span-3 h-full overflow-hidden">
+          <div className="col-span-2" style={{ height: "18rem" }}>
             <MarketsCard />
           </div>
-        </div>
-        
-        {/* Row 3: News Headlines - flows down the page */}
-        <div className="mt-1">
-          <NewsCard categories={newsCategories} />
         </div>
       </div>
     </div>
