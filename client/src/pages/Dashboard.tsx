@@ -987,7 +987,7 @@ function Header({ onSettingsClick, brightness, setBrightness, theme, setTheme }:
           max="100"
           value={brightness}
           onChange={(e) => setBrightness(Number(e.target.value))}
-          className="w-72 h-2 accent-primary cursor-pointer"
+          className="w-[27rem] h-2 accent-primary cursor-pointer"
           data-testid="slider-brightness-header"
         />
         <span className="text-xs text-muted-foreground ml-2 tabular-nums w-10">{brightness}%</span>
