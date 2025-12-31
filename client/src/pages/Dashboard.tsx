@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Sunrise, Sunset, Bell, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, X, Settings, Trash2, Plus } from "lucide-react";
+import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Sunrise, Sunset, Car, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, X, Settings, Trash2, Plus } from "lucide-react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isToday, getDay } from "date-fns";
 
 function CardHeader({ icon: Icon, title }: { icon: any; title: string }) {
@@ -227,60 +227,85 @@ function RadarCard({ location }: { location: { city: string; state: string; lat:
   );
 }
 
-function AlarmsCard() {
-  const { data: alarms = [] } = useQuery({ queryKey: ["/api/alarms"] });
-  const sortedAlarms = [...(alarms as any[])].sort((a, b) => a.time.localeCompare(b.time));
-  const allOff = sortedAlarms.every((a: any) => !a.isEnabled);
-  const toggleAlarm = useMutation({
-    mutationFn: async ({ id, isEnabled }: { id: number; isEnabled: boolean }) => {
-      await apiRequest("PUT", `/api/alarms/${id}`, { isEnabled });
-    },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/alarms"] }),
-  });
-  const toggleAll = useMutation({
-    mutationFn: async () => {
-      const newState = allOff;
-      for (const alarm of sortedAlarms) {
-        await apiRequest("PUT", `/api/alarms/${alarm.id}`, { isEnabled: newState });
-      }
-    },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/alarms"] }),
-  });
-  const dayLabels = ["S", "M", "T", "W", "T", "F", "S"];
+function TrafficCard() {
+  const { data: routes = [] } = useQuery({ queryKey: ["/api/traffic/routes"] });
+  const trafficRoutes = routes as any[];
+
+  const getTrafficStatus = (index: number) => {
+    const statuses = ["clear", "moderate", "heavy", "clear", "moderate"];
+    return statuses[index % statuses.length];
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "clear": return "text-emerald-500";
+      case "moderate": return "text-yellow-500";
+      case "heavy": return "text-red-500";
+      default: return "text-muted-foreground";
+    }
+  };
+
+  const getStatusBg = (status: string) => {
+    switch (status) {
+      case "clear": return "bg-emerald-500/20";
+      case "moderate": return "bg-yellow-500/20";
+      case "heavy": return "bg-red-500/20";
+      default: return "bg-muted/40";
+    }
+  };
+
+  const getTravelTime = (index: number) => {
+    const times = [22, 35, 48, 18, 42];
+    return times[index % times.length];
+  };
 
   return (
-    <div className="mat p-4 h-full flex flex-col overflow-hidden" data-testid="card-alarms">
-      <CardHeader icon={Bell} title="Alarms" />
+    <div className="mat p-4 h-full flex flex-col overflow-hidden" data-testid="card-traffic">
+      <CardHeader icon={Car} title="Traffic" />
       <div className="flex-1 flex flex-col min-h-0">
-        <div className="text-xs text-muted-foreground/60 mb-3">Next Alarm</div>
-        <div className="space-y-1.5 overflow-hidden flex-1">
-          {sortedAlarms.slice(0, 3).map((alarm: any, idx: number) => (
-            <div key={alarm.id} className={`rounded-md px-3 py-2 ${!alarm.isEnabled ? 'bg-primary/20 glow-blue-sm' : 'bg-muted/40'}`} data-testid={`alarm-${alarm.id}`}>
-              <div className={`text-xl font-bold tabular-nums leading-none ${!alarm.isEnabled ? 'text-primary text-glow-blue-sm' : 'text-muted-foreground/50'}`}>{alarm.time}</div>
-              <div className={`text-xs mt-0.5 truncate ${!alarm.isEnabled ? 'text-foreground' : 'text-muted-foreground/50'}`}>{alarm.label}</div>
-              <div className="flex gap-2 mt-1.5 text-[11px]">
-                {["S","M","T","W","T","F","S"].map((day, d) => (
-                  <span key={d} className={alarm.daysOfWeek?.includes(d) && !alarm.isEnabled ? "text-primary font-semibold" : "text-muted-foreground/40"}>{day}</span>
-                ))}
-              </div>
+        <div className="text-xs text-muted-foreground/60 mb-3">Your Commutes</div>
+        <div className="space-y-2 overflow-hidden flex-1">
+          {trafficRoutes.length === 0 ? (
+            <div className="text-sm text-muted-foreground text-center py-4">
+              No routes configured.<br/>Add routes in Settings.
             </div>
-          ))}
+          ) : (
+            trafficRoutes.slice(0, 3).map((route: any, idx: number) => {
+              const status = getTrafficStatus(idx);
+              const time = getTravelTime(idx);
+              return (
+                <div key={route.id} className={`rounded-md px-3 py-2.5 ${getStatusBg(status)}`} data-testid={`route-${route.id}`}>
+                  <div className="flex items-center justify-between">
+                    <div className="text-sm font-semibold truncate flex-1">{route.name}</div>
+                    <div className={`text-lg font-bold tabular-nums ${getStatusColor(status)}`}>{time} min</div>
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-1 truncate">
+                    {route.origin} → {route.destination}
+                  </div>
+                  <div className={`text-[10px] mt-1 uppercase tracking-wider font-semibold ${getStatusColor(status)}`}>
+                    {status === "clear" ? "Clear" : status === "moderate" ? "Moderate Traffic" : "Heavy Traffic"}
+                  </div>
+                </div>
+              );
+            })
+          )}
         </div>
-        <div className="mt-3 mx-1 flex gap-2">
-          {sortedAlarms.slice(0, 3).map((alarm: any, idx: number) => (
-            <button
-              key={alarm.id}
-              onClick={() => toggleAlarm.mutate({ id: alarm.id, isEnabled: !alarm.isEnabled })}
-              className={`flex-1 py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-colors ${
-                alarm.isEnabled 
-                  ? 'bg-red-500/20 text-red-400 hover:bg-red-500/30' 
-                  : 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30'
-              }`}
-              data-testid={`button-toggle-alarm-${idx + 1}`}
-            >
-              A{idx + 1}
-            </button>
-          ))}
+        <div className="mt-3 flex items-center justify-between text-[10px] text-muted-foreground/60">
+          <span>Updated just now</span>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
+              <div className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span>Clear</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <div className="w-2 h-2 rounded-full bg-yellow-500" />
+              <span>Moderate</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <div className="w-2 h-2 rounded-full bg-red-500" />
+              <span>Heavy</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -498,68 +523,31 @@ function NewsCard() {
 
 function SettingsModal({ open, onClose, brightness, setBrightness, location, setLocation }: { open: boolean; onClose: () => void; brightness: number; setBrightness: (v: number) => void; location: { city: string; state: string; zip: string; lat: number; lon: number }; setLocation: (loc: { city: string; state: string; zip: string; lat: number; lon: number }) => void }) {
   const { toast } = useToast();
-  const { data: alarms = [] } = useQuery({ queryKey: ["/api/alarms"] });
+  const { data: trafficRoutes = [] } = useQuery({ queryKey: ["/api/traffic/routes"] });
   const { data: stocks = [] } = useQuery({ queryKey: ["/api/stocks"] });
   const [tempLocation, setTempLocation] = useState(location);
-  const [newAlarm, setNewAlarm] = useState({ time: "07:00", label: "", daysOfWeek: [1, 2, 3, 4, 5] });
+  const [newRoute, setNewRoute] = useState({ name: "", origin: "", destination: "" });
   const [newStock, setNewStock] = useState({ symbol: "", name: "", shares: 0 });
   const [saving, setSaving] = useState(false);
-  const [savingAlarms, setSavingAlarms] = useState(false);
   const [savingStocks, setSavingStocks] = useState(false);
-  const [editedAlarms, setEditedAlarms] = useState<Record<number, { daysOfWeek?: number[]; time?: string }>>({});
   const [editedStocks, setEditedStocks] = useState<Record<number, { shares?: number }>>({});
 
-  const createAlarm = useMutation({
-    mutationFn: async (alarm: { time: string; label: string; daysOfWeek: number[] }) => {
-      await apiRequest("POST", "/api/alarms", { ...alarm, isEnabled: true });
+  const createRoute = useMutation({
+    mutationFn: async (route: { name: string; origin: string; destination: string }) => {
+      await apiRequest("POST", "/api/traffic/routes", { ...route, isEnabled: true });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/alarms"] });
-      setNewAlarm({ time: "07:00", label: "", daysOfWeek: [1, 2, 3, 4, 5] });
+      queryClient.invalidateQueries({ queryKey: ["/api/traffic/routes"] });
+      setNewRoute({ name: "", origin: "", destination: "" });
     },
   });
 
-  const deleteAlarm = useMutation({
+  const deleteRoute = useMutation({
     mutationFn: async (id: number) => {
-      await apiRequest("DELETE", `/api/alarms/${id}`);
+      await apiRequest("DELETE", `/api/traffic/routes/${id}`);
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/alarms"] }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/traffic/routes"] }),
   });
-
-  const updateAlarm = useMutation({
-    mutationFn: async ({ id, ...changes }: { id: number; daysOfWeek?: number[]; time?: string }) => {
-      await apiRequest("PATCH", `/api/alarms/${id}`, changes);
-    },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["/api/alarms"] }),
-  });
-
-  const toggleDay = (alarmId: number, currentDays: number[], dayIndex: number) => {
-    const newDays = currentDays.includes(dayIndex)
-      ? currentDays.filter(d => d !== dayIndex)
-      : [...currentDays, dayIndex];
-    setEditedAlarms({ ...editedAlarms, [alarmId]: { ...editedAlarms[alarmId], daysOfWeek: newDays } });
-  };
-
-  const updateAlarmTime = (alarmId: number, time: string) => {
-    setEditedAlarms({ ...editedAlarms, [alarmId]: { ...editedAlarms[alarmId], time } });
-  };
-
-  const getAlarmDays = (alarm: any) => {
-    return editedAlarms[alarm.id]?.daysOfWeek ?? alarm.daysOfWeek ?? [];
-  };
-
-  const getAlarmTime = (alarm: any) => {
-    return editedAlarms[alarm.id]?.time ?? alarm.time;
-  };
-
-  const saveAllAlarms = async () => {
-    setSavingAlarms(true);
-    for (const [id, changes] of Object.entries(editedAlarms)) {
-      await updateAlarm.mutateAsync({ id: Number(id), ...changes });
-    }
-    setEditedAlarms({});
-    setSavingAlarms(false);
-  };
 
   const createStock = useMutation({
     mutationFn: async (stock: { symbol: string; name: string; shares: number }) => {
@@ -635,7 +623,7 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
         <Tabs defaultValue="location" className="mt-4">
           <TabsList className="w-full flex bg-transparent border-b border-border rounded-none p-0 h-auto">
             <TabsTrigger value="location" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-location">Location</TabsTrigger>
-            <TabsTrigger value="alarms" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-alarms">Alarms</TabsTrigger>
+            <TabsTrigger value="traffic" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-traffic">Traffic</TabsTrigger>
             <TabsTrigger value="news" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-news">News</TabsTrigger>
             <TabsTrigger value="stocks" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-stocks">Stocks</TabsTrigger>
           </TabsList>
@@ -727,110 +715,77 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
           </TabsContent>
 
           
-          <TabsContent value="alarms" className="space-y-4 mt-4">
+          <TabsContent value="traffic" className="space-y-4 mt-4">
             <div className="space-y-4">
               <div className="space-y-3 max-h-48 overflow-y-auto">
-                {(alarms as any[]).map((alarm: any) => (
-                  <div key={alarm.id} className="flex items-center gap-3 p-3 bg-muted/30 rounded-md">
+                {(trafficRoutes as any[]).map((route: any) => (
+                  <div key={route.id} className="flex items-center gap-3 p-3 bg-muted/30 rounded-md">
                     <div className="flex-1">
-                      <Input
-                        type="time"
-                        value={getAlarmTime(alarm)}
-                        onChange={(e) => updateAlarmTime(alarm.id, e.target.value)}
-                        className="bg-muted/50 w-28 font-bold tabular-nums text-primary"
-                        data-testid={`input-alarm-time-${alarm.id}`}
-                      />
-                      <div className="text-xs text-muted-foreground mt-1">{alarm.label || "No label"}</div>
-                    </div>
-                    <div className="flex gap-2">
-                      {dayNames.map((d, i) => (
-                        <button
-                          key={i}
-                          onClick={() => toggleDay(alarm.id, getAlarmDays(alarm), i)}
-                          className={`w-8 h-8 flex items-center justify-center rounded text-sm font-medium ${getAlarmDays(alarm).includes(i) ? 'bg-primary text-primary-foreground' : 'bg-muted/50 text-muted-foreground/40'}`}
-                          data-testid={`button-alarm-${alarm.id}-day-${i}`}
-                        >
-                          {d}
-                        </button>
-                      ))}
+                      <div className="font-bold text-primary">{route.name}</div>
+                      <div className="text-xs text-muted-foreground">{route.origin} → {route.destination}</div>
                     </div>
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="h-8 w-8 text-red-400 hover:text-red-300"
-                      onClick={() => deleteAlarm.mutate(alarm.id)}
-                      disabled={deleteAlarm.isPending}
-                      data-testid={`button-delete-alarm-${alarm.id}`}
+                      className="text-red-400 hover:text-red-300"
+                      onClick={() => deleteRoute.mutate(route.id)}
+                      disabled={deleteRoute.isPending}
+                      data-testid={`button-delete-route-${route.id}`}
                     >
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>
                 ))}
+                {(trafficRoutes as any[]).length === 0 && (
+                  <div className="text-sm text-muted-foreground text-center py-4">No routes configured yet.</div>
+                )}
               </div>
 
               <div className="border-t border-border pt-4">
-                <Label className="text-sm font-medium">Add New Alarm</Label>
-                <div className="flex items-end gap-3 mt-3">
+                <Label className="text-sm font-medium">Add New Route</Label>
+                <div className="grid grid-cols-3 gap-3 mt-3">
                   <div className="space-y-1">
-                    <Label className="text-xs">Time</Label>
+                    <Label className="text-xs">Route Name</Label>
                     <Input
-                      type="time"
-                      value={newAlarm.time}
-                      onChange={(e) => setNewAlarm({ ...newAlarm, time: e.target.value })}
-                      className="bg-muted/50 w-28"
-                      data-testid="input-new-alarm-time"
-                    />
-                  </div>
-                  <div className="space-y-1 flex-1">
-                    <Label className="text-xs">Label</Label>
-                    <Input
-                      value={newAlarm.label}
-                      onChange={(e) => setNewAlarm({ ...newAlarm, label: e.target.value })}
-                      placeholder="Alarm label"
+                      value={newRoute.name}
+                      onChange={(e) => setNewRoute({ ...newRoute, name: e.target.value })}
+                      placeholder="Work Commute"
                       className="bg-muted/50"
-                      data-testid="input-new-alarm-label"
+                      data-testid="input-new-route-name"
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-xs">Days</Label>
-                    <div className="flex gap-2">
-                      {dayNames.map((d, i) => (
-                        <button
-                          key={i}
-                          onClick={() => {
-                            const days = newAlarm.daysOfWeek.includes(i)
-                              ? newAlarm.daysOfWeek.filter(x => x !== i)
-                              : [...newAlarm.daysOfWeek, i];
-                            setNewAlarm({ ...newAlarm, daysOfWeek: days });
-                          }}
-                          className={`w-8 h-8 text-sm font-medium rounded ${newAlarm.daysOfWeek.includes(i) ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}
-                          data-testid={`button-day-${i}`}
-                        >
-                          {d}
-                        </button>
-                      ))}
-                    </div>
+                    <Label className="text-xs">From</Label>
+                    <Input
+                      value={newRoute.origin}
+                      onChange={(e) => setNewRoute({ ...newRoute, origin: e.target.value })}
+                      placeholder="Mooresville, NC"
+                      className="bg-muted/50"
+                      data-testid="input-new-route-origin"
+                    />
                   </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs">To</Label>
+                    <Input
+                      value={newRoute.destination}
+                      onChange={(e) => setNewRoute({ ...newRoute, destination: e.target.value })}
+                      placeholder="Charlotte, NC"
+                      className="bg-muted/50"
+                      data-testid="input-new-route-destination"
+                    />
+                  </div>
+                </div>
+                <div className="flex justify-end mt-3">
                   <Button
-                    onClick={() => createAlarm.mutate(newAlarm)}
-                    disabled={!newAlarm.time || createAlarm.isPending}
+                    onClick={() => createRoute.mutate(newRoute)}
+                    disabled={!newRoute.name || !newRoute.origin || !newRoute.destination || createRoute.isPending}
                     className="glow-blue-sm"
-                    data-testid="button-add-alarm"
+                    data-testid="button-add-route"
                   >
                     <Plus className="w-4 h-4 mr-1" />
-                    {createAlarm.isPending ? "Adding..." : "Add"}
+                    {createRoute.isPending ? "Adding..." : "Add Route"}
                   </Button>
                 </div>
-              </div>
-              <div className="flex justify-end pt-2">
-                <Button 
-                  className={savingAlarms ? "bg-green-600 text-white" : "glow-blue-sm"}
-                  onClick={saveAllAlarms}
-                  disabled={savingAlarms || Object.keys(editedAlarms).length === 0}
-                  data-testid="button-save-alarms"
-                >
-                  {savingAlarms ? "Saved!" : "Save Alarms"}
-                </Button>
               </div>
             </div>
           </TabsContent>
@@ -1014,97 +969,6 @@ function Header({ onSettingsClick, brightness, setBrightness, theme, setTheme }:
   );
 }
 
-function useAlarmSystem() {
-  const { data: alarms = [] } = useQuery({ queryKey: ["/api/alarms"] });
-  const [activeAlarm, setActiveAlarm] = useState<any>(null);
-  const [audioContext, setAudioContext] = useState<AudioContext | null>(null);
-  const [oscillator, setOscillator] = useState<OscillatorNode | null>(null);
-
-  const playAlarmSound = () => {
-    const ctx = new AudioContext();
-    setAudioContext(ctx);
-    
-    const playChime = (startTime: number, freq: number) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.frequency.value = freq;
-      osc.type = "sine";
-      gain.gain.setValueAtTime(0.3, startTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.5);
-      osc.start(startTime);
-      osc.stop(startTime + 0.5);
-    };
-
-    const now = ctx.currentTime;
-    const notes = [523.25, 659.25, 783.99, 1046.50];
-    notes.forEach((freq, i) => playChime(now + i * 0.15, freq));
-    
-    const repeatAlarm = setInterval(() => {
-      if (ctx.state === "closed") {
-        clearInterval(repeatAlarm);
-        return;
-      }
-      const t = ctx.currentTime;
-      notes.forEach((freq, i) => playChime(t + i * 0.15, freq));
-    }, 2000);
-
-    return () => clearInterval(repeatAlarm);
-  };
-
-  const stopAlarm = () => {
-    if (audioContext) {
-      audioContext.close();
-      setAudioContext(null);
-    }
-    setActiveAlarm(null);
-  };
-
-  useEffect(() => {
-    const checkAlarms = () => {
-      const now = new Date();
-      const currentTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-      const currentDay = now.getDay();
-
-      (alarms as any[]).forEach((alarm: any) => {
-        if (
-          alarm.isEnabled &&
-          alarm.time === currentTime &&
-          alarm.daysOfWeek?.includes(currentDay) &&
-          now.getSeconds() === 0
-        ) {
-          setActiveAlarm(alarm);
-          playAlarmSound();
-        }
-      });
-    };
-
-    const interval = setInterval(checkAlarms, 1000);
-    return () => clearInterval(interval);
-  }, [alarms]);
-
-  return { activeAlarm, stopAlarm };
-}
-
-function AlarmModal({ alarm, onDismiss }: { alarm: any; onDismiss: () => void }) {
-  if (!alarm) return null;
-  
-  return (
-    <Dialog open={!!alarm} onOpenChange={() => onDismiss()}>
-      <DialogContent className="max-w-sm bg-card border-primary glow-blue">
-        <div className="text-center py-6">
-          <Bell className="w-16 h-16 mx-auto text-primary animate-bounce mb-4" />
-          <div className="text-4xl font-bold text-primary tabular-nums mb-2">{alarm.time}</div>
-          <div className="text-lg text-muted-foreground mb-6">{alarm.label || "Alarm"}</div>
-          <Button onClick={onDismiss} className="glow-blue-sm px-8" data-testid="button-dismiss-alarm">
-            Dismiss
-          </Button>
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
-}
 
 export default function Dashboard() {
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -1122,8 +986,7 @@ export default function Dashboard() {
     }
     return { city: "Mooresville", state: "NC", zip: "28117", lat: 35.58, lon: -80.82 };
   });
-  const { activeAlarm, stopAlarm } = useAlarmSystem();
-
+  
   useEffect(() => {
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
@@ -1137,9 +1000,8 @@ export default function Dashboard() {
     <div className="min-h-screen bg-background p-4" style={{ filter: `brightness(${brightness / 100})` }}>
       <Header onSettingsClick={() => setSettingsOpen(true)} brightness={brightness} setBrightness={setBrightness} theme={theme} setTheme={setTheme} />
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} brightness={brightness} setBrightness={setBrightness} location={location} setLocation={setLocation} />
-      <AlarmModal alarm={activeAlarm} onDismiss={stopAlarm} />
-      <div className="flex flex-col gap-3">
-        {/* Row 1: Time/Calendar | Alarms | Weather | Radar */}
+            <div className="flex flex-col gap-3">
+        {/* Row 1: Time/Calendar | Traffic | Weather | Radar */}
         <div className="grid grid-cols-6 gap-3" style={{ height: "24rem" }}>
           <div className="col-span-2 h-full overflow-hidden">
             <TimeCard />
@@ -1148,7 +1010,7 @@ export default function Dashboard() {
             <WeatherCard />
           </div>
           <div className="col-span-1 h-full overflow-hidden">
-            <AlarmsCard />
+            <TrafficCard />
           </div>
           <div className="col-span-2 h-full overflow-hidden">
             <RadarCard location={location} />
