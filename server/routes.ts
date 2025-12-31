@@ -5,11 +5,10 @@ import { api } from "@shared/routes";
 import { z } from "zod";
 
 async function seedDatabase() {
-  const existingAlarms = await storage.getAlarms();
-  if (existingAlarms.length === 0) {
-    await storage.createAlarm({ time: "06:30", label: "Wake Up", isEnabled: true, daysOfWeek: [1, 2, 3, 4, 5] });
-    await storage.createAlarm({ time: "08:00", label: "Gym", isEnabled: true, daysOfWeek: [1, 3, 5] });
-    await storage.createAlarm({ time: "09:00", label: "Standup", isEnabled: true, daysOfWeek: [1, 2, 3, 4, 5] });
+  const existingRoutes = await storage.getTrafficRoutes();
+  if (existingRoutes.length === 0) {
+    await storage.createTrafficRoute({ name: "Work Commute", origin: "Mooresville, NC", destination: "Charlotte, NC", isEnabled: true });
+    await storage.createTrafficRoute({ name: "Downtown", origin: "Mooresville, NC", destination: "Uptown Charlotte, NC", isEnabled: true });
   }
 
   const existingStocks = await storage.getStocks();
@@ -68,17 +67,17 @@ export async function registerRoutes(
 ): Promise<Server> {
   seedDatabase().catch(console.error);
 
-  // Alarms
-  app.get(api.alarms.list.path, async (req, res) => {
-    const alarms = await storage.getAlarms();
-    res.json(alarms);
+  // Traffic Routes
+  app.get(api.traffic.list.path, async (req, res) => {
+    const routes = await storage.getTrafficRoutes();
+    res.json(routes);
   });
 
-  app.post(api.alarms.create.path, async (req, res) => {
+  app.post(api.traffic.create.path, async (req, res) => {
     try {
-      const input = api.alarms.create.input.parse(req.body);
-      const alarm = await storage.createAlarm(input);
-      res.status(201).json(alarm);
+      const input = api.traffic.create.input.parse(req.body);
+      const route = await storage.createTrafficRoute(input);
+      res.status(201).json(route);
     } catch (err) {
       if (err instanceof z.ZodError) {
         res.status(400).json({ message: err.errors[0].message });
@@ -88,28 +87,28 @@ export async function registerRoutes(
     }
   });
 
-  app.put(api.alarms.update.path, async (req, res) => {
+  app.put(api.traffic.update.path, async (req, res) => {
     const id = parseInt(req.params.id);
-    const input = api.alarms.update.input.parse(req.body);
-    const alarm = await storage.updateAlarm(id, input);
-    if (!alarm) return res.status(404).json({ message: "Alarm not found" });
-    res.json(alarm);
+    const input = api.traffic.update.input.parse(req.body);
+    const route = await storage.updateTrafficRoute(id, input);
+    if (!route) return res.status(404).json({ message: "Route not found" });
+    res.json(route);
   });
 
-  app.patch("/api/alarms/:id", async (req, res) => {
+  app.patch("/api/traffic/routes/:id", async (req, res) => {
     const id = parseInt(req.params.id);
     const updates = req.body;
     if (Object.keys(updates).length === 0) {
       return res.status(400).json({ message: "No fields to update" });
     }
-    const alarm = await storage.updateAlarm(id, updates);
-    if (!alarm) return res.status(404).json({ message: "Alarm not found" });
-    res.json(alarm);
+    const route = await storage.updateTrafficRoute(id, updates);
+    if (!route) return res.status(404).json({ message: "Route not found" });
+    res.json(route);
   });
 
-  app.delete(api.alarms.delete.path, async (req, res) => {
+  app.delete(api.traffic.delete.path, async (req, res) => {
     const id = parseInt(req.params.id);
-    await storage.deleteAlarm(id);
+    await storage.deleteTrafficRoute(id);
     res.status(204).send();
   });
 

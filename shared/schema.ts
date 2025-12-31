@@ -2,12 +2,12 @@ import { pgTable, text, serial, boolean, timestamp, jsonb, integer } from "drizz
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const alarms = pgTable("alarms", {
+export const trafficRoutes = pgTable("traffic_routes", {
   id: serial("id").primaryKey(),
-  time: text("time").notNull(),
-  label: text("label"),
+  name: text("name").notNull(),
+  origin: text("origin").notNull(),
+  destination: text("destination").notNull(),
   isEnabled: boolean("is_enabled").default(true),
-  daysOfWeek: jsonb("days_of_week").$type<number[]>().default([]),
 });
 
 export const newsBookmarks = pgTable("news_bookmarks", {
@@ -33,13 +33,13 @@ export const calendarEvents = pgTable("calendar_events", {
   description: text("description"),
 });
 
-export const insertAlarmSchema = createInsertSchema(alarms).omit({ id: true });
+export const insertTrafficRouteSchema = createInsertSchema(trafficRoutes).omit({ id: true });
 export const insertNewsBookmarkSchema = createInsertSchema(newsBookmarks).omit({ id: true, savedAt: true });
 export const insertStockSchema = createInsertSchema(stockWatchlist).omit({ id: true });
 export const insertCalendarEventSchema = createInsertSchema(calendarEvents).omit({ id: true });
 
-export type Alarm = typeof alarms.$inferSelect;
-export type InsertAlarm = z.infer<typeof insertAlarmSchema>;
+export type TrafficRoute = typeof trafficRoutes.$inferSelect;
+export type InsertTrafficRoute = z.infer<typeof insertTrafficRouteSchema>;
 export type NewsBookmark = typeof newsBookmarks.$inferSelect;
 export type InsertNewsBookmark = z.infer<typeof insertNewsBookmarkSchema>;
 export type StockWatchlistItem = typeof stockWatchlist.$inferSelect;

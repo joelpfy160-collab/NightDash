@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertAlarmSchema, insertNewsBookmarkSchema, insertStockSchema, insertCalendarEventSchema
+import { insertTrafficRouteSchema, insertNewsBookmarkSchema, insertStockSchema, insertCalendarEventSchema
 } from './schema';
 
 export const errorSchemas = {
@@ -13,27 +13,27 @@ export const errorSchemas = {
 };
 
 export const api = {
-  alarms: {
+  traffic: {
     list: {
       method: 'GET' as const,
-      path: '/api/alarms',
+      path: '/api/traffic/routes',
       responses: { 200: z.array(z.any()) },
     },
     create: {
       method: 'POST' as const,
-      path: '/api/alarms',
-      input: insertAlarmSchema,
+      path: '/api/traffic/routes',
+      input: insertTrafficRouteSchema,
       responses: { 201: z.any(), 400: errorSchemas.validation },
     },
     update: {
       method: 'PUT' as const,
-      path: '/api/alarms/:id',
-      input: insertAlarmSchema.partial(),
+      path: '/api/traffic/routes/:id',
+      input: insertTrafficRouteSchema.partial(),
       responses: { 200: z.any(), 404: errorSchemas.notFound },
     },
     delete: {
       method: 'DELETE' as const,
-      path: '/api/alarms/:id',
+      path: '/api/traffic/routes/:id',
       responses: { 204: z.void() },
     },
   },

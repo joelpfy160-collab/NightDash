@@ -1,15 +1,15 @@
 import { db } from "./db";
-import { alarms, stockWatchlist, calendarEvents, newsBookmarks,
-  type Alarm, type InsertAlarm, type StockWatchlistItem, type InsertStock,
+import { trafficRoutes, stockWatchlist, calendarEvents, newsBookmarks,
+  type TrafficRoute, type InsertTrafficRoute, type StockWatchlistItem, type InsertStock,
   type CalendarEvent, type InsertCalendarEvent, type NewsBookmark, type InsertNewsBookmark
 } from "@shared/schema";
 import { eq } from "drizzle-orm";
 
 export interface IStorage {
-  getAlarms(): Promise<Alarm[]>;
-  createAlarm(alarm: InsertAlarm): Promise<Alarm>;
-  updateAlarm(id: number, alarm: Partial<InsertAlarm>): Promise<Alarm | undefined>;
-  deleteAlarm(id: number): Promise<void>;
+  getTrafficRoutes(): Promise<TrafficRoute[]>;
+  createTrafficRoute(route: InsertTrafficRoute): Promise<TrafficRoute>;
+  updateTrafficRoute(id: number, route: Partial<InsertTrafficRoute>): Promise<TrafficRoute | undefined>;
+  deleteTrafficRoute(id: number): Promise<void>;
 
   getStocks(): Promise<StockWatchlistItem[]>;
   createStock(stock: InsertStock): Promise<StockWatchlistItem>;
@@ -26,22 +26,22 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
-  async getAlarms(): Promise<Alarm[]> {
-    return await db.select().from(alarms);
+  async getTrafficRoutes(): Promise<TrafficRoute[]> {
+    return await db.select().from(trafficRoutes);
   }
 
-  async createAlarm(alarm: InsertAlarm): Promise<Alarm> {
-    const [result] = await db.insert(alarms).values(alarm).returning();
+  async createTrafficRoute(route: InsertTrafficRoute): Promise<TrafficRoute> {
+    const [result] = await db.insert(trafficRoutes).values(route).returning();
     return result;
   }
 
-  async updateAlarm(id: number, update: Partial<InsertAlarm>): Promise<Alarm | undefined> {
-    const [result] = await db.update(alarms).set(update).where(eq(alarms.id, id)).returning();
+  async updateTrafficRoute(id: number, update: Partial<InsertTrafficRoute>): Promise<TrafficRoute | undefined> {
+    const [result] = await db.update(trafficRoutes).set(update).where(eq(trafficRoutes.id, id)).returning();
     return result;
   }
 
-  async deleteAlarm(id: number): Promise<void> {
-    await db.delete(alarms).where(eq(alarms.id, id));
+  async deleteTrafficRoute(id: number): Promise<void> {
+    await db.delete(trafficRoutes).where(eq(trafficRoutes.id, id));
   }
 
   async getStocks(): Promise<StockWatchlistItem[]> {
