@@ -1037,9 +1037,6 @@ function Header({ onSettingsClick, brightness, setBrightness, theme, setTheme }:
         <span className="text-xs text-muted-foreground ml-2 tabular-nums w-10">{brightness}%</span>
       </div>
       <div className="flex items-center gap-4">
-        <button className="text-muted-foreground hover:text-foreground" onClick={onSettingsClick} data-testid="button-settings">
-          <Settings className="w-5 h-5" />
-        </button>
         <button 
           className="text-muted-foreground hover:text-foreground" 
           onClick={() => {
@@ -1052,6 +1049,9 @@ function Header({ onSettingsClick, brightness, setBrightness, theme, setTheme }:
           data-testid="button-fullscreen"
         >
           <Maximize className="w-5 h-5" />
+        </button>
+        <button className="text-muted-foreground hover:text-foreground" onClick={onSettingsClick} data-testid="button-settings">
+          <Settings className="w-5 h-5" />
         </button>
         <div className="flex items-center gap-2 bg-muted/30 rounded-full p-1">
           <button 
