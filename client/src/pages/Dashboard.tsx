@@ -635,7 +635,6 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
         <Tabs defaultValue="location" className="mt-4">
           <TabsList className="w-full flex bg-transparent border-b border-border rounded-none p-0 h-auto">
             <TabsTrigger value="location" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-location">Location</TabsTrigger>
-            <TabsTrigger value="display" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-display">Display</TabsTrigger>
             <TabsTrigger value="alarms" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-alarms">Alarms</TabsTrigger>
             <TabsTrigger value="news" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-news">News</TabsTrigger>
             <TabsTrigger value="stocks" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-stocks">Stocks</TabsTrigger>
@@ -727,27 +726,7 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
             </div>
           </TabsContent>
 
-          <TabsContent value="display" className="space-y-4 mt-4">
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label>Screen Brightness</Label>
-                <div className="flex items-center gap-4">
-                  <input
-                    type="range"
-                    min="20"
-                    max="100"
-                    value={brightness}
-                    onChange={(e) => setBrightness(Number(e.target.value))}
-                    className="flex-1 accent-primary"
-                    data-testid="slider-brightness"
-                  />
-                  <span className="text-sm tabular-nums w-12">{brightness}%</span>
-                </div>
-              </div>
-              <p className="text-xs text-muted-foreground">NightDash is designed for dark environments and always runs in dark mode.</p>
-            </div>
-          </TabsContent>
-
+          
           <TabsContent value="alarms" className="space-y-4 mt-4">
             <div className="space-y-4">
               <div className="space-y-3 max-h-48 overflow-y-auto">
