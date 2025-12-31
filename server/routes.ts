@@ -377,7 +377,7 @@ export async function registerRoutes(
         return res.status(500).json({ message: "NEWS_API_KEY not configured" });
       }
       const response = await fetch(
-        `https://newsapi.org/v2/top-headlines?country=us&pageSize=30&apiKey=${apiKey}`
+        `https://newsapi.org/v2/top-headlines?country=us&pageSize=50&apiKey=${apiKey}`
       );
       const data = await response.json();
       if (data.status !== "ok") {
