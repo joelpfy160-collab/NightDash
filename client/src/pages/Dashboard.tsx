@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Sunrise, Sunset, Car, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, X, Settings, Trash2, Plus } from "lucide-react";
+import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Sunrise, Sunset, Car, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, X, Settings, Trash2, Plus, Maximize } from "lucide-react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isToday, getDay } from "date-fns";
 
 function CardHeader({ icon: Icon, title }: { icon: any; title: string }) {
@@ -1014,6 +1014,19 @@ function Header({ onSettingsClick, brightness, setBrightness, theme, setTheme }:
       <div className="flex items-center gap-4">
         <button className="text-muted-foreground hover:text-foreground" onClick={onSettingsClick} data-testid="button-settings">
           <Settings className="w-5 h-5" />
+        </button>
+        <button 
+          className="text-muted-foreground hover:text-foreground" 
+          onClick={() => {
+            if (document.fullscreenElement) {
+              document.exitFullscreen();
+            } else {
+              document.documentElement.requestFullscreen();
+            }
+          }}
+          data-testid="button-fullscreen"
+        >
+          <Maximize className="w-5 h-5" />
         </button>
         <div className="flex items-center gap-2 bg-muted/30 rounded-full p-1">
           <button 
