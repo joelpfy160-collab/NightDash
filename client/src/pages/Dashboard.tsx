@@ -631,6 +631,7 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/traffic/routes"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/traffic/travel-time"] });
       setNewRoute({ name: "", origin: "", destination: "" });
     },
   });
