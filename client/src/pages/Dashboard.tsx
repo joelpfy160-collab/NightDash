@@ -581,7 +581,7 @@ function NewsCard({ categories }: { categories: string[] }) {
   const headlines = allHeadlines.filter((n: any) => categories.includes(n.category));
 
   return (
-    <div className="mat p-3 h-full flex flex-col overflow-hidden" data-testid="card-news">
+    <div className="mat p-3" data-testid="card-news">
       <div className="flex items-center gap-2 mb-2">
         <Newspaper className="h-3.5 w-3.5 text-orange-500" />
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Headlines</span>
@@ -589,7 +589,7 @@ function NewsCard({ categories }: { categories: string[] }) {
           {isLoading ? "Loading..." : "Live"}
         </span>
       </div>
-      <div className="flex-1 grid grid-cols-3 gap-2 overflow-hidden min-h-0">
+      <div className="grid grid-cols-3 gap-2">
         {headlines.map((n: any, i: number) => (
           <a 
             key={i} 
@@ -1157,8 +1157,8 @@ export default function Dashboard() {
         </div>
         
         {/* Row 2: Headlines | 10-Day Forecast | Markets */}
-        <div className="grid grid-cols-6 gap-3 mt-1" style={{ height: "18rem" }}>
-          <div className="col-span-2 h-full overflow-hidden">
+        <div className="grid grid-cols-6 gap-3 mt-1" style={{ minHeight: "18rem" }}>
+          <div className="col-span-2">
             <NewsCard categories={newsCategories} />
           </div>
           <div className="col-span-2 h-full overflow-hidden">
