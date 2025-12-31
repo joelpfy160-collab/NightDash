@@ -289,6 +289,12 @@ function TrafficCard({ location }: { location: { lat: number; lon: number } }) {
     refetchInterval: 5 * 60 * 1000,
   });
 
+  const { data: travelData } = useQuery({
+    queryKey: ["/api/traffic/travel-time"],
+    refetchInterval: 5 * 60 * 1000,
+  });
+
+  const travelRoutes = (travelData as any)?.routes || [];
   const incidents = (trafficData?.incidents || []) as any[];
 
   const getSeverityColor = (severity: string) => {
@@ -324,8 +330,29 @@ function TrafficCard({ location }: { location: { lat: number; lon: number } }) {
     <div className="mat p-4 h-full flex flex-col overflow-hidden" data-testid="card-traffic">
       <CardHeader icon={Car} title="Highway Conditions" />
       <div className="flex-1 flex flex-col min-h-0">
-        <div className="text-xs text-muted-foreground/60 mb-2">30-mile radius</div>
-        <div className="space-y-1.5 overflow-y-auto flex-1 pr-1">
+        {travelRoutes.length > 0 && (
+          <div className="mb-2 space-y-1">
+            {travelRoutes.map((route: any) => (
+              <div key={route.id} className="flex items-center justify-between bg-primary/10 rounded-md px-2 py-1.5" data-testid={`travel-${route.id}`}>
+                <span className="text-xs font-medium text-primary">{route.name}</span>
+                <div className="flex items-center gap-2">
+                  {route.error ? (
+                    <span className="text-[10px] text-muted-foreground">{route.error}</span>
+                  ) : (
+                    <>
+                      <span className="text-sm font-bold tabular-nums">{route.travelTimeMinutes}min</span>
+                      {route.trafficDelayMinutes > 0 && (
+                        <span className="text-[10px] text-yellow-500 font-medium">+{route.trafficDelayMinutes}m delay</span>
+                      )}
+                    </>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="text-[10px] text-muted-foreground/60 mb-1">30-mile radius</div>
+        <div className="space-y-1 overflow-y-auto flex-1 pr-1">
           {isLoading ? (
             <div className="text-sm text-muted-foreground text-center py-4">Loading traffic data...</div>
           ) : incidents.length === 0 ? (

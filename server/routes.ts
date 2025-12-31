@@ -7,8 +7,7 @@ import { z } from "zod";
 async function seedDatabase() {
   const existingRoutes = await storage.getTrafficRoutes();
   if (existingRoutes.length === 0) {
-    await storage.createTrafficRoute({ name: "Work Commute", origin: "Mooresville, NC", destination: "Charlotte, NC", isEnabled: true });
-    await storage.createTrafficRoute({ name: "Downtown", origin: "Mooresville, NC", destination: "Uptown Charlotte, NC", isEnabled: true });
+    await storage.createTrafficRoute({ name: "Work", origin: "Mooresville, NC", destination: "Charlotte, NC", isEnabled: true });
   }
 
   const existingStocks = await storage.getStocks();
@@ -222,6 +221,79 @@ export async function registerRoutes(
     } catch (err) {
       console.error("Traffic incidents error:", err);
       res.status(500).json({ message: "Failed to fetch traffic incidents" });
+    }
+  });
+
+  // Travel Time using TomTom Routing API
+  app.get("/api/traffic/travel-time", async (req, res) => {
+    try {
+      const routes = await storage.getTrafficRoutes();
+      const enabledRoutes = routes.filter(r => r.isEnabled);
+      
+      const apiKey = process.env.TOMTOM_API_KEY;
+      if (!apiKey) {
+        return res.status(500).json({ message: "TomTom API key not configured" });
+      }
+
+      const travelTimes = await Promise.all(
+        enabledRoutes.map(async (route) => {
+          try {
+            // Geocode origin
+            const originGeoRes = await fetch(
+              `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(route.origin)}.json?key=${apiKey}&limit=1`
+            );
+            const originGeo = await originGeoRes.json();
+            const originPos = originGeo.results?.[0]?.position;
+            
+            // Geocode destination
+            const destGeoRes = await fetch(
+              `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(route.destination)}.json?key=${apiKey}&limit=1`
+            );
+            const destGeo = await destGeoRes.json();
+            const destPos = destGeo.results?.[0]?.position;
+            
+            if (!originPos || !destPos) {
+              return { id: route.id, name: route.name, error: "Could not geocode addresses" };
+            }
+
+            // Get route with traffic
+            const routeRes = await fetch(
+              `https://api.tomtom.com/routing/1/calculateRoute/${originPos.lat},${originPos.lon}:${destPos.lat},${destPos.lon}/json?key=${apiKey}&traffic=true&travelMode=car`
+            );
+            const routeData = await routeRes.json();
+            const summary = routeData.routes?.[0]?.summary;
+            
+            if (!summary) {
+              return { id: route.id, name: route.name, error: "Could not calculate route" };
+            }
+
+            const travelTimeMinutes = Math.round(summary.travelTimeInSeconds / 60);
+            const trafficDelayMinutes = Math.round((summary.trafficDelayInSeconds || 0) / 60);
+            const distanceMiles = (summary.lengthInMeters / 1609.34).toFixed(1);
+
+            return {
+              id: route.id,
+              name: route.name,
+              origin: route.origin,
+              destination: route.destination,
+              travelTimeMinutes,
+              trafficDelayMinutes,
+              distanceMiles: parseFloat(distanceMiles)
+            };
+          } catch (err) {
+            console.error(`Error calculating route for ${route.name}:`, err);
+            return { id: route.id, name: route.name, error: "Failed to calculate" };
+          }
+        })
+      );
+
+      res.json({
+        routes: travelTimes,
+        updatedAt: new Date().toISOString()
+      });
+    } catch (err) {
+      console.error("Travel time error:", err);
+      res.status(500).json({ message: "Failed to fetch travel times" });
     }
   });
 
