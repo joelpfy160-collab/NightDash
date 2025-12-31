@@ -484,13 +484,13 @@ function ForecastCard() {
   };
 
   return (
-    <div className="mat p-3" data-testid="card-forecast">
-      <div className="flex items-center gap-2 mb-3">
+    <div className="mat p-3 h-full flex flex-col overflow-hidden" data-testid="card-forecast">
+      <div className="flex items-center gap-2 mb-2">
         <Thermometer className="h-3.5 w-3.5 text-orange-500" />
-        <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">10-Day Forecast</span>
+        <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">10-Day Forecast</span>
         <span className="ml-auto text-[10px] text-muted-foreground">Mooresville, NC</span>
       </div>
-      <div className="space-y-1">
+      <div className="flex-1 space-y-0.5 overflow-y-auto min-h-0">
         {forecast.map((d, i) => (
           <div key={i} className={`grid grid-cols-[3rem_1.5rem_4rem_3.5rem_2.5rem_3.5rem_2rem] items-center text-xs gap-2 py-1 ${i === 0 ? 'border-t border-b border-border/20' : ''}`} data-testid={`forecast-${i}`}>
             <div>
@@ -553,7 +553,7 @@ function NewsCard() {
   const headlines = (liveNews as any[]) || [];
 
   return (
-    <div className="mat p-3" data-testid="card-news">
+    <div className="mat p-3 h-full flex flex-col overflow-hidden" data-testid="card-news">
       <div className="flex items-center gap-2 mb-2">
         <Newspaper className="h-3.5 w-3.5 text-orange-500" />
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Headlines</span>
@@ -561,7 +561,7 @@ function NewsCard() {
           {isLoading ? "Loading..." : "Live"}
         </span>
       </div>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="flex-1 grid grid-cols-3 gap-2 overflow-y-auto min-h-0">
         {headlines.slice(0, 30).map((n: any, i: number) => (
           <a 
             key={i} 
@@ -1097,14 +1097,14 @@ export default function Dashboard() {
         </div>
         
         {/* Row 2: Headlines | 10-Day Forecast | Markets */}
-        <div className="grid grid-cols-6 gap-3 mt-1">
-          <div className="col-span-2">
+        <div className="grid grid-cols-6 gap-3 mt-1" style={{ height: "18rem" }}>
+          <div className="col-span-2 h-full overflow-hidden">
             <NewsCard />
           </div>
-          <div className="col-span-2">
+          <div className="col-span-2 h-full overflow-hidden">
             <ForecastCard />
           </div>
-          <div className="col-span-2">
+          <div className="col-span-2 h-full overflow-hidden">
             <MarketsCard />
           </div>
         </div>
