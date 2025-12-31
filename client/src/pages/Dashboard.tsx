@@ -581,7 +581,7 @@ function NewsCard({ categories }: { categories: string[] }) {
   const headlines = allHeadlines.filter((n: any) => categories.includes(n.category));
 
   return (
-    <div className="mat p-3" data-testid="card-news">
+    <div className="mat p-3 h-full flex flex-col overflow-hidden" data-testid="card-news">
       <div className="flex items-center gap-2 mb-2">
         <Newspaper className="h-3.5 w-3.5 text-orange-500" />
         <span className="text-xs font-bold text-orange-500 uppercase tracking-wider">Headlines</span>
@@ -589,17 +589,17 @@ function NewsCard({ categories }: { categories: string[] }) {
           {isLoading ? "Loading..." : "Live"}
         </span>
       </div>
-      <div className="space-y-2">
+      <div className="flex-1 grid grid-cols-3 gap-2 overflow-y-auto min-h-0">
         {headlines.map((n: any, i: number) => (
           <a 
             key={i} 
             href={n.url} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="block hover:opacity-80 transition-opacity" 
+            className="space-y-1 hover:opacity-80 transition-opacity" 
             data-testid={`news-${i}`}
           >
-            <div className="flex items-center gap-2 mb-0.5">
+            <div className="flex items-center gap-2">
               <span className={`text-[9px] px-1.5 py-0.5 rounded font-medium ${categoryColors[n.category] || 'bg-muted text-muted-foreground'}`}>
                 {n.category}
               </span>
@@ -607,7 +607,7 @@ function NewsCard({ categories }: { categories: string[] }) {
                 {n.publishedAt ? getTimeAgo(n.publishedAt) : n.source}
               </span>
             </div>
-            <div className="text-xs leading-tight">{n.title}</div>
+            <div className="text-xs leading-tight line-clamp-2">{n.title}</div>
           </a>
         ))}
       </div>
@@ -1157,14 +1157,14 @@ export default function Dashboard() {
         </div>
         
         {/* Row 2: Headlines | 10-Day Forecast | Markets */}
-        <div className="grid grid-cols-6 gap-3 mt-1">
-          <div className="col-span-2">
+        <div className="grid grid-cols-6 gap-3 mt-1" style={{ height: "18rem" }}>
+          <div className="col-span-2 h-full overflow-hidden">
             <NewsCard categories={newsCategories} />
           </div>
-          <div className="col-span-2" style={{ height: "18rem" }}>
+          <div className="col-span-2 h-full overflow-hidden">
             <ForecastCard />
           </div>
-          <div className="col-span-2" style={{ height: "18rem" }}>
+          <div className="col-span-2 h-full overflow-hidden">
             <MarketsCard />
           </div>
         </div>
