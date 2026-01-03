@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Sunrise, Sunset, Car, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, X, Settings, Trash2, Plus, Maximize } from "lucide-react";
+import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Sunrise, Sunset, Car, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, X, Settings, Trash2, Plus, Maximize, RotateCcw } from "lucide-react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isToday, getDay } from "date-fns";
 
 function CardHeader({ icon: Icon, title }: { icon: any; title: string }) {
@@ -1056,6 +1056,8 @@ function Header({ onSettingsClick, brightness, setBrightness, theme, setTheme }:
 export default function Dashboard() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [brightness, setBrightness] = useState(100);
+  const [showPortraitWarning, setShowPortraitWarning] = useState(false);
+  const [portraitDismissed, setPortraitDismissed] = useState(false);
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('theme') || 'dark';
@@ -1082,6 +1084,22 @@ export default function Dashboard() {
   }, [newsCategories]);
   
   useEffect(() => {
+    const checkOrientation = () => {
+      const isPortrait = window.innerHeight > window.innerWidth;
+      if (isPortrait && !portraitDismissed) {
+        setShowPortraitWarning(true);
+      } else if (!isPortrait) {
+        setShowPortraitWarning(false);
+        setPortraitDismissed(false);
+      }
+    };
+    
+    checkOrientation();
+    window.addEventListener('resize', checkOrientation);
+    return () => window.removeEventListener('resize', checkOrientation);
+  }, [portraitDismissed]);
+  
+  useEffect(() => {
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
     } else {
@@ -1094,6 +1112,33 @@ export default function Dashboard() {
     <div className="min-h-screen bg-background p-4" style={{ filter: `brightness(${brightness / 100})` }}>
       <Header onSettingsClick={() => setSettingsOpen(true)} brightness={brightness} setBrightness={setBrightness} theme={theme} setTheme={setTheme} />
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} brightness={brightness} setBrightness={setBrightness} location={location} setLocation={setLocation} newsCategories={newsCategories} setNewsCategories={setNewsCategories} />
+      
+      <Dialog open={showPortraitWarning} onOpenChange={(open) => {
+        if (!open) {
+          setShowPortraitWarning(false);
+          setPortraitDismissed(true);
+        }
+      }}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <RotateCcw className="w-5 h-5 text-orange-500" />
+              Landscape Mode Recommended
+            </DialogTitle>
+            <DialogDescription>
+              NightDash is designed for landscape orientation. Please rotate your device or resize your window for the best experience.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex justify-end">
+            <Button onClick={() => {
+              setShowPortraitWarning(false);
+              setPortraitDismissed(true);
+            }} data-testid="button-dismiss-portrait-warning">
+              Got it
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
             <div className="flex flex-col gap-3">
         {/* Row 1: Time/Calendar | Traffic | Weather | Radar */}
         <div className="grid grid-cols-6 gap-3" style={{ height: "24rem" }}>
