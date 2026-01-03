@@ -427,8 +427,14 @@ function MarketsCard() {
       <div className="grid grid-cols-6 gap-2 mb-3">
         {indices.map((idx: any) => {
           const up = idx.changePct >= 0;
+          const yahooSymbol = idx.symbol === 'DJI' ? '^DJI' : idx.symbol === 'SPX' ? '^GSPC' : idx.symbol === 'NDX' ? '^NDX' : idx.symbol === 'RUT' ? '^RUT' : idx.symbol === 'VIX' ? '^VIX' : idx.symbol;
           return (
-            <div key={idx.symbol} className="border border-border/30 rounded-md p-2 text-center" data-testid={`index-${idx.symbol}`}>
+            <div 
+              key={idx.symbol} 
+              className="border border-border/30 rounded-md p-2 text-center cursor-pointer hover:bg-muted/30 transition-colors" 
+              onClick={() => window.open(`https://finance.yahoo.com/quote/${yahooSymbol}`, '_blank', 'noopener,noreferrer')}
+              data-testid={`index-${idx.symbol}`}
+            >
               <div className="text-[10px] text-muted-foreground">{idx.symbol}</div>
               <div className="text-sm font-semibold tabular-nums">{idx.price?.toFixed(2) || "—"}</div>
               <div className={`text-[10px] tabular-nums ${up ? "text-emerald-500" : "text-red-400"}`}>
@@ -442,7 +448,12 @@ function MarketsCard() {
         {stocks.map((s: any) => {
           const up = s.changePct >= 0;
           return (
-            <div key={s.symbol} className="flex items-center text-xs gap-2" data-testid={`stock-${s.symbol}`}>
+            <div 
+              key={s.symbol} 
+              className="flex items-center text-xs gap-2 cursor-pointer hover:bg-muted/30 rounded px-1 -mx-1 transition-colors" 
+              onClick={() => window.open(`https://finance.yahoo.com/quote/${s.symbol}`, '_blank', 'noopener,noreferrer')}
+              data-testid={`stock-${s.symbol}`}
+            >
               <div className="font-medium shrink-0 w-12 text-right">{s.symbol}</div>
               <div className="text-muted-foreground/60 shrink-0 w-32 truncate">{s.name}</div>
               <div className="flex-1 border-b border-dotted border-muted-foreground/20 mb-1" />
