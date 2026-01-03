@@ -238,19 +238,37 @@ export async function registerRoutes(
       const travelTimes = await Promise.all(
         enabledRoutes.map(async (route) => {
           try {
-            // Geocode origin
-            const originGeoRes = await fetch(
+            // Geocode origin - try geocode first, fall back to fuzzy search
+            let originGeoRes = await fetch(
               `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(route.origin)}.json?key=${apiKey}&limit=1&countrySet=US`
             );
-            const originGeo = await originGeoRes.json();
-            const originPos = originGeo.results?.[0]?.position;
+            let originGeo = await originGeoRes.json();
+            let originPos = originGeo.results?.[0]?.position;
             
-            // Geocode destination
-            const destGeoRes = await fetch(
+            if (!originPos) {
+              // Fallback to fuzzy search
+              originGeoRes = await fetch(
+                `https://api.tomtom.com/search/2/search/${encodeURIComponent(route.origin)}.json?key=${apiKey}&limit=1&countrySet=US`
+              );
+              originGeo = await originGeoRes.json();
+              originPos = originGeo.results?.[0]?.position;
+            }
+            
+            // Geocode destination - try geocode first, fall back to fuzzy search
+            let destGeoRes = await fetch(
               `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(route.destination)}.json?key=${apiKey}&limit=1&countrySet=US`
             );
-            const destGeo = await destGeoRes.json();
-            const destPos = destGeo.results?.[0]?.position;
+            let destGeo = await destGeoRes.json();
+            let destPos = destGeo.results?.[0]?.position;
+            
+            if (!destPos) {
+              // Fallback to fuzzy search
+              destGeoRes = await fetch(
+                `https://api.tomtom.com/search/2/search/${encodeURIComponent(route.destination)}.json?key=${apiKey}&limit=1&countrySet=US`
+              );
+              destGeo = await destGeoRes.json();
+              destPos = destGeo.results?.[0]?.position;
+            }
             
             if (!originPos || !destPos) {
               console.error(`Geocode failed for route "${route.name}":`, 
