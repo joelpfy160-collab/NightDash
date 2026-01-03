@@ -454,6 +454,29 @@ export async function registerRoutes(
     }
   });
 
+  // Stock symbol lookup via Finnhub
+  app.get("/api/stocks/lookup/:symbol", async (req, res) => {
+    try {
+      const apiKey = process.env.FINNHUB_API_KEY;
+      if (!apiKey) {
+        return res.status(500).json({ message: "FINNHUB_API_KEY not configured" });
+      }
+      const symbol = req.params.symbol.toUpperCase();
+      const response = await fetch(
+        `https://finnhub.io/api/v1/stock/profile2?symbol=${symbol}&token=${apiKey}`
+      );
+      const data = await response.json();
+      if (data && data.name) {
+        res.json({ symbol: data.ticker || symbol, name: data.name });
+      } else {
+        res.status(404).json({ message: "Symbol not found" });
+      }
+    } catch (err) {
+      console.error("Stock lookup error:", err);
+      res.status(500).json({ message: "Failed to lookup symbol" });
+    }
+  });
+
   // Live Stock Quotes via Finnhub
   app.get("/api/stocks/live", async (req, res) => {
     try {

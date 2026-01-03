@@ -618,6 +618,23 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
   const [newRoute, setNewRoute] = useState({ name: "", origin: "", destination: "" });
   const [newStock, setNewStock] = useState({ symbol: "", name: "" });
   const [saving, setSaving] = useState(false);
+  const [lookingUpStock, setLookingUpStock] = useState(false);
+
+  const lookupStockSymbol = async (symbol: string) => {
+    if (!symbol || symbol.length < 1) return;
+    setLookingUpStock(true);
+    try {
+      const res = await fetch(`/api/stocks/lookup/${symbol}`);
+      if (res.ok) {
+        const data = await res.json();
+        setNewStock(prev => ({ ...prev, name: data.name }));
+      }
+    } catch (err) {
+      console.error("Stock lookup failed:", err);
+    } finally {
+      setLookingUpStock(false);
+    }
+  };
 
   const createRoute = useMutation({
     mutationFn: async (route: { name: string; origin: string; destination: string }) => {
@@ -920,13 +937,14 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
                     <Input
                       value={newStock.symbol}
                       onChange={(e) => setNewStock({ ...newStock, symbol: e.target.value.toUpperCase() })}
+                      onBlur={(e) => lookupStockSymbol(e.target.value)}
                       placeholder="AAPL"
                       className="bg-muted/50 w-24"
                       data-testid="input-new-stock-symbol"
                     />
                   </div>
                   <div className="space-y-1 flex-1">
-                    <Label className="text-xs">Name</Label>
+                    <Label className="text-xs">Name {lookingUpStock && <span className="text-muted-foreground">(looking up...)</span>}</Label>
                     <Input
                       value={newStock.name}
                       onChange={(e) => setNewStock({ ...newStock, name: e.target.value })}
