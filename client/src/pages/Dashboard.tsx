@@ -38,10 +38,10 @@ function TimeCard() {
     <div className="mat p-4 h-full grid grid-rows-[1fr_auto]" data-testid="card-clock">
       <div className="grid place-items-center">
         <div className="text-center">
-          <div className="flex items-center justify-center gap-1" data-testid="text-time">
-            <span className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight tabular-nums text-primary text-glow-blue">{format(time, "h")}</span>
-            <span className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight text-primary text-glow-blue animate-blink leading-none">{":"}</span>
-            <span className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight tabular-nums text-primary text-glow-blue">{format(time, "mm")}</span>
+          <div className="flex items-center justify-center gap-1" data-testid="text-time" style={{ fontSize: 'clamp(4rem, 12vw, 14rem)' }}>
+            <span className="font-bold tracking-tight tabular-nums text-primary text-glow-blue" style={{ lineHeight: 1 }}>{format(time, "h")}</span>
+            <span className="font-bold tracking-tight text-primary text-glow-blue animate-blink" style={{ lineHeight: 1 }}>{":"}</span>
+            <span className="font-bold tracking-tight tabular-nums text-primary text-glow-blue" style={{ lineHeight: 1 }}>{format(time, "mm")}</span>
           </div>
           <div className="text-sm text-muted-foreground mt-1" data-testid="text-date">
             {format(time, "EEEE, MMMM d, yyyy")}
