@@ -934,17 +934,28 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
                 <div className="flex items-end gap-3 mt-3">
                   <div className="space-y-1">
                     <Label className="text-xs">Symbol</Label>
-                    <Input
-                      value={newStock.symbol}
-                      onChange={(e) => setNewStock({ ...newStock, symbol: e.target.value.toUpperCase() })}
-                      onBlur={(e) => lookupStockSymbol(e.target.value)}
-                      placeholder="AAPL"
-                      className="bg-muted/50 w-24"
-                      data-testid="input-new-stock-symbol"
-                    />
+                    <div className="flex gap-1">
+                      <Input
+                        value={newStock.symbol}
+                        onChange={(e) => setNewStock({ ...newStock, symbol: e.target.value.toUpperCase() })}
+                        placeholder="AAPL"
+                        className="bg-muted/50 w-20"
+                        data-testid="input-new-stock-symbol"
+                      />
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => lookupStockSymbol(newStock.symbol)}
+                        disabled={!newStock.symbol || lookingUpStock}
+                        data-testid="button-lookup-stock"
+                      >
+                        {lookingUpStock ? "..." : "Lookup"}
+                      </Button>
+                    </div>
                   </div>
                   <div className="space-y-1 flex-1">
-                    <Label className="text-xs">Name {lookingUpStock && <span className="text-muted-foreground">(looking up...)</span>}</Label>
+                    <Label className="text-xs">Name</Label>
                     <Input
                       value={newStock.name}
                       onChange={(e) => setNewStock({ ...newStock, name: e.target.value })}
@@ -955,32 +966,13 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
                   </div>
                   <Button
                     type="button"
-                    onClick={async () => {
-                      if (!newStock.name && newStock.symbol) {
-                        setLookingUpStock(true);
-                        try {
-                          const res = await fetch(`/api/stocks/lookup/${newStock.symbol}`);
-                          if (res.ok) {
-                            const data = await res.json();
-                            createStock.mutate({ symbol: newStock.symbol, name: data.name });
-                          } else {
-                            createStock.mutate(newStock);
-                          }
-                        } catch {
-                          createStock.mutate(newStock);
-                        } finally {
-                          setLookingUpStock(false);
-                        }
-                      } else {
-                        createStock.mutate(newStock);
-                      }
-                    }}
-                    disabled={!newStock.symbol || createStock.isPending || lookingUpStock}
+                    onClick={() => createStock.mutate(newStock)}
+                    disabled={!newStock.symbol || createStock.isPending}
                     className="glow-blue-sm"
                     data-testid="button-add-stock"
                   >
                     <Plus className="w-4 h-4 mr-1" />
-                    {lookingUpStock ? "Looking up..." : createStock.isPending ? "Adding..." : "Add"}
+                    {createStock.isPending ? "Adding..." : "Add"}
                   </Button>
                 </div>
               </div>
