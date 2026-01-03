@@ -240,20 +240,30 @@ export async function registerRoutes(
           try {
             // Geocode origin
             const originGeoRes = await fetch(
-              `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(route.origin)}.json?key=${apiKey}&limit=1`
+              `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(route.origin)}.json?key=${apiKey}&limit=1&countrySet=US`
             );
             const originGeo = await originGeoRes.json();
             const originPos = originGeo.results?.[0]?.position;
             
             // Geocode destination
             const destGeoRes = await fetch(
-              `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(route.destination)}.json?key=${apiKey}&limit=1`
+              `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(route.destination)}.json?key=${apiKey}&limit=1&countrySet=US`
             );
             const destGeo = await destGeoRes.json();
             const destPos = destGeo.results?.[0]?.position;
             
             if (!originPos || !destPos) {
-              return { id: route.id, name: route.name, error: "Could not geocode addresses" };
+              console.error(`Geocode failed for route "${route.name}":`, 
+                !originPos ? `Origin "${route.origin}" not found` : `Destination "${route.destination}" not found`);
+              return { 
+                id: route.id, 
+                name: route.name, 
+                error: !originPos && !destPos 
+                  ? "Could not find either address" 
+                  : !originPos 
+                    ? `Could not find origin: ${route.origin}` 
+                    : `Could not find destination: ${route.destination}` 
+              };
             }
 
             // Get route with traffic
