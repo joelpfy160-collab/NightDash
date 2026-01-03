@@ -955,13 +955,32 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
                   </div>
                   <Button
                     type="button"
-                    onClick={() => createStock.mutate(newStock)}
-                    disabled={!newStock.symbol || createStock.isPending}
+                    onClick={async () => {
+                      if (!newStock.name && newStock.symbol) {
+                        setLookingUpStock(true);
+                        try {
+                          const res = await fetch(`/api/stocks/lookup/${newStock.symbol}`);
+                          if (res.ok) {
+                            const data = await res.json();
+                            createStock.mutate({ symbol: newStock.symbol, name: data.name });
+                          } else {
+                            createStock.mutate(newStock);
+                          }
+                        } catch {
+                          createStock.mutate(newStock);
+                        } finally {
+                          setLookingUpStock(false);
+                        }
+                      } else {
+                        createStock.mutate(newStock);
+                      }
+                    }}
+                    disabled={!newStock.symbol || createStock.isPending || lookingUpStock}
                     className="glow-blue-sm"
                     data-testid="button-add-stock"
                   >
                     <Plus className="w-4 h-4 mr-1" />
-                    {createStock.isPending ? "Adding..." : "Add"}
+                    {lookingUpStock ? "Looking up..." : createStock.isPending ? "Adding..." : "Add"}
                   </Button>
                 </div>
               </div>
