@@ -599,7 +599,13 @@ function NewsCard({ categories }: { categories: string[] }) {
         {headlines.map((n: any, i: number) => (
           <div 
             key={i} 
-            onClick={() => window.open(n.url, '_blank', 'noopener,noreferrer')}
+            onClick={() => {
+              const width = 1000;
+              const height = 800;
+              const left = (window.screen.width - width) / 2;
+              const top = (window.screen.height - height) / 2;
+              window.open(n.url, '_blank', `width=${width},height=${height},left=${left},top=${top},noopener,noreferrer,scrollbars=yes,resizable=yes`);
+            }}
             className="space-y-1 hover:opacity-80 transition-opacity cursor-pointer" 
             data-testid={`news-${i}`}
           >
