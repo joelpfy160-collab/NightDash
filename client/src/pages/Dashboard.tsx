@@ -39,9 +39,9 @@ function TimeCard() {
       <div className="grid place-items-center">
         <div className="text-center">
           <div className="flex items-center justify-center gap-1" data-testid="text-time">
-            <span className="text-9xl font-bold tracking-tight tabular-nums text-primary text-glow-blue">{format(time, "h")}</span>
-            <span className="text-9xl font-bold tracking-tight text-primary text-glow-blue animate-blink leading-none">{":"}</span>
-            <span className="text-9xl font-bold tracking-tight tabular-nums text-primary text-glow-blue">{format(time, "mm")}</span>
+            <span className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight tabular-nums text-primary text-glow-blue">{format(time, "h")}</span>
+            <span className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight text-primary text-glow-blue animate-blink leading-none">{":"}</span>
+            <span className="text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight tabular-nums text-primary text-glow-blue">{format(time, "mm")}</span>
           </div>
           <div className="text-sm text-muted-foreground mt-1" data-testid="text-date">
             {format(time, "EEEE, MMMM d, yyyy")}
