@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Sunrise, Sunset, Car, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, X, Settings, Trash2, Plus, Maximize, RotateCcw } from "lucide-react";
+import { Calendar as CalendarIcon, Newspaper, TrendingUp, Cloud, Sun, Sunrise, Sunset, Car, ChevronUp, ChevronDown, CloudRain, CloudSnow, Wind, Droplets, Thermometer, Eye, Gauge, MapPin, RefreshCw, X, Settings, Trash2, Plus, Maximize, RotateCcw, Heart } from "lucide-react";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isToday, getDay } from "date-fns";
 
 function CardHeader({ icon: Icon, title }: { icon: any; title: string }) {
@@ -694,6 +694,7 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
             <TabsTrigger value="traffic" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-traffic">Traffic</TabsTrigger>
             <TabsTrigger value="news" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-news">News</TabsTrigger>
             <TabsTrigger value="stocks" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-stocks">Stocks</TabsTrigger>
+            <TabsTrigger value="support" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2" data-testid="tab-support">Support</TabsTrigger>
           </TabsList>
 
           <TabsContent value="location" className="space-y-4 mt-4">
@@ -974,6 +975,26 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
                   </Button>
                 </div>
               </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="support" className="space-y-4 mt-4">
+            <div className="flex flex-col items-center justify-center py-8 space-y-6">
+              <Heart className="w-16 h-16 text-red-500" />
+              <div className="text-center space-y-2">
+                <h3 className="text-xl font-bold">Support the Developer</h3>
+                <p className="text-muted-foreground text-sm max-w-md">
+                  If you enjoy using NightDash, consider buying the developer a coffee! Your support helps keep this project alive and growing.
+                </p>
+              </div>
+              <Button
+                className="bg-[#008CFF] hover:bg-[#0070CC] text-white px-8 py-3 text-lg font-medium"
+                onClick={() => window.open('https://venmo.com/joelpfy160', '_blank', 'noopener,noreferrer')}
+                data-testid="button-venmo-support"
+              >
+                Support on Venmo
+              </Button>
+              <p className="text-xs text-muted-foreground">@joelpfy160</p>
             </div>
           </TabsContent>
         </Tabs>
