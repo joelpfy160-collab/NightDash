@@ -482,10 +482,8 @@ export async function registerRoutes(
 
       const userStocks = await storage.getStocks();
       const stockSymbols = userStocks.map(s => s.symbol);
-      const sharesMap: Record<string, number> = {};
       const namesMap: Record<string, string> = {};
       userStocks.forEach(s => {
-        sharesMap[s.symbol] = s.shares || 0;
         namesMap[s.symbol] = s.name || s.symbol;
       });
 
@@ -507,7 +505,6 @@ export async function registerRoutes(
               changePct: data.dp || 0,
               prevClose: data.pc || 0,
               isIndex,
-              shares: isIndex ? 0 : (sharesMap[symbol] || 0),
             };
           } catch {
             const isIndex = indices.includes(symbol);
@@ -518,7 +515,6 @@ export async function registerRoutes(
               change: 0, 
               changePct: 0, 
               isIndex,
-              shares: isIndex ? 0 : (sharesMap[symbol] || 0),
             };
           }
         })

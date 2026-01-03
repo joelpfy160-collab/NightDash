@@ -441,18 +441,11 @@ function MarketsCard() {
       <div className="space-y-1.5">
         {stocks.map((s: any) => {
           const up = s.changePct >= 0;
-          const shares = s.shares || 0;
-          const portfolioValue = shares > 0 ? shares * (s.price || 0) : 0;
           return (
             <div key={s.symbol} className="flex items-center text-xs gap-2" data-testid={`stock-${s.symbol}`}>
               <div className="font-medium shrink-0 w-12 text-right">{s.symbol}</div>
               <div className="text-muted-foreground/60 shrink-0 w-32 truncate">{s.name}</div>
               <div className="flex-1 border-b border-dotted border-muted-foreground/20 mb-1" />
-              {shares > 0 && (
-                <div className="text-primary font-semibold tabular-nums shrink-0" data-testid={`portfolio-${s.symbol}`}>
-                  ${portfolioValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                </div>
-              )}
               <div className="font-medium tabular-nums shrink-0">${s.price?.toFixed(2) || "—"}</div>
               <div className={`text-[10px] tabular-nums shrink-0 w-16 text-right ${up ? "text-emerald-500" : "text-red-400"}`}>
                 {up ? "+" : ""}{s.changePct?.toFixed(2) || 0}%
@@ -621,10 +614,8 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
   const { data: stocks = [] } = useQuery({ queryKey: ["/api/stocks"] });
   const [tempLocation, setTempLocation] = useState(location);
   const [newRoute, setNewRoute] = useState({ name: "", origin: "", destination: "" });
-  const [newStock, setNewStock] = useState({ symbol: "", name: "", shares: 0 });
+  const [newStock, setNewStock] = useState({ symbol: "", name: "" });
   const [saving, setSaving] = useState(false);
-  const [savingStocks, setSavingStocks] = useState(false);
-  const [editedStocks, setEditedStocks] = useState<Record<number, { shares?: number }>>({});
 
   const createRoute = useMutation({
     mutationFn: async (route: { name: string; origin: string; destination: string }) => {
@@ -645,14 +636,14 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
   });
 
   const createStock = useMutation({
-    mutationFn: async (stock: { symbol: string; name: string; shares: number }) => {
+    mutationFn: async (stock: { symbol: string; name: string }) => {
       const res = await apiRequest("POST", "/api/stocks", stock);
       return res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/stocks"] });
       queryClient.invalidateQueries({ queryKey: ["/api/stocks/live"] });
-      setNewStock({ symbol: "", name: "", shares: 0 });
+      setNewStock({ symbol: "", name: "" });
     },
     onError: (error: Error) => {
       toast({ title: "Error", description: error.message, variant: "destructive" });
@@ -668,41 +659,6 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
       queryClient.invalidateQueries({ queryKey: ["/api/stocks/live"] });
     },
   });
-
-  const updateStock = useMutation({
-    mutationFn: async ({ id, ...changes }: { id: number; shares?: number }) => {
-      const res = await apiRequest("PATCH", `/api/stocks/${id}`, changes);
-      return res.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/stocks"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/stocks/live"] });
-    },
-    onError: (error: Error) => {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
-    },
-  });
-
-  const updateStockShares = (stockId: number, shares: number) => {
-    setEditedStocks({ ...editedStocks, [stockId]: { shares } });
-  };
-
-  const getStockShares = (stock: any) => {
-    return editedStocks[stock.id]?.shares ?? stock.shares ?? 0;
-  };
-
-  const saveAllStocks = async () => {
-    setSavingStocks(true);
-    try {
-      for (const [id, changes] of Object.entries(editedStocks)) {
-        await updateStock.mutateAsync({ id: Number(id), ...changes });
-      }
-      setEditedStocks({});
-      setTimeout(() => setSavingStocks(false), 800);
-    } catch (error) {
-      setSavingStocks(false);
-    }
-  };
 
   const dayNames = ["S", "M", "T", "W", "T", "F", "S"];
 
@@ -940,17 +896,6 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
                       <div className="font-bold text-primary">{stock.symbol}</div>
                       <div className="text-xs text-muted-foreground">{stock.name || "Unknown"}</div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Label className="text-xs">Shares</Label>
-                      <Input
-                        type="number"
-                        min="0"
-                        value={getStockShares(stock)}
-                        onChange={(e) => updateStockShares(stock.id, Number(e.target.value))}
-                        className="bg-muted/50 w-24 tabular-nums"
-                        data-testid={`input-stock-shares-${stock.id}`}
-                      />
-                    </div>
                     <Button
                       size="icon"
                       variant="ghost"
@@ -974,7 +919,7 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
                       value={newStock.symbol}
                       onChange={(e) => setNewStock({ ...newStock, symbol: e.target.value.toUpperCase() })}
                       placeholder="AAPL"
-                      className="bg-muted/50 w-20"
+                      className="bg-muted/50 w-24"
                       data-testid="input-new-stock-symbol"
                     />
                   </div>
@@ -988,17 +933,6 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
                       data-testid="input-new-stock-name"
                     />
                   </div>
-                  <div className="space-y-1">
-                    <Label className="text-xs">Shares</Label>
-                    <Input
-                      type="number"
-                      min="0"
-                      value={newStock.shares}
-                      onChange={(e) => setNewStock({ ...newStock, shares: Number(e.target.value) })}
-                      className="bg-muted/50 w-20 tabular-nums"
-                      data-testid="input-new-stock-shares"
-                    />
-                  </div>
                   <Button
                     type="button"
                     onClick={() => createStock.mutate(newStock)}
@@ -1010,16 +944,6 @@ function SettingsModal({ open, onClose, brightness, setBrightness, location, set
                     {createStock.isPending ? "Adding..." : "Add"}
                   </Button>
                 </div>
-              </div>
-              <div className="flex justify-end pt-2">
-                <Button 
-                  className={savingStocks ? "bg-green-600 text-white" : "glow-blue-sm"}
-                  onClick={saveAllStocks}
-                  disabled={savingStocks || Object.keys(editedStocks).length === 0}
-                  data-testid="button-save-stocks"
-                >
-                  {savingStocks ? "Saved!" : "Save Stocks"}
-                </Button>
               </div>
             </div>
           </TabsContent>

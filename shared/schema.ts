@@ -22,7 +22,6 @@ export const stockWatchlist = pgTable("stock_watchlist", {
   id: serial("id").primaryKey(),
   symbol: text("symbol").notNull().unique(),
   name: text("name"),
-  shares: integer("shares").default(0),
 });
 
 export const calendarEvents = pgTable("calendar_events", {
