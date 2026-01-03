@@ -586,12 +586,10 @@ function NewsCard({ categories }: { categories: string[] }) {
       </div>
       <div className="grid grid-cols-3 gap-2">
         {headlines.map((n: any, i: number) => (
-          <a 
+          <div 
             key={i} 
-            href={n.url} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="space-y-1 hover:opacity-80 transition-opacity" 
+            onClick={() => window.open(n.url, '_blank', 'noopener,noreferrer')}
+            className="space-y-1 hover:opacity-80 transition-opacity cursor-pointer" 
             data-testid={`news-${i}`}
           >
             <div className="flex items-center gap-2">
@@ -603,7 +601,7 @@ function NewsCard({ categories }: { categories: string[] }) {
               </span>
             </div>
             <div className="text-xs leading-tight line-clamp-2">{n.title}</div>
-          </a>
+          </div>
         ))}
       </div>
     </div>
