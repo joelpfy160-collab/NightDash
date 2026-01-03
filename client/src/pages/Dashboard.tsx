@@ -446,7 +446,7 @@ function MarketsCard() {
               <div className="font-medium shrink-0 w-12 text-right">{s.symbol}</div>
               <div className="text-muted-foreground/60 shrink-0 w-32 truncate">{s.name}</div>
               <div className="flex-1 border-b border-dotted border-muted-foreground/20 mb-1" />
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-1 shrink-0">
                 <div className="font-medium tabular-nums">${s.price?.toFixed(2) || "—"}</div>
                 <div className={`text-[10px] tabular-nums w-14 text-right ${up ? "text-emerald-500" : "text-red-400"}`}>
                   {up ? "+" : ""}{s.changePct?.toFixed(2) || 0}%
