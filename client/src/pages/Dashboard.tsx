@@ -432,7 +432,13 @@ function MarketsCard() {
             <div 
               key={idx.symbol} 
               className="border border-border/30 rounded-md p-2 text-center cursor-pointer hover:bg-muted/30 transition-colors" 
-              onClick={() => window.open(`https://finance.yahoo.com/quote/${yahooSymbol}`, '_blank', 'noopener,noreferrer')}
+              onClick={() => {
+                const width = 1000;
+                const height = 800;
+                const left = (window.screen.width - width) / 2;
+                const top = (window.screen.height - height) / 2;
+                window.open(`https://finance.yahoo.com/quote/${yahooSymbol}`, '_blank', `width=${width},height=${height},left=${left},top=${top},noopener,noreferrer,scrollbars=yes,resizable=yes`);
+              }}
               data-testid={`index-${idx.symbol}`}
             >
               <div className="text-[10px] text-muted-foreground">{idx.symbol}</div>
@@ -451,7 +457,13 @@ function MarketsCard() {
             <div 
               key={s.symbol} 
               className="flex items-center text-xs gap-2 cursor-pointer hover:bg-muted/30 rounded px-1 -mx-1 transition-colors" 
-              onClick={() => window.open(`https://finance.yahoo.com/quote/${s.symbol}`, '_blank', 'noopener,noreferrer')}
+              onClick={() => {
+                const width = 1000;
+                const height = 800;
+                const left = (window.screen.width - width) / 2;
+                const top = (window.screen.height - height) / 2;
+                window.open(`https://finance.yahoo.com/quote/${s.symbol}`, '_blank', `width=${width},height=${height},left=${left},top=${top},noopener,noreferrer,scrollbars=yes,resizable=yes`);
+              }}
               data-testid={`stock-${s.symbol}`}
             >
               <div className="font-medium shrink-0 w-12 text-right">{s.symbol}</div>
