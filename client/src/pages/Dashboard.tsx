@@ -35,10 +35,10 @@ function TimeCard() {
   const startDay = getDay(monthStart);
 
   return (
-    <div className="mat p-4 h-full grid grid-rows-[1fr_auto]" data-testid="card-clock">
-      <div className="grid place-items-center">
+    <div className="mat p-4 h-full flex flex-col" data-testid="card-clock">
+      <div className="flex-1 flex items-center justify-center min-h-0">
         <div className="text-center">
-          <div className="flex items-center justify-center gap-1" data-testid="text-time" style={{ fontSize: 'clamp(4rem, 12vw, 14rem)' }}>
+          <div className="flex items-center justify-center gap-1" data-testid="text-time" style={{ fontSize: 'clamp(3rem, 8vw, 10rem)' }}>
             <span className="font-bold tracking-tight tabular-nums text-primary text-glow-blue" style={{ lineHeight: 1 }}>{format(time, "h")}</span>
             <span className="font-bold tracking-tight text-primary text-glow-blue animate-blink" style={{ lineHeight: 1 }}>{":"}</span>
             <span className="font-bold tracking-tight tabular-nums text-primary text-glow-blue" style={{ lineHeight: 1 }}>{format(time, "mm")}</span>
@@ -48,9 +48,9 @@ function TimeCard() {
           </div>
         </div>
       </div>
-      <div className="border-t border-border/30 pt-3">
+      <div className="border-t border-border/30 pt-3 shrink-0">
         <div className="text-xs text-muted-foreground mb-1">{format(currentMonth, "MMMM yyyy")}</div>
-        <div className="grid grid-cols-7 gap-0.5 text-center text-xs">
+        <div className="grid grid-cols-7 gap-0.5 text-center" style={{ fontSize: 'clamp(0.6rem, 1vw, 0.75rem)' }}>
           {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d, i) => (
             <div key={i} className="text-muted-foreground/50 font-medium py-0.5">{d}</div>
           ))}
@@ -1187,9 +1187,9 @@ export default function Dashboard() {
           </div>
         </DialogContent>
       </Dialog>
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3" style={{ height: 'calc(100vh - 6rem)' }}>
         {/* Row 1: Time/Calendar | Traffic | Weather | Radar */}
-        <div className="grid grid-cols-6 gap-3" style={{ height: "24rem" }}>
+        <div className="grid grid-cols-6 gap-3 flex-1 min-h-0" style={{ maxHeight: '55%' }}>
           <div className="col-span-2 h-full overflow-hidden">
             <TimeCard />
           </div>
@@ -1205,7 +1205,7 @@ export default function Dashboard() {
         </div>
         
         {/* Row 2: Headlines | 10-Day Forecast | Markets */}
-        <div className="grid grid-cols-6 gap-3 mt-1" style={{ minHeight: "18rem" }}>
+        <div className="grid grid-cols-6 gap-3 flex-1 min-h-0">
           <div className="col-span-2">
             <NewsCard categories={newsCategories} />
           </div>
