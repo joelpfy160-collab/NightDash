@@ -6,7 +6,11 @@ const config: CapacitorConfig = {
   webDir: 'dist/public',
   server: {
     url: 'https://nightly-dash--joelpfy160.replit.app',
-    cleartext: true
+    cleartext: true,
+    allowNavigation: ['nightly-dash--joelpfy160.replit.app', '*.replit.app', '*.replit.dev']
+  },
+  android: {
+    allowMixedContent: true
   }
 };
 
