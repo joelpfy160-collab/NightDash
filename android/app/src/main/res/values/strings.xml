@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NightDash</string>
+    <string name="title_activity_main">NightDash</string>
+    <string name="package_name">com.nightdash.app</string>
+    <string name="custom_url_scheme">com.nightdash.app</string>
+</resources>
