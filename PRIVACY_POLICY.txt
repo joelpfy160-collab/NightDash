@@ -1,0 +1,66 @@
+Privacy Policy for NightDash
+
+Last updated: January 2026
+
+NightDash (“the App”) is provided as a free application. This Privacy Policy explains how information is handled when you use the App.
+
+Information Collection and Use
+
+NightDash does not require users to create an account and does not directly collect or store personally identifiable information.
+
+The App retrieves publicly available data from third-party services to display information such as:
+
+News articles
+
+Stock market data
+
+Weather and sunrise/sunset information
+
+This data is used only to display content within the App and is not stored on our servers.
+
+Third-Party Services
+
+NightDash uses third-party APIs to provide its functionality. These services may collect information as governed by their own privacy policies. Examples include:
+
+News content providers
+
+Financial market data providers (e.g., stock quotes)
+
+Weather data providers
+
+NightDash does not control how these third-party services handle data. Users are encouraged to review the privacy policies of the respective providers.
+
+Log Data
+
+In the event of an error or crash, the App may collect diagnostic information (“Log Data”) through standard Android system mechanisms. This data may include:
+
+Device type
+
+Android version
+
+App configuration at the time of the error
+
+This information is used only to improve app stability and performance.
+
+Cookies
+
+NightDash does not use cookies directly. However, some third-party content providers may use technologies that function similarly to cookies.
+
+Data Security
+
+NightDash does not store personal user data. All data retrieved from third-party services is transmitted using secure connections where supported by those services.
+
+Children’s Privacy
+
+NightDash is not directed toward children under the age of 13. The App does not knowingly collect personal information from children.
+
+Changes to This Privacy Policy
+
+This Privacy Policy may be updated from time to time. Any changes will be reflected on this page. Continued use of the App after changes constitutes acceptance of the updated policy.
+
+Contact
+
+If you have any questions or concerns about this Privacy Policy, you may contact:
+
+Joel Pfyffer
+Email: joelpfy160@gmail.com
